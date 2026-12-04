@@ -176,7 +176,7 @@ def test_both_backends_put_the_prompt_on_stdin():
     session = Session("claude-lead", "claude", THREAD, "C:/git", "claude", True)
     assert lead_relay.ClaudeBackend(lead_relay.ProcessApi()).command(session) == [
         "claude", "-p", "--resume", THREAD, "--output-format", "json"]
-    codex = CodexBackend(app_server=lambda: None, environ={})
+    codex = CodexBackend(app_server=lambda: None, installed=lambda: None, environ={})
     exe = Path(__file__)   # any existing file stands in for a registered CLI
     command = codex.command(Session("codex-lead", "codex", THREAD, WORKSPACE, str(exe), True))
     # Only the Git-checkout check is skipped; no sandbox or approval bypass.
@@ -390,7 +390,7 @@ def codex(home, lock=FREE):
         if isinstance(lock, Exception):
             raise lock
         return lock
-    return CodexBackend(home.root, probe=probe, app_server=lambda: None, bin_dir=home.root / "bin",
+    return CodexBackend(home.root, probe=probe, app_server=lambda: None, installed=lambda: None, bin_dir=home.root / "bin",
                         environ={"CODEX_HOME": str(home.root)})
 
 
@@ -457,7 +457,7 @@ def test_codex_ownership_never_writes_to_the_codex_data_directory(tmp_path):
     before = {p: (p.stat().st_mtime_ns, p.read_bytes()) for p in tmp_path.rglob("*") if p.is_file()}
     for lock in (HELD, FREE):
         codex(home, lock).ownership(lead())
-    CodexBackend(tmp_path, app_server=lambda: None,
+    CodexBackend(tmp_path, app_server=lambda: None, installed=lambda: None,
                  environ={"CODEX_HOME": str(tmp_path)}).ownership(lead())   # the real probe too
     after = {p: (p.stat().st_mtime_ns, p.read_bytes()) for p in tmp_path.rglob("*") if p.is_file()}
     assert after == before
@@ -522,11 +522,38 @@ def test_the_codex_cli_is_registered_then_running_then_newest_installed(tmp_path
     backend.app_server = lambda: str(old)
     assert backend.cli(lead()) == str(old)
     backend.app_server = lambda: None
+    packaged = tmp_path / "packaged.exe"
+    packaged.write_bytes(b"")
+    backend.installed = lambda: str(packaged)
+    assert backend.cli(lead()) == str(packaged)      # the Store app beats the stale bin copy
+    packaged.unlink()
+    assert backend.cli(lead()) == str(new)           # a vanished package path is skipped
+    backend.installed = lambda: None
     assert backend.cli(lead()) == str(new)
     for exe in (old, new):
         exe.unlink()
     with pytest.raises(FileNotFoundError):
         backend.cli(lead())
+
+
+@pytest.mark.parametrize("path, desktop", [
+    (r"C:\Users\u\AppData\Local\OpenAI\Codex\bin\9e1da79431da526b\codex.exe", True),
+    (r"C:\Program Files\WindowsApps\OpenAI.Codex_26.1123.13983.0_x64__2p2nqsd0c76g0"
+     r"\app\resources\codex.exe", True),
+    (r"\\?\C:\Program Files\WindowsApps\OpenAI.Codex_26.1123.13983.0_x64__2p2nqsd0c76g0"
+     r"\app\resources\CODEX.EXE", True),
+    # the VS Code extension's app-server is not the desktop app
+    (r"c:\Users\u\.vscode\extensions\openai.chatgpt-26.1123.101703-win32-x64\bin"
+     r"\windows-x86_64\codex.exe", False),
+    # the runtime packages and the app's own ChatGPT.exe are not its CLI
+    (r"C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1130-87-0_26.1130.87.0_x64__x"
+     r"\codex.exe", False),
+    (r"C:\Program Files\WindowsApps\OpenAI.Codex_26.1123.13983.0_x64__2p2nqsd0c76g0"
+     r"\app\ChatGPT.exe", False),
+    ("", False), (None, False),
+])
+def test_the_desktop_codex_cli_is_recognised_in_both_install_layouts(path, desktop):
+    assert lead_relay_codex.is_desktop_codex(path) is desktop
 
 
 def test_a_missing_cli_holds_the_delivery_instead_of_failing_a_launch(tmp_path):
@@ -640,7 +667,7 @@ def test_a_re_registered_delivery_is_probed_against_its_new_thread(tmp_path, cac
 def test_probe_rollout_transcript_and_child_all_use_the_child_s_codex_home(tmp_path):
     (tmp_path / "custom").mkdir()
     home = Home(tmp_path / "custom", turns=("completed",))
-    backend = CodexBackend(app_server=lambda: None, environ={"CODEX_HOME": str(home.root)},
+    backend = CodexBackend(app_server=lambda: None, installed=lambda: None, environ={"CODEX_HOME": str(home.root)},
                            probe=lambda path: HELD if path.parent.parent == home.root else FREE)
     assert backend.home == home.root
     assert backend.ownership(lead()) == OPEN           # probed under the chosen home
@@ -654,7 +681,7 @@ def test_a_pinned_home_that_is_not_the_child_s_holds(tmp_path):
     (tmp_path / "chosen").mkdir()
     pinned = Home(tmp_path / "pinned", turns=("completed",))
     Home(tmp_path / "chosen", turns=("inProgress",))
-    backend = CodexBackend(pinned.root, app_server=lambda: None, probe=lambda path: FREE,
+    backend = CodexBackend(pinned.root, app_server=lambda: None, installed=lambda: None, probe=lambda path: FREE,
                            environ={"CODEX_HOME": str(tmp_path / "chosen")})
     exe = tmp_path / "codex.exe"
     exe.write_bytes(b"")
