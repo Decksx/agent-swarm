@@ -422,6 +422,21 @@ def test_codex_paths_in_extended_length_form_still_match(tmp_path):
     assert codex(Home(other, extended=False)).ownership(lead()) == CLOSED
 
 
+def test_a_rollout_codex_compressed_in_place_still_confirms_the_binding(tmp_path):
+    # Codex keeps the `.jsonl` path in its threads row after compressing the file to `.jsonl.zst`.
+    home = Home(tmp_path)
+    home.rollout.rename(home.rollout.with_name(home.rollout.name + ".zst"))
+    assert codex(home).ownership(lead()) == CLOSED
+    assert codex(home, HELD).ownership(lead()) == OPEN
+    assert codex(home).transcript_mentions(lead(), "anything") is None   # compressed: no evidence
+
+
+def test_a_compressed_rollout_with_another_name_does_not_confirm_the_binding(tmp_path):
+    home = Home(tmp_path)
+    home.rollout.rename(home.rollout.with_name("rollout-2026-10-15T10-32-55-other.jsonl.zst"))
+    assert codex(home).ownership(lead()) == UNKNOWN
+
+
 @pytest.mark.parametrize("session", [
     lead(workspace=r"C:\git\agent-swarm"),                       # not the thread's workspace
     lead(thread="01a14068-0000-0000-0000-000000000000"),          # no such thread

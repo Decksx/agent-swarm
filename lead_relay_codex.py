@@ -201,8 +201,17 @@ class CodexBackend:
         if row is None or not row[0] or not row[1] or not _same_path(row[1], session.workspace):
             return None
         rollout = Path(_plain(row[0]))
-        if not rollout.is_file() or thread not in rollout.name.lower():
+        if thread not in rollout.name.lower():
             return None
+        if not rollout.is_file():
+            # Codex compresses a quiet thread's rollout in place to `<name>.jsonl.zst` and keeps
+            # the `.jsonl` path in its threads row (seen 2026-12-04: codex-lead was held as
+            # session-busy-or-unknown). The compressed file is the same rollout, so it confirms
+            # the binding; transcript_mentions already treats `.zst` as "no evidence".
+            packed = rollout.with_name(rollout.name + ".zst")
+            if not packed.is_file():
+                return None
+            rollout = packed
         return rollout
 
     def _turn_in_progress(self, thread: str) -> bool:
