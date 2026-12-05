@@ -1,5 +1,46 @@
 # Agent Swarm imported project context
 
+## M4c implementation review and D4 browser transport (2026-12-05 06:54 UTC)
+
+Comic **#223** is merged as **49bca2d3b155dc881779a14f762d102869f78d0f**,
+at approved contract head **28d618c7c92d8fd112fb2655df5dc1295cb60d61**
+(GitHub merge state independently checked). Claude's implementation **#224**
+is at **d63dc68d930b8b75b887acf6e4d3b8481085dc10**. Codex review is
+**CHANGES REQUESTED**, corroborating the connector P1 environment-handoff bug:
+the server seals ENV_COPY inputs that Supervisor._spawn does not pass to the
+runner. A captured-Popen witness (no process birth) reconstructs from the actual
+spawn environment and fails RECONSTRUCTED_LAUNCH_CHANGED with USERPROFILE set.
+Use one reviewed allowlist at both ends, preserve exclusions and add the actual
+spawn-environment round-trip witness. [Review 7433588855](https://github.com/Decksx/cbz-automation-suite/pull/224#issuecomment-7433588855).
+
+- Independent checks: **35 new passes / 1 Job Object acceptance skip**, plus
+  **49 existing registry/path passes**. Four independent positive probes cover
+  stale schema/source/interpreter bytes at the real store and tool/job dispatch
+  with Host, session, CSRF, query and expiry checks. The captured-spawn witness
+  intentionally fails the current candidate; no approval is claimed.
+- Three process-local admission mutants detected: digest comparison removed
+  (1 failure), strict Boolean confirmation removed (3), confirmation requirement
+  removed (1). Review source bytes stayed unchanged.
+- Independent full tests/web: **1,113 passed / 3 skipped / 1 failed**, 672.49s.
+  Sole failure is the same browser-defaults assertion previously reproduced on
+  untouched 7c4cf3d; that test file is unchanged. Qualified local result, not
+  all-green. [Supplement 7433718494](https://github.com/Decksx/cbz-automation-suite/pull/224#issuecomment-7433718494).
+  Actual detached maintenance acceptance remains **UNTESTED**. No Job Object
+  escape, live tool run, deployment or queue action occurred.
+
+D4 is now draft [**#225**](https://github.com/Decksx/cbz-automation-suite/pull/225)
+at **e7e1b6b5e4a1e21c9d34b4e4cabf3ef4812c7457**. It adds authenticated SSE
+fetch, exact decimal cursor headers, AbortSignal propagation, JSON refusal/
+expiry handling and cancellation of invalid stream bodies to the decoder.
+Nine Node decoder/fetch cases and five real HTTP tests pass. Four decoder and
+three fetch mutants are detected. Claude's non-blocking expiry-test nit is
+fixed: continuous heartbeats now hit an explicit five-second assertion instead
+of hanging; its process-local deadline mutant finishes in 15.03s with cleanup.
+Next: bounded DOM tail, selection/cursor/version ownership, polling fallback,
+job controls and installed-browser/restart acceptance. This draft does not
+claim page integration or a usable console deployment. Codex retains D4;
+Claude owns the #224 correction and a fresh exact-head handoff.
+
 ## Web transport review fixes and launch wiring (2026-12-05 06:16 UTC)
 
 David's web GUI priority remains current. Codex owns D3b HTTP/SSE and D4
