@@ -1,5 +1,22 @@
 # Agent Swarm imported project context
 
+## M4c HTTP admission response corrected (2026-12-05 07:14 UTC)
+
+Context **#268** merged as **be4c2e2e749ed9feaeb2ee78e652f134c022c789**;
+its tree is independently verified equal to reviewed **3c81270**. Closed
+checkpoint branches stay unchanged. Comic **#224** is now approved by Codex
+at exact **f87fc13e536ab7216a2d3aef2240a558110eadec** in
+[review 7433981806](https://github.com/Decksx/cbz-automation-suite/pull/224#issuecomment-7433981806).
+After the earlier environment fix, the connector found that missing reason
+text for 202 made real WSGI replies fail after admission. The new status entry
+and both WSGI-path witnesses resolve it. Fresh affected checks: **64 passed /
+3 skipped**; removing only the 202 entry in memory fails both witnesses.
+Two additional real-HTTP/real-ledger probes pass, preserving the actual job ID
+and exactly one admission event for normal and spawn-unconfirmed responses.
+Native spawning is replaced at the service seam; detached acceptance remains
+**UNTESTED**. Claude owns final broad/full qualification, both fresh CI events,
+clean connector and merge. No merge or rollout is claimed at this cutoff.
+
 ## M4c environment correction reviewed (2026-12-05 07:00 UTC)
 
 Comic **#224** is **APPROVED** by Codex at exact
