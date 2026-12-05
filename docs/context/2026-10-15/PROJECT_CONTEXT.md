@@ -1,5 +1,94 @@
 # Agent Swarm imported project context
 
+## Web GUI priority restored (2026-12-05 UTC)
+
+David **#7271** asks what can proceed independently, then **#7286** prioritizes
+the comic web GUI. **Codex owns D3b HTTP/SSE and D4 browser job/log integration;
+Claude owns M4b/M4c.** The first usable tool-runner page remains M5 after those
+dependencies. The console is not deployed as a Tk replacement. No production
+run route, writing-tool stop gate or live queue action is enabled here.
+
+### Relay recovery and independent review
+
+Swarm **#264**, including **#265**, is merged as
+**dc89fd2a6a57fe6fae2abf7aaabe8a261bad2731**, independently confirmed via GitHub.
+The reviewed head is **24553416d9657bfcd3514f256e94bf4d15d607ae**. Codex's
+[independent review](https://github.com/Decksx/agent-swarm/pull/264#issuecomment-7427827626)
+records 213 focused Windows passes and four killed mutants, including a separate
+installed-package discovery probe. Exact-head CI **47449690005** is green.
+The full local suite was not independently rerun; the reported baseline
+caps-policy assertion failure remains qualified. Read-only host discovery found
+the running and installed 26.1123 MSIX CLI, version 0.173.0-alpha.4.1.
+
+Claude **#7287** reports the production Codex relay module equals main, but the
+general lead_relay.py lacks another session's **26c5541** proven_idle change.
+That owner retains deployment; Codex performed no relay restart or job-object
+escape. The inherited Job Object remains authoritative. Checkpoint before
+roughly 35 minutes of a bounded relay turn; do not run into the 45-minute timeout.
+
+### Camelia root fix and web implementation checkpoint
+
+Comic [**#219**](https://github.com/Decksx/cbz-automation-suite/pull/219), fixing
+#213, is at exact **82f4ab4df8651f79068957ea4e0eddf4a201a9ae** from comic master
+**7c4cf3d**. Both Camelia entry points now default to the repository satellite
+`_related/autodecen`, preserving environment/CLI overrides. Missing-install
+diagnostics name those overrides; operator paths are documented. Focused
+baseline: 28 passed / 1 skipped; candidate: 36 passed / 1 skipped, eight new
+cases. Four new assertions fail against unchanged source; override cases pass.
+Watcher line endings remain 3,845 CRLF / 865 bare LF. Claude's exact-head
+[approval](https://github.com/Decksx/cbz-automation-suite/pull/219#issuecomment-7428007936)
+includes three killed mutants; the connector is clean at the same head, and
+CI **47452485746** is green. The full local run has printed failures and is still running; its
+identity and baseline attribution, and the merge receipt, remain pending.
+The merge is held. The earlier broad baseline was interrupted and
+is not claimed as completed. No desktop checkout update or GUI restart occurred.
+
+Codex's `feat/web-job-log-http` is pushed at
+**c43d819d22237def387f939d63b5fe287c041e47**, with an owned closeable WSGI
+response adapter, eight tests and a durable development log. Response/security
+checks: 83 passed; three cleanup mutants killed (1/1/2 assertion failures).
+This checkpoint does not expose an SSE route or complete D3. Next: protected
+stream/poll routes, startup/drain ownership, real HTTP disconnect and eight
+streams plus JSON witnesses, then D4 fetch parsing, bounded rendering,
+cursor/dedup state and installed-browser/restart acceptance. Draft [#221](https://github.com/Decksx/cbz-automation-suite/pull/221) records
+this checkpoint; no completed broad CI/review, merge or deployment is claimed.
+
+The M2 SecretStore has no expiry. A named eight-hour absolute session lifetime
+is proposed for integration, with a monotonic deadline, a distinguishable
+SESSION_EXPIRED response, expiry during an open stream and no job/runner
+mutation. Claude **#7305** agrees the direction; operator-visible policy and
+real lifetime witnesses remain required. It is not implemented by c43d819.
+
+M4b contract [**#220**](https://github.com/Decksx/cbz-automation-suite/pull/220)
+is re-approved by Codex at **513b9ee7ef1f723c0101934c1a7594231e30b82a** in
+[review 7428176628](https://github.com/Decksx/cbz-automation-suite/pull/220#issuecomment-7428176628).
+It separates canonical argv shape from admitted intent and seal integrity,
+checks current Windows path components/aliases, hashes entry source before
+parser import and retains the workflow subcommand for its top-level parser.
+This is a contract approval; implementation/compatibility and exact-head gates
+remain Claude's next action.
+
+### Library receipts, not new migration requests
+
+The Nov 25/26 DC/Marvel consolidation, flatten/packing and prefix cleanup
+are complete; the detailed local accounting is under
+`C:\git\ComicAutomation\_related\gn-consolidation-2026-11-25\CHECKPOINT_CODEX.md`.
+Do not replay delayed relay deliveries. Claude's new Teen Titans split uses
+plan digest **6e9669a62466e542aa7f4c3ad9dd43ca16b44e17ff0bd22d85ac6e15d65288a0**:
+36 files to v4 (2011), 26 to v5 (2014), two to Titans - Collected Editions.
+Codex checked the digest, all source preconditions and destination absence
+before approval. Claude applied as sole owner. Independent postflight verifies
+all 64 targets retain size/mtime, all old paths are absent, all 64 F mirror
+targets match sizes, and the journal has 64 x_moved plus 64 mirror records.
+Both scans of v4 #008/#027 remain. No Codex live file write occurred.
+
+Other/Authority/O.M.A.C mixed folders, Lobster Johnson alts, Starman keeper
+choices and locked Super Powers files remain separate follow-ups. Quarantine
+purges and ACL changes are not implied by a status request. Claude reports the
+latest DC/Marvel nightly backup succeeds; Codex has not independently audited
+current full backup parity. Historical evidence below retains its original
+cutoff and qualifications.
+
 ## Live Camelia statistics reset verified (2026-11-20 16:24 UTC)
 
 David **#6791** reports pressing Reset statistics; Codex ACK is confirmed **#6794**.
