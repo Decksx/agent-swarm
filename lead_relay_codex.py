@@ -94,19 +94,44 @@ def _same_path(a: str, b: str) -> bool:
     return norm(a) == norm(b)
 
 
+# The desktop app's own CLI. Until 2026-11 it ran from
+# %LOCALAPPDATA%\OpenAI\Codex\bin\<hash>\codex.exe. The Store (MSIX) build
+# 26.1123 runs it from its package, WindowsApps\OpenAI.Codex_<version>\app\resources.
+# The VS Code extension's app-server is not the desktop app and does not match.
+DESKTOP_CODEX = re.compile(
+    r"\\OpenAI\\Codex\\bin\\[^\\]+\\codex\.exe$"
+    r"|\\WindowsApps\\OpenAI\.Codex_[^\\]+\\app\\resources\\codex\.exe$", re.IGNORECASE)
+
+
+def is_desktop_codex(path: Optional[str]) -> bool:
+    return bool(path) and DESKTOP_CODEX.search(_plain(path)) is not None
+
+
+def _powershell(script: str) -> str:
+    if os.name != "nt":
+        return ""
+    try:
+        return subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", script],
+                              capture_output=True, text=True, timeout=15, check=False).stdout
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
 def desktop_app_server() -> Optional[str]:
     """The ExecutablePath of a running desktop `codex.exe app-server`, if any."""
-    if os.name != "nt":
+    out = _powershell("Get-CimInstance Win32_Process -Filter \"Name='codex.exe'\" | Where-Object "
+                      "{ $_.CommandLine -match ' app-server' } | ForEach-Object { $_.ExecutablePath }")
+    return next((p for p in (line.strip() for line in out.splitlines()) if is_desktop_codex(p)), None)
+
+
+def installed_desktop_cli() -> Optional[str]:
+    """The installed Store app's CLI, used when the app is not running."""
+    location = _powershell("Get-AppxPackage -Name OpenAI.Codex | Sort-Object Version | "
+                           "Select-Object -Last 1 -ExpandProperty InstallLocation").strip()
+    if not location:
         return None
-    script = ("Get-CimInstance Win32_Process -Filter \"Name='codex.exe'\" | Where-Object "
-              "{ $_.CommandLine -match ' app-server' -and $_.ExecutablePath -match "
-              "'\\\\OpenAI\\\\Codex\\\\bin\\\\' } | Select-Object -First 1 -ExpandProperty ExecutablePath")
-    try:
-        out = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", script],
-                             capture_output=True, text=True, timeout=15, check=False).stdout.strip()
-    except (OSError, subprocess.SubprocessError):
-        return None
-    return out or None
+    exe = str(Path(location) / "app" / "resources" / "codex.exe")
+    return exe if is_desktop_codex(exe) and Path(exe).is_file() else None
 
 
 class CodexBackend:
@@ -120,11 +145,13 @@ class CodexBackend:
     def __init__(self, codex_home: Optional[Path] = None, *,
                  probe: Callable[[Path], str] = probe_lock,
                  app_server: Callable[[], Optional[str]] = desktop_app_server,
+                 installed: Callable[[], Optional[str]] = installed_desktop_cli,
                  bin_dir: Optional[Path] = None, environ=None):
         self.pinned = Path(codex_home) if codex_home else None
         self.environ = os.environ if environ is None else environ
         self.probe = probe
         self.app_server = app_server
+        self.installed = installed
         self.bin_dir = bin_dir or Path(os.environ.get("LOCALAPPDATA", "")) / "OpenAI" / "Codex" / "bin"
 
     @property
@@ -174,8 +201,17 @@ class CodexBackend:
         if row is None or not row[0] or not row[1] or not _same_path(row[1], session.workspace):
             return None
         rollout = Path(_plain(row[0]))
-        if not rollout.is_file() or thread not in rollout.name.lower():
+        if thread not in rollout.name.lower():
             return None
+        if not rollout.is_file():
+            # Codex compresses a quiet thread's rollout in place to `<name>.jsonl.zst` and keeps
+            # the `.jsonl` path in its threads row (seen 2026-12-04: codex-lead was held as
+            # session-busy-or-unknown). The compressed file is the same rollout, so it confirms
+            # the binding; transcript_mentions already treats `.zst` as "no evidence".
+            packed = rollout.with_name(rollout.name + ".zst")
+            if not packed.is_file():
+                return None
+            rollout = packed
         return rollout
 
     def _turn_in_progress(self, thread: str) -> bool:
@@ -194,12 +230,20 @@ class CodexBackend:
     # --- §4 launch
 
     def cli(self, session: Session) -> str:
-        """Resolved at spawn, never cached: the bin\\<hash> folder moves on update."""
+        """Resolved at spawn, never cached: the CLI's folder moves on every app update.
+
+        Registered, then the running desktop app's, then the installed Store
+        app's, then the newest legacy bin\\<hash> copy (stale once the Store
+        build is installed, so it comes last).
+        """
         if session.cli and Path(session.cli).is_file():
             return session.cli
         running = self.app_server()
         if running and Path(running).is_file():
             return running
+        packaged = self.installed()
+        if packaged and Path(packaged).is_file():
+            return packaged
         found = sorted(self.bin_dir.glob("*/codex.exe"), key=lambda p: p.stat().st_mtime)
         if found:
             return str(found[-1])
