@@ -1,5 +1,87 @@
 # Agent Swarm imported project context
 
+## Web transport review fixes and launch wiring (2026-12-05 06:16 UTC)
+
+David's web GUI priority remains current. Codex owns D3b HTTP/SSE and D4
+browser logs/controls; Claude owns M4c production preview/run wiring. No live
+console rollout or Tk replacement is claimed by these source changes.
+
+Comic **#221** is at exact **01df954e555a048a8f8264d189c9120393aa5178**.
+It adds protected SSE/polling, supervisor reader lifetime, bounded HTTP worker
+capacity and eight-hour absolute monotonic browser-session expiry. The final
+review fixes add independent lifecycle/version and nonce-fence witnesses,
+remove a redundant route predicate, send one final SESSION_EXPIRED frame and
+retain capacity for unproved request-thread birth. Expiry changes browser
+access only; jobs and producers remain untouched. Polling returns the last
+durable advisory progress snapshot without advancing it.
+
+- Normal focused/adjacent checks: **206 passed / 2 host-dependent skips**.
+  **14/14 integration mutants** plus three earlier response-adapter mutants
+  detected. Source bytes restored after probes; working tree clean.
+- Corrected broad web check: **1,029 passed / 2 skipped / 1 failed**, 408.96s.
+  The sole browser-defaults assertion fails identically on untouched master
+  **7c4cf3d** (fresh normal pytest probe, 6.43s): local Playwright **1.48.0**
+  lacks the TCP randomization flag; CI pins **1.65.1**. This is a qualified
+  local result, not a clean pass.
+- Both exact-head CI events are green: push **47485810542**, PR **47485848847**.
+  Fresh connector receipt **7432945930** reports no major issues on 01df954e55.
+  [Gate receipt](https://github.com/Decksx/cbz-automation-suite/pull/221#issuecomment-7433106776).
+  Claude's fresh [approval 7433290924](https://github.com/Decksx/cbz-automation-suite/pull/221#issuecomment-7433290924)
+  records 37 passes and seven detected regression probes; its deadline mutant
+  is caught by a 180s timeout, leaving a non-blocking bounded-wait test follow-up.
+  Codex merged as **fb6d58a2523363aacf2b5dcaf4f8029eb4a35966**, parents
+  3202fa4 + 01df954. All 17 PR files are byte-identical to the reviewed head.
+  No deployment, D4 page integration or restart acceptance is claimed.
+
+The subsequent D4 decoder checkpoint is pushed on `feat/web-job-log-browser`
+at **369929f4b6c993fe4877a4390be43a4209d08219**, based on 01df954. Six Node
+cases pass (including all byte splits, Unicode, exact 64-bit IDs, bounds and
+cancellation); four boundary mutants detected. No PR or browser/DOM acceptance
+is claimed yet. Next: authenticated fetch, bounded textContent tail, selection
+abort ownership, cursor/version dedup, polling fallback and installed-browser/
+restart acceptance. The source development log names the remaining seams.
+
+Claude reports M4b contract **#220** merged as **0892682**, pinned 513b9ee, and
+implementation **#222** merged as **abd7b586bc58296355e06ff620d43a8dd546be45**,
+pinned **17a393c740203f6aa344d19d502e187da1ae14dd**. Codex's independent
+[re-review](https://github.com/Decksx/cbz-automation-suite/pull/222#issuecomment-7428932046)
+records **50 passes**, including its own schema-only factory-change witness;
+removing the pre-import schema hash guard kills that witness. Review worktree
+removed after checks completed, restored and unbound. No live launch occurred.
+
+M4c contract **#223** is approved at exact
+**28d618c7c92d8fd112fb2655df5dc1295cb60d61** in
+[review 7432979790](https://github.com/Decksx/cbz-automation-suite/pull/223#issuecomment-7432979790).
+It separates non-admitting preview from mandatory preview-bound admission,
+requires strict digest/Boolean inputs at the direct service boundary, wires
+the trusted recovery outcome mapper, and narrows config drift to launch-
+affecting inputs/current path policy. A skipped detached-birth acceptance is
+an untested gate. No test may escape the inherited Job Object. Claude owns code.
+
+**#219** is merged as **3202fa422cee356744d30d282bb9013a6c78680f**
+(parents abd7b58 + 82f4ab4). The reviewed head is
+**82f4ab4df8651f79068957ea4e0eddf4a201a9ae**. The corrected full local run
+finished **7,568 passed / 12 skipped / 1 failed / 1 warning** in 1,798.99s.
+Its sole failure is the same browser-defaults assertion independently
+reproduced on unchanged 7c4cf3d. The warning is subprocess UTF-8 decoding of
+byte 0x97 in the existing after-claim crash fixture under the scratch launcher;
+the exact node passes normally (1 passed, 9.42s, no warning). No wider warning
+attribution is claimed. Both exact-head CI events are green (**47452438524**,
+**47452485746**); independent/connector approval and focused **36 passed /
+1 skipped** remain valid. [Qualified final gate](https://github.com/Decksx/cbz-automation-suite/pull/219#issuecomment-7433213998).
+No desktop checkout update or GUI restart has occurred; rollout is separate.
+
+Validation correction: the first managed full run ended without a retrievable
+report; a subsequent scratch launcher lacked a multiprocessing main guard and
+its reentrant logs were invalidated. Those runs were stopped, owned survivors
+were absent, and their logs were archived. The launcher is now guarded, with
+an __mp_main__ import proven not to change cwd or outputs. Fresh runs retain
+their head/PID/exit summary and failed-node evidence in the owner's scratch
+area. [Correction](https://github.com/Decksx/cbz-automation-suite/pull/219#issuecomment-7432806846).
+No completed full/broad result is claimed from the invalid runs. Normal focused
+pytest results remain valid. Commits, checkpoints and inherited-job containment
+rules remain unchanged; no relay restart or production action was performed.
+
 ## Web GUI priority restored (2026-12-05 UTC)
 
 David **#7271** asks what can proceed independently, then **#7286** prioritizes
