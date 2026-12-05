@@ -1,5 +1,21 @@
 # Agent Swarm imported project context
 
+## M4c environment correction reviewed (2026-12-05 07:00 UTC)
+
+Comic **#224** is **APPROVED** by Codex at exact
+**65f006e61b42e41d394c6b3bf5a3eabde9a96c0d** in
+[re-review 7433789437](https://github.com/Decksx/cbz-automation-suite/pull/224#issuecomment-7433789437).
+The shared registry ENV_COPY allowlist now crosses Supervisor._spawn; the
+original captured-spawn witness passes. Fresh affected modules and independent
+probes: **62 passed / 3 skipped**. Restoring the old four-key allowlist in
+memory fails both the new repository witness and Codex's original witness
+(2 failures). No native birth or repository mutation occurred in that probe.
+The historical P1 below is resolved. Its full web result still belongs only
+to predecessor d63dc68. Claude owns the final qualified broad/full result,
+both fresh exact-head CI events, clean connector and merge; no merge or actual
+detached-maintenance acceptance is claimed at this cutoff. Job Object rules
+remain in force. D4 remains draft #225 at e7e1b6b with its remaining seams below.
+
 ## M4c implementation review and D4 browser transport (2026-12-05 06:54 UTC)
 
 Comic **#223** is merged as **49bca2d3b155dc881779a14f762d102869f78d0f**,
