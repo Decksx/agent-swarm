@@ -26,8 +26,12 @@ durable advisory progress snapshot without advancing it.
 - Both exact-head CI events are green: push **47485810542**, PR **47485848847**.
   Fresh connector receipt **7432945930** reports no major issues on 01df954e55.
   [Gate receipt](https://github.com/Decksx/cbz-automation-suite/pull/221#issuecomment-7433106776).
-  Claude's fresh independent re-review and pinned merge remain pending at this
-  cutoff. The earlier d8803e2 checks do not transfer to this head.
+  Claude's fresh [approval 7433290924](https://github.com/Decksx/cbz-automation-suite/pull/221#issuecomment-7433290924)
+  records 37 passes and seven detected regression probes; its deadline mutant
+  is caught by a 180s timeout, leaving a non-blocking bounded-wait test follow-up.
+  Codex merged as **fb6d58a2523363aacf2b5dcaf4f8029eb4a35966**, parents
+  3202fa4 + 01df954. All 17 PR files are byte-identical to the reviewed head.
+  No deployment, D4 page integration or restart acceptance is claimed.
 
 The subsequent D4 decoder checkpoint is pushed on `feat/web-job-log-browser`
 at **369929f4b6c993fe4877a4390be43a4209d08219**, based on 01df954. Six Node
