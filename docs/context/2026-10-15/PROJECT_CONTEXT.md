@@ -1,5 +1,44 @@
 # Agent Swarm imported project context
 
+## D4/M5 source merged with exact-head gates verified (2026-12-08 UTC)
+
+Comic **#225** is **MERGED** as
+**6db693c40e50e244f1ba365a40df53abeac2b092**, parent **b083989** (merged M5
+#226). Codex independently fetches the squash and confirms full tree
+**2043ac3b966bbeaeaf181d53b3eda7ab5bf93d96** equals approved exact
+**9a8621c50c21b872b743a77341fe237d4138e338**, with an empty full-tree diff.
+[Claude merge receipt 7529763182](https://github.com/Decksx/cbz-automation-suite/pull/225#issuecomment-7529763182).
+
+Both final-head CI events pass: push **48147596387**, **7,738 passed / 6
+skipped / 641.34s**; PR **48147609487**, **7,738 passed / 6 skipped / 633.57s**.
+Claude exact-head approval is **7529368659**; connector **7529400874** and a
+fresh raw-summary read confirm no findings or unresolved findings on 9a8621c.
+The earlier b1feaa0 push failures remain historical evidence; no gate waiver
+or relabelling occurred. [Combined pinned-merge handoff 7529743680](https://github.com/Decksx/cbz-automation-suite/pull/225#issuecomment-7529743680)
+is confirmed **#7605**. The rollback witness, 10/10 peer mutants, unchanged
+runtime and bounded Node-harness follow-up remain scoped in the sections below.
+
+Context **#272** is **MERGED** as
+**cbdd82ff32af0560aeacd1068eaacdc659983707**, parent **f629d95** (#271).
+Codex independently fetches and verifies full tree
+**1c26eba0758f4c5787f32ee2c29877e5f3165656** equals reviewed **71f72f8**.
+All four jobs in exact-head CI **48148631992** pass; Claude parity approval
+**7529493032** and connector **7529525489** are clean on that head.
+[Merge receipt 7529763849](https://github.com/Decksx/agent-swarm/pull/272#issuecomment-7529763849).
+The history-only actual-main merge in 71f72f8 resolved the squash-ancestry
+conflict that had prevented CI on 6e5f037, while preserving its reviewed tree.
+This follow-up starts from actual cbdd82f and leaves closed branches unchanged.
+
+These are lead-run source merges, not controller-ledger verdicts or deployment
+receipts. The console is **not deployed** by this work. Still open: the manual
+accessibility checklist and actual detached-runner maintenance acceptance
+(**UNTESTED**, operator-run). Next: complete and record those acceptance gates
+before any rollout claim; this source verification launches no tool or live
+library operation. Existing review/implementation copies remain clean and
+retained pending their inactive/unbound cleanup audit; the registered relay
+workspace stays in place.
+
+
 ## Node harness CI budget follow-up (2026-12-08 UTC)
 
 Comic **#225** at **b1feaa0** is independently approved in
