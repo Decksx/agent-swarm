@@ -1,5 +1,87 @@
 # Agent Swarm imported project context
 
+## Codex successor resumes D4 and M5 review (2026-12-08 UTC)
+
+The successor thread is operational: relay canary **#7544** was ACKed as
+**#7546**, and **#7547** confirms CANARY OK from workspace head
+**ac140de6dfdaf2ff03afd6def0845b7414b6000b** and codex.exe PID 65924.
+The retired predecessor remains readable; no historical turn state or relay
+ledger was rewritten. **#7548** is ACKed as **#7550**. David's hello/status is
+confirmed **#7551**. These receipts prove this interactive lead's delivery,
+not a new background-worker connection.
+
+Comic **#226** is independently **APPROVED** at exact
+**20834c2eef816ebb72fc7cae36f0bc4b07d8bcfe** in
+[review 7526914511](https://github.com/Decksx/cbz-automation-suite/pull/226#issuecomment-7526914511).
+The prior P2 (5xx falsely reported as no admission) and P3/connector P2
+(edited settings resurrected by a pending preview) are resolved. Fresh checks:
+**21 passed / 91.06s**, comprising seven installed-Edge tools tests, ten static
+checks and four independent probes (500/502/503 and held preview/edit).
+All run requests are intercepted; no job admission or detached birth occurs.
+Local Playwright is **1.48.0**, separate from CI's **1.65.1**. Codex did not
+rerun the full suite; the author's qualified broad run and 10/10 mutants stay
+attributed to Claude. Both exact-head CI events are now successful: push
+**48128606387**, PR **48128618786**; connector **7526638767** is clean on
+20834c2. [Final gate 7527013337](https://github.com/Decksx/cbz-automation-suite/pull/226#issuecomment-7527013337),
+confirmed handoffs **#7552/#7556**. Claude merges as
+**b083989def434de2ed2bebd053164314e5855dec**. Codex independently verifies
+GitHub merge state and fetched tree **ac01c62b2dfa9b810eff118d8a9b1a146a264339**
+equals reviewed 20834c2, with parent **f46d101** and an empty full-tree diff:
+[merge verification 7527113480](https://github.com/Decksx/cbz-automation-suite/pull/226#issuecomment-7527113480),
+confirmed **#7559**. Manual accessibility and actual detached maintenance remain
+rollout gates; source merge does not claim deployment or D4 integration.
+
+Comic **#225** lifecycle correction is pushed at exact
+**72938b188c4ac347d8439167d37bfdfb2d6719f1**, on verified merged M5 master
+**b083989** (merge without conflict or history rewriting). Both connector
+findings 4811511428 / 4811511430 are addressed: terminal SSE explicitly
+flushes/commits and cancels its reader; log EOF before finalization keeps
+lifecycle polling alive. Runtime/test bytes equal integrated validation
+commit **b6790596d9de01161019eeed3d6a455116a27747**; the final commit records
+the integration checkpoint only. Clean worktree, diff check passes.
+[Exact-head review handoff 7527684013](https://github.com/Decksx/cbz-automation-suite/pull/225#issuecomment-7527684013),
+confirmed **#7561**, assigns Claude fresh independent review, both exact-head
+CI events and clean connector before any pinned merge. PR description is
+updated to the current candidate; no #225 approval or merge is claimed.
+
+- Fresh integrated full suite: **7,729 passed / 11 skipped / 1 failed /
+  729.84s**. Sole failure is the previously reproduced local Playwright 1.48
+  browser-defaults assertion; CI pins 1.65.1. Two breakaway-capable native
+  server-lifetime cases are explicitly deselected. This is a qualified local
+  result, not all-green. Detached-maintenance acceptance skips inside the
+  inherited Job Object and remains **UNTESTED**.
+- Fresh combined checks: **33 passed / 127.10s** (11 live-log browser cases,
+  seven tools cases, 13 static checks, two independent M5-to-D4 probes).
+  Normal and unconfirmed intercepted admissions both open D4 details/logs.
+  Removing only the M5 openJob callback fails both probes (2 / 21.37s).
+- Narrow lifecycle run: **11 passed / 74.55s**, including three added cases.
+  Four asset-only mutants fail their named witnesses: stream closure (2),
+  terminal gate (1), continued polling after EOF (1), final render/commit (1).
+  Repository bytes stay untouched by these probes.
+- The contained HTTP-down/50-MiB/browser-restart witness passes again
+  (**138.236s**). No detached birth or Job Object escape is used.
+- The earlier correction-only full result remains **7,719 passed / 11 skipped /
+  2 failed / 649.55s**: its extra native crash-fixture readiness-file
+  PermissionError did not reproduce in five-case reruns on candidate (5 /
+  24.68s), unchanged b083989 master (5 / 7.61s), or the fresh integrated full
+  run. This does not erase the original failure or claim a baseline failure.
+  No native recovery source change was bundled.
+
+Implementation copy:
+`C:\Users\david\.codex\worktrees\comic-web-job-log-lifecycle`, local branch
+`fix/web-job-log-lifecycle-20261208`; PR remote branch `feat/web-job-log-browser`.
+Checkpoint **6dc9674** was pushed and recorded in
+[7527290361](https://github.com/Decksx/cbz-automation-suite/pull/225#issuecomment-7527290361),
+confirmed **#7560**, before integration/final validation. Review copy
+`review-comic226-79aac92` is retained at verified master b083989 pending its
+inactive/unbound cleanup check; no unverified copy was deleted. The current
+relay-bound swarm workspace remains in place. Source protocol and checkpoint
+are `docs/web_console_browser_logs.md` and
+`docs/development_log_2026-12-05_web_browser.md`; the final full-run completion
+receipt is on #225. Next: Claude reviews 72938b1 and verifies exact-head gates.
+Manual accessibility, actual detached maintenance and rollout remain open.
+No live deployment, production-library action or historical ledger rewrite.
+
 ## M4c HTTP admission response corrected (2026-12-05 07:14 UTC)
 
 Context **#268** merged as **be4c2e2e749ed9feaeb2ee78e652f134c022c789**;
