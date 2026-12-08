@@ -1,5 +1,36 @@
 # Agent Swarm imported project context
 
+## Node harness CI budget follow-up (2026-12-08 UTC)
+
+Comic **#225** at **b1feaa0** is independently approved in
+[7528416028](https://github.com/Decksx/cbz-automation-suite/pull/225#issuecomment-7528416028),
+with clean connector **7528408266** and 10/10 Claude mutants. PR CI
+**48140724991** succeeds: **7,738 passed / 6 skipped / 648.02s**. Push CI
+**48140710358** attempt 1 fails two Node 20s subprocess timeouts (**7,736 /
+6 / 2 failures / 939.00s**); one supported unchanged-head retry again times
+out decoder case0 (**7,737 / 6 / 1 failure / 779.02s**). Both failed attempts
+remain evidence; the requested both-green merge handoff is not sent.
+
+Codex pushes new test-harness-only exact
+**9a8621c50c21b872b743a77341fe237d4138e338**. The two pure Node subprocess
+budgets become bounded **60s**, with every assertion/test body proven
+AST-identical after normalizing only the timeout keyword. Runtime bytes
+remain identical to b1feaa0. Normal checks: **10 passed / 2.41s**. Two
+process-local payload mutants (corrupt decoder text, remove model trimming)
+produce three assertion failures (**3 failed / 7 passed / 2.53s**), without
+changing repository runtime files. The new head requires fresh peer review,
+both CI events and clean connector; prior approval is not backfilled.
+[Review handoff 7529344936](https://github.com/Decksx/cbz-automation-suite/pull/225#issuecomment-7529344936),
+confirmed **#7590**. No further unchanged retries or gate waiver.
+
+Context **#271** exact **bfa123c** is fact-approved in **7528435393**, connector
+clean, and all four jobs succeed in CI **48141020939**. Its historical cutoff
+stays unchanged. This context follow-up is stacked on that approved head:
+merge #271 unchanged first, then retarget/review this follow-up against actual
+main and require its fresh exact-head CI. No merge or deployment is claimed;
+manual accessibility and actual detached maintenance remain rollout gates.
+
+
 ## Polling rollback witness closes review gap (2026-12-08 UTC)
 
 Context **#270** merged as **959c0a8bd98d56ce9d54e434dc230987033e49db**.
