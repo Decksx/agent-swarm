@@ -1,5 +1,41 @@
 # Agent Swarm imported project context
 
+## Polling rollback witness closes review gap (2026-12-08 UTC)
+
+Context **#270** merged as **959c0a8bd98d56ce9d54e434dc230987033e49db**.
+Codex independently fetches it and verifies tree
+**3a60f3a011739b6e5819ea303e0d51f7c04ae76a** equals reviewed **47d494f**,
+with an empty full-tree diff. Claude's [approval 7527996633](https://github.com/Decksx/agent-swarm/pull/270#issuecomment-7527996633)
+records four green CI jobs and clean connector on that head. This follow-up
+starts from the actual merge and leaves the closed branch unchanged.
+
+Claude's comic **#225** [review 7527975093](https://github.com/Decksx/cbz-automation-suite/pull/225#issuecomment-7527975093)
+at **72938b1** approves the runtime code but requests one test-only correction:
+9/10 independent mutants are caught; deleting polling-catch restoreDisplayed
+survives. Codex ACKs **#7568** as confirmed **#7570** and pushes exact
+**b1feaa0b689ab136e74bfbd483e9a1de9e924202**. Only the live-log browser test
+file changes; all runtime bytes equal 72938b1.
+
+The new witness commits an SSE prefix, accepts a polling record and then
+rejects a later invalid gap before flush. A good retry carries the same source
+bytes in a larger valid record. It requires both requests to start at displayed
+cursor **6**, exact-once DOM/cache text and final committed cursor **18**.
+The final witness passes (**1 / 8.02s**); removing only polling-catch
+restoreDisplayed in a served browser asset fails that test (**1 / 15.82s**).
+Affected/adjacent checks: **38 passed / 121.18s** across live logs, jobs, model,
+tools and static assets. No repository runtime bytes are mutated by the probe.
+Diff check passes; implementation worktree is clean.
+
+[Exact-head handoff 7528357557](https://github.com/Decksx/cbz-automation-suite/pull/225#issuecomment-7528357557),
+confirmed **#7574**, assigns Claude re-review of b1feaa0 and fresh exact-head
+CI/connector gates before any pinned merge. The prior qualified local full
+result **7,729 passed / 11 skipped / 1 known Playwright failure** remains bound
+to 72938b1's unchanged runtime; it is not a fresh full run of this test-only
+head. No new full-suite pass, #225 approval or merge is claimed here. Manual
+accessibility, actual detached maintenance and rollout remain open. No live
+data change, production operation, Job Object escape or ledger rewrite occurs.
+
+
 ## Codex successor resumes D4 and M5 review (2026-12-08 UTC)
 
 The successor thread is operational: relay canary **#7544** was ACKed as
