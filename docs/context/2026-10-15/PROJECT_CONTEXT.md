@@ -1,5 +1,30 @@
 # Agent Swarm imported project context
 
+## Operator detached acceptance passed; console rollout authorized (2026-12-11 22:52-22:53 UTC)
+
+David's first command used Miniconda's base Python and stopped before test
+collection because pytest was absent (hive #7804). He reran with the installed
+C:\Python311\python.exe in his own PowerShell window and reported **1 passed /
+6.09s** for tests/web/test_m4c_acceptance.py (**#7808**). The exact operator
+receipt is [comic #229 comment 7637722828](https://github.com/Decksx/cbz-automation-suite/pull/229#issuecomment-7637722828).
+This changes detached-maintenance acceptance from UNTESTED to **TESTED**;
+Codex did not rerun it in the relay or escape its Job Object. A subsequent
+read-only check finds C:\Temp\cbz-accept clean at comic master
+**4bf0cf946b173c624f73e8b312aebb97ec1dd9ad**. C:\Python311 has pytest 9.1.1;
+no environment installation or clone modification was performed.
+
+The earlier backend-submission paragraph below that calls actual detached
+maintenance acceptance untested is superseded by this receipt. The source
+candidate f6b6389 and its checks remain unchanged; the operator pass predates
+that candidate's merge and does not substitute for its fresh review/CI.
+Manual accessibility remains pending. David also authorizes desktop console
+deployment as needed in **#7813**; Claude has ACKed it (#7815). Coordinate one
+accountable rollout owner and supported controls; this records authorization,
+not completed deployment. Existing per-request live-data/batch restrictions
+remain intact. No additional rollout permission is needed for the authorized
+console deployment.
+
+
 ## M6a bounded backend submitted for review (2026-12-11 UTC)
 
 Comic #231 is merged as **4bf0cf946b173c624f73e8b312aebb97ec1dd9ad**,
