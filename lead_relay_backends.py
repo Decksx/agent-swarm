@@ -257,12 +257,19 @@ def proven_idle(backend, processes: ProcessApi, session: Session, attempt) -> st
     UNKNOWN is re-judged only when the backend can retire a record naming
     exactly this run AND the relay has proven the run gone. Then the only
     thing holding the session is the run's own leftover record, which the
-    backend moves aside so later checks don't trip on it again.
+    backend moves aside so later checks don't trip on it again. Claude's
+    leftover is a session file (`retire_record`); Codex's is the turn the
+    killed run left `inProgress` (`reclaim_turns`, which needs the attempt's
+    window and token to prove the turn was this run's).
     """
     state = backend.ownership(session)
     retire = getattr(backend, "retire_record", None)
-    if state != UNKNOWN or retire is None or not run_proven_gone(processes, attempt):
+    reclaim = getattr(backend, "reclaim_turns", None)
+    if state != UNKNOWN or (retire is None and reclaim is None) or \
+            not run_proven_gone(processes, attempt):
         return state
+    if reclaim is not None:
+        return reclaim(session, attempt)
     state = retire(session, attempt["pid"], attempt["proc_start"])
     if state == CLOSED:
         log.warning("%s: %s's session record outlived its run (pid %s); "
