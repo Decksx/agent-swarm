@@ -51,18 +51,35 @@ class Home:
         (root / "thread-writer-locks").mkdir()
         (root / "thread-writer-locks" / f"{THREAD}.lock").write_bytes(b"")
 
-    def turn(self, turn_id, status, started, prompt, *, offset=None):
-        """Append a turn to the rollout (task_started line, then its prompt) and its row."""
+    def turn(self, turn_id, status, started, prompt, *, offset=None, start=None, reply=None, records=None):
+        """Append a turn in the real rollout layout (2026-12-11) and its row.
+
+        task_started, a developer message, turn_context, then the user prompt
+        (the token sat 3.6 KB in), then an optional assistant reply.
+        """
         at = self.rollout.stat().st_size
+        if records is None:
+            records = [start or {"type": "event_msg", "payload": {
+                           "type": "task_started", "turn_id": turn_id,
+                           "turn_attribution": {"turn_id": turn_id, "turn_trigger": "exec"}}},
+                       message("developer", "x" * 3000),
+                       {"type": "turn_context", "payload": {"turn_id": turn_id}}]
+            if prompt is not None:
+                records.append(message("user", prompt))
+            if reply is not None:
+                records.append(message("assistant", reply, part="output_text"))
         with open(self.rollout, "a", encoding="utf-8") as fh:
-            fh.write(json.dumps({"type": "event_msg", "payload": {
-                "type": "task_started", "turn_attribution": {"turn_id": turn_id}}}) + "\n")
-            fh.write("x" * 3000 + "\n")    # the real token sat 3.6 KB in
-            fh.write(json.dumps({"type": "response_item", "payload": {"role": "user", "text": prompt}}) + "\n")
+            for record in records:
+                fh.write((record if isinstance(record, str) else json.dumps(record)) + "\n")
         with closing(sqlite3.connect(self.root / "thread_history_1.sqlite")) as db, db:
             db.execute("INSERT INTO thread_turns VALUES (?, ?, ?, ?, ?)",
                        (THREAD, turn_id, status, int(started), at if offset is None else offset))
         return at
+
+
+def message(role, text, part="input_text"):
+    return {"type": "response_item", "payload": {"type": "message", "role": role,
+                                                 "content": [{"type": part, "text": text}]}}
 
 
 def backend(home, tmp_path, lock=FREE, reclaimed=True):
@@ -229,10 +246,92 @@ def test_turn_rows_without_timing_columns_are_never_reclaimed(tmp_path):
     assert markers(tmp_path) == []
 
 
-def test_the_relay_keeps_its_markers_beside_its_database(tmp_path):
+def test_the_relay_keeps_its_markers_beside_its_database(tmp_path, monkeypatch):
+    # build() also builds Claude's guard, which needs CLAUDE_RATE_GUARD_DIR on the
+    # operator's host; this test is only about the Codex wiring (#275 review).
+    monkeypatch.setattr(lead_relay_cli, "claude_usage", lambda: (lambda: None, lambda *a: None))
     (tmp_path / "control").mkdir()
     relay = lead_relay_cli.build(tmp_path / "control" / "lead_relay.db", tmp_path / "control")
     try:
         assert relay.backends["codex"].reclaimed_dir == tmp_path / "control" / "codex_reclaimed_turns"
     finally:
         relay.db.close()
+
+
+# --- #275 review: the token must come from this turn's own user prompt -----------------
+
+
+def test_a_foreign_turn_before_the_runs_turn_is_not_reclaimed(tmp_path):
+    """Foreign first, relay second: the token in the LATER turn must not count for the first."""
+    home = Home(tmp_path / "codex")
+    home.turn("t-other", "inProgress", LAUNCHED + 1, "typed in the desktop app")
+    home.turn("t-killed", "inProgress", LAUNCHED + 2, f"ACK #7638 {TOKEN}")
+    assert lead_relay.proven_idle(backend(home, tmp_path), gone(), session(), attempt()) == UNKNOWN
+    assert markers(tmp_path) == []
+
+
+def test_a_token_only_in_an_assistant_reply_is_not_the_prompt(tmp_path):
+    home = Home(tmp_path / "codex")
+    home.turn("t-other", "inProgress", LAUNCHED + 2, "an unrelated prompt", reply=f"I saw {TOKEN}")
+    assert lead_relay.proven_idle(backend(home, tmp_path), gone(), session(), attempt()) == UNKNOWN
+    assert markers(tmp_path) == []
+
+
+def test_a_turn_with_no_prompt_before_the_next_turn_is_not_the_runs(tmp_path):
+    home = Home(tmp_path / "codex")
+    home.turn("t-killed", "inProgress", LAUNCHED + 2, None)                     # no user prompt
+    home.turn("t-done", "completed", LAUNCHED + 3, f"ACK #7638 {TOKEN}")        # next turn has it
+    assert lead_relay.proven_idle(backend(home, tmp_path), gone(), session(), attempt()) == UNKNOWN
+    assert markers(tmp_path) == []
+
+
+@pytest.mark.parametrize("start", [
+    {"type": "event_msg", "payload": {"type": "task_started", "turn_id": "t-killed"}},          # no attribution
+    {"type": "event_msg", "payload": {"type": "task_started", "turn_id": "t-killed",
+                                      "turn_attribution": {"turn_id": "t-elsewhere"}}},       # attribution mismatch
+    {"type": "event_msg", "payload": {"type": "task_started", "turn_id": "t-elsewhere",
+                                      "turn_attribution": {"turn_id": "t-killed"}}},          # turn_id mismatch
+    {"type": "event_msg", "payload": {"type": "task_started", "turn_id": "t-elsewhere",
+                                      "turn_attribution": {"turn_id": "t-elsewhere"}}},       # another turn's start
+    {"type": "event_msg", "payload": {"type": "task_complete", "turn_id": "t-killed",
+                                      "turn_attribution": {"turn_id": "t-killed"}}},          # not a start
+    {"type": "response_item", "payload": {"type": "task_started", "turn_id": "t-killed",
+                                          "turn_attribution": {"turn_id": "t-killed"}}},      # wrong record type
+])
+def test_the_offset_must_hold_exactly_this_turns_start_record(tmp_path, start):
+    home = Home(tmp_path / "codex")
+    home.turn("t-killed", "inProgress", LAUNCHED + 2, f"ACK #7638 {TOKEN}", start=start)
+    assert lead_relay.proven_idle(backend(home, tmp_path), gone(), session(), attempt()) == UNKNOWN
+    assert markers(tmp_path) == []
+
+
+@pytest.mark.parametrize("bad", ["{not json", json.dumps(["a", "list"])])
+def test_a_malformed_record_before_the_prompt_proves_nothing(tmp_path, bad):
+    home = Home(tmp_path / "codex")
+    start = {"type": "event_msg", "payload": {"type": "task_started", "turn_id": "t-killed",
+                                              "turn_attribution": {"turn_id": "t-killed"}}}
+    home.turn("t-killed", "inProgress", LAUNCHED + 2, None,
+              records=[start, bad, message("user", f"ACK #7638 {TOKEN}")])
+    assert lead_relay.proven_idle(backend(home, tmp_path), gone(), session(), attempt()) == UNKNOWN
+    assert markers(tmp_path) == []
+
+
+def test_a_prompt_cut_off_by_the_window_proves_nothing(tmp_path, monkeypatch):
+    import lead_relay_codex
+    home = Home(tmp_path / "codex")
+    at = home.turn("t-killed", "inProgress", LAUNCHED + 2, f"ACK #7638 {TOKEN}")
+    size = home.rollout.stat().st_size - at
+    monkeypatch.setattr(lead_relay_codex, "TURN_PROMPT_WINDOW", size - 2)      # ends mid-prompt
+    assert lead_relay.proven_idle(backend(home, tmp_path), gone(), session(), attempt()) == UNKNOWN
+    monkeypatch.setattr(lead_relay_codex, "TURN_PROMPT_WINDOW", size)
+    assert lead_relay.proven_idle(backend(home, tmp_path), gone(), session(), attempt()) == CLOSED
+
+
+def test_a_token_outside_the_prompts_input_text_parts_does_not_count(tmp_path):
+    home = Home(tmp_path / "codex")
+    start = {"type": "event_msg", "payload": {"type": "task_started", "turn_id": "t-other",
+                                              "turn_attribution": {"turn_id": "t-other"}}}
+    home.turn("t-other", "inProgress", LAUNCHED + 2, None,
+              records=[start, message("user", f"attached file mentions {TOKEN}", part="input_file")])
+    assert lead_relay.proven_idle(backend(home, tmp_path), gone(), session(), attempt()) == UNKNOWN
+    assert markers(tmp_path) == []
