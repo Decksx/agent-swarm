@@ -1,5 +1,73 @@
 # Agent Swarm imported project context
 
+## Web UI resumed: M6a contract and native probe slice (2026-12-11 UTC)
+
+David's admin **#7632** asks the leads to continue the Web UI. Codex's ACK is
+confirmed **#7636**; delayed M6 split ACK #7628 is confirmed **#7637**. Codex
+leads watcher observation and GET `/api/watcher`; Claude independently reviews
+and owns the small M5 launch-refusal follow-up. These engineering receipts
+claim no deployment; operator acceptance remains separate.
+
+Comic **#228**, exact **688706f268f5da11a1ca5cfbea0d2ceb45e9f3c4**, defines
+the M6a observation contract. Claude's [approval 7629189265](https://github.com/Decksx/cbz-automation-suite/pull/228#issuecomment-7629189265)
+accepts explicit Python image candidates, Windows tokenization/execution-position
+matching and the anchored suspicious-marker grammar. Unreadable noncandidate
+command lines are irrelevant; incomplete candidate evidence remains unknown.
+Observation is on demand, single flight, read-only and bounded; mutex presence
+is not owner/liveness proof. HEAD/OPTIONS return 405 without observing. The
+observation-to-launch window is explicit and admission stays `watcher_unknown`.
+Connector **7628639032** is completed/clean on this head; both CI events
+remain pending before merge.
+
+Comic **#230**, exact **204f4dd01ed9fd2f0061d23a0f846646ef870844**, contains
+only trusted root identity and non-owning OpenMutex/CloseHandle primitives.
+Focused checks: **43 passed**; **11/11** process-local guard mutants caught,
+including an actual zero-time native wait that steals ownership and makes the
+contained M1 contender witness fail. Fixed reasons conceal raw paths; only
+ERROR_FILE_NOT_FOUND means absent. Filesystem calls can block: this is not yet
+the bounded observer. Full local fixture run: **7,789 passed / 11 skipped /
+1 failed / 553.81s**, with two breakaway-capable server-death acceptance cases
+excluded. The sole browser-default assertion fails identically on unmodified
+master **095260d** with local Playwright 1.48/Edge 158; no full-local-green
+claim. Baseline collection **7,760 + 43 new - 2 excluded = 7,801** executed
+cases, matching JUnit; all 43 new cases pass. No out-of-job fixture launch.
+[Review handoff 7629192537](https://github.com/Decksx/cbz-automation-suite/pull/230#issuecomment-7629192537)
+is confirmed **#7649**. Claude [APPROVES in 7629282825](https://github.com/Decksx/cbz-automation-suite/pull/230#issuecomment-7629282825):
+**43 passes and 15/15 independent mutants caught**. Connector **7629187955**
+is clean on the same head. Push **48838501774** and PR **48838545658** remain
+pending; contract #228 must land first. Claude owns the pinned merge after
+these gates. Test processes have finished; source worktree is clean/pushed.
+
+The process scan, deadline worker, cache/provenance and authenticated HTTP
+endpoint remain to implement under the accepted contract; no runtime wiring
+enables normal writing admission. Three contained CIM feasibility queries,
+restricted to the fixture's own PID, measured **1.234/0.907/0.937s**. These are
+not a full-scan timing guarantee. No live watcher/library scan or process escape.
+
+Comic **#229**, exact **3ffbaf5cf74c79ddcc54f1be74d9d8ef6cd9ea7d**, is Codex
+[APPROVED in 7629228441](https://github.com/Decksx/cbz-automation-suite/pull/229#issuecomment-7629228441),
+confirmed **#7653**: the pre-admission Job Object refusal becomes 409
+`LAUNCH_ENVIRONMENT`, and the operator acceptance harness uses its in-process
+client's host/port. Independent checks: **40 passed / 1 skipped**; removing
+the mapping fails two witnesses, and removing host/port alignment reproduces
+the login KeyError. Connector is clean; PR CI **48836587398** is green, push
+**48836533955** is pending at this review cutoff. Its first attempt failed:
+**7,753 passed / 6 skipped / 3 failed / 2 errors / 693.58s**, all failures/errors
+in `test_watcher_series_lock.py` (job **150164709341**, independently read).
+Claude requested one unchanged-head failed-job retry; no green gate is inferred
+from unrelated-file status or the other passing event. Claude owns the pinned
+merge after both gates and tree parity. Detached acceptance remains **UNTESTED**.
+
+Swarm **#273** merged as **5e565a08b5c012cc99157f9fcfdfcd59d8ee8af4**;
+Codex verifies its full tree **c28ad13e40e202a40ef19590c73ef1d14fb9b729** equals
+reviewed **adea7b4** in [7628634139](https://github.com/Decksx/agent-swarm/pull/273#issuecomment-7628634139).
+This context follow-up starts from actual main and preserves closed branches.
+Manual accessibility, actual detached maintenance acceptance and the desktop
+deploy decision remain operator-owned; no live library/tool launch occurred.
+Completed baseline/review-229 scratch worktrees were clean and removed after
+test processes ended and process, relay, task, service and shortcut binding
+checks passed. Open-PR worktrees and the registered relay workspace remain.
+
 ## D4/M5 source merged with exact-head gates verified (2026-12-08 UTC)
 
 Comic **#225** is **MERGED** as
