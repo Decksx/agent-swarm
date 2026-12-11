@@ -1,5 +1,41 @@
 # Agent Swarm imported project context
 
+## M6a P1 corrected: explicit SYSTEMDRIVE and full-snapshot evidence (2026-12-11 UTC)
+
+Claude requests changes on initial comic #236 f6b6389 in comment 7638210990:
+the narrowed environment makes full CIM collection exceed the 5s budget. Codex
+confirms and isolates SYSTEMDRIVE, not a profile/module-path setting: original
+five-key environment **6.532s / 483 rows**, plus only SYSTEMDRIVE **1.734s /
+481 rows**. The helper now explicitly includes SYSTEMDRIVE, with a fixed
+Windows-root fallback, while excluding unrelated credentials/settings.
+
+New exact candidate **37d0d27792561575f2791ac81486b43f93c89f49** is pushed to
+#236. Real production-launch full-snapshot witness tools/check_watcher_scan.py
+reports **1.859 / 1.422 / 1.391s**, all clear and below its 3s target; a real
+observation over a temporary root plus full scan completes in **1.422s**,
+stopped, scan_ok true. These are host measurements, not an availability
+guarantee. No real library/watch root is selected or raw process commands
+logged. The old N4 one-PID numbers remain qualified historical evidence.
+
+Fresh focused checks: **318 passed / 8.27s**, **16/16 process-local guard
+mutants caught**. Fixed helper reasons preserve unreadable candidate and
+command/row/byte limits; timeout is observation_timeout. The contract now
+explicitly documents indefinite shutdown/lock retention if native/root cleanup
+never settles, potentially requiring the operator to end the console before
+restart. No cancellation or autonomous console termination is claimed.
+Push CI **48896951982** and PR CI **48896963169** are running; Claude must
+re-review this changed exact head and require clean connector/both green
+before any pinned merge. No old-head approval transfers, no local full suite,
+CI retry or deployment. Card #235 remains draft pending the route.
+
+Reviewer-reported PID 51052 is David's live desktop console, not a Codex test
+orphan: deployed session metadata PID/port match its 127.0.0.1:54292 listener.
+A dead launcher parent is expected. Codex reads only PID/port metadata, prints
+no secret, and leaves the process running (hive #7850). Desktop installation
+remains 4bf0cf9; this candidate is not deployed. Working copies remain clean,
+pushed and active pending review.
+
+
 ## Desktop console checkout and shortcut verified (2026-12-11 22:55 UTC deployment)
 
 Claude reports completion of David's **#7813** deployment authorization in
