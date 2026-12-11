@@ -18,7 +18,7 @@ is resumed and a later turn completes (measured 2026-12-11), so the relay held
 codex-lead until an operator rebound it to a new thread, six times. After the
 relay has proven the run and its whole job gone, `reclaim_turns` ties each
 leftover `inProgress` turn to that run (started inside its window, and the
-run's one-time ACK token is in the turn's own prompt) and records the turn in
+run's one-time ACK token is in that turn's own first user prompt) and records the turn in
 a marker file in the relay's control directory, never in Codex's. `ownership`
 then skips marked turns, and the next delivery resumes the same thread.
 """
@@ -280,7 +280,7 @@ class CodexBackend:
         the run and everything in its kill-on-close job is gone. Every
         unmarked inProgress turn on the thread must be this run's: started
         between its launch and its end, with the run's ACK token in the
-        turn's own prompt. If any turn fails that, or the writer lock is held,
+        turn's own first user prompt (`_turn_prompt_has`). If any turn fails that, or the writer lock is held,
         or the rollout can't be read, nothing is marked and the answer is
         UNKNOWN or OPEN, exactly as before.
         """
@@ -368,12 +368,61 @@ class CodexBackend:
 
 
 def _turn_prompt_has(rollout: Path, offset: int, turn_id: str, token: str) -> bool:
-    """The rollout at `offset` starts this turn and its prompt holds `token`."""
+    """The rollout at `offset` starts exactly this turn, and the turn's own
+    first user prompt holds `token`.
+
+    Records are parsed, not searched: the first must be the `task_started`
+    event naming `turn_id`; the answer comes from the first user `message`
+    after it, and only from its `input_text` parts. A later `task_started`
+    (the next turn) before any user prompt, a malformed record, or running
+    off the end of the window is False. A raw substring search was not
+    enough: it found the token in a LATER turn's prompt, or in an assistant
+    or tool record, and reclaimed a turn the run never owned (#275 review).
+    """
     with open(rollout, "rb") as handle:
         handle.seek(offset)
         chunk = handle.read(TURN_PROMPT_WINDOW)
-    first = chunk.split(b"\n", 1)[0]
-    return turn_id.encode() in first and token.encode() in chunk
+    lines = chunk.split(b"\n")
+    if not chunk.endswith(b"\n"):
+        lines = lines[:-1]          # a record cut off by the window is not evidence
+    records = (line for line in lines if line.strip())
+    try:
+        first = json.loads(next(records))
+    except (StopIteration, ValueError):
+        return False
+    if not _starts_turn(first, turn_id):
+        return False
+    for raw in records:
+        try:
+            record = json.loads(raw)
+        except ValueError:
+            return False
+        if not isinstance(record, dict):
+            return False
+        payload = record.get("payload")
+        if not isinstance(payload, dict):
+            continue
+        if record.get("type") == "event_msg" and payload.get("type") == "task_started":
+            return False            # the next turn began: this one has no prompt in reach
+        if record.get("type") == "response_item" and payload.get("type") == "message" \
+                and payload.get("role") == "user":
+            parts = payload.get("content")
+            return isinstance(parts, list) and any(
+                isinstance(part, dict) and part.get("type") == "input_text"
+                and isinstance(part.get("text"), str) and token in part["text"] for part in parts)
+    return False
+
+
+def _starts_turn(record, turn_id: str) -> bool:
+    """The `task_started` event of exactly `turn_id` (layout observed 2026-12-11)."""
+    if not isinstance(record, dict) or record.get("type") != "event_msg":
+        return False
+    payload = record.get("payload")
+    if not isinstance(payload, dict) or payload.get("type") != "task_started":
+        return False
+    attribution = payload.get("turn_attribution")
+    return payload.get("turn_id") == turn_id and isinstance(attribution, dict) \
+        and attribution.get("turn_id") == turn_id
 
 
 # --- §5 a local duration guard for Codex runs ------------------------------------
