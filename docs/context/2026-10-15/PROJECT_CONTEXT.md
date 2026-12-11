@@ -1,5 +1,33 @@
 # Agent Swarm imported project context
 
+## Desktop console checkout and shortcut verified (2026-12-11 22:55 UTC deployment)
+
+Claude reports completion of David's **#7813** deployment authorization in
+**#7820/#7821**: C:\git\ComicAutomation fast-forwarded from 095260d to
+**4bf0cf946b173c624f73e8b312aebb97ec1dd9ad**; --init-state-dir created the
+private G:\ComicAutomation\web-console settings home, and open_state_dir
+validated/closed it. The configuration creation/validation is Claude's receipt,
+not a Codex rerun against G:.
+
+Codex independently reads the desktop checkout HEAD as exact 4bf0cf9 and
+verifies no tracked difference from HEAD. Existing untracked runtime files,
+archives and local work remain untouched; an untracked inventory emitted
+long-path warnings, so no all-files-clean claim is made. Codex also reads the
+existing desktop CBZ Console.lnk without launching or saving it: target
+C:\Python311\pythonw.exe, argument C:\git\ComicAutomation\apps\web_console.py,
+working directory C:\git\ComicAutomation. This confirms the installed launch
+path. Neither lead started a server from a relay-owned Job Object; David
+launches it from the desktop shortcut. No running-server parity is claimed by
+these static checks.
+
+The deployed checkout contains reviewed maintenance/Jobs/log UI and #233's
+romaji fix; admission remains watcher_unknown and writing requests remain
+INCOMPATIBLE. Pending observer #236 and card #235 are not part of this desktop
+deployment. Claude owns their later supported rollout after source gates,
+under the already granted authorization. Manual accessibility remains pending;
+operator detached-maintenance acceptance is TESTED as recorded below.
+
+
 ## Operator detached acceptance passed; console rollout authorized (2026-12-11 22:52-22:53 UTC)
 
 David's first command used Miniconda's base Python and stopped before test
