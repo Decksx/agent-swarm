@@ -11,11 +11,22 @@ Everything read here is Codex's internal storage, not a public API. Anything
 unexpected is UNKNOWN, which holds the delivery. Nothing here ever writes to
 the Codex data directory: no lock file is removed and no turn row is changed
 to make a thread look idle (§2).
+
+A turn the relay itself killed is the one exception to "inProgress is busy".
+Killing `codex exec` leaves its turn `inProgress` forever, even after the thread
+is resumed and a later turn completes (measured 2026-12-11), so the relay held
+codex-lead until an operator rebound it to a new thread, six times. After the
+relay has proven the run and its whole job gone, `reclaim_turns` ties each
+leftover `inProgress` turn to that run (started inside its window, and the
+run's one-time ACK token is in that turn's own first user prompt) and records the turn in
+a marker file in the relay's control directory, never in Codex's. `ownership`
+then skips marked turns, and the next delivery resumes the same thread.
 """
 
 from __future__ import annotations
 
 import json
+import logging
 import math
 import os
 import re
@@ -35,6 +46,12 @@ TURN_COLUMNS = {"thread_id", "status"}
 # don't know, and an unknown layout is not proof of idle (§2).
 TURN_STATUSES = {"inProgress", "completed", "failed", "interrupted"}
 HELD, FREE = "held", "free"
+# How far into a turn's rollout its prompt (and so the ACK token) may sit. The
+# token was 3.6 KB after the turn's offset in the 2026-12-11 orphan.
+TURN_PROMPT_WINDOW = 256 * 1024
+# Clock slack between the relay's launch/end times and Codex's turn timestamps.
+TURN_WINDOW_SLACK = 5.0
+log = logging.getLogger("lead_relay")
 
 
 def probe_lock(path: Path) -> str:
@@ -146,13 +163,17 @@ class CodexBackend:
                  probe: Callable[[Path], str] = probe_lock,
                  app_server: Callable[[], Optional[str]] = desktop_app_server,
                  installed: Callable[[], Optional[str]] = installed_desktop_cli,
-                 bin_dir: Optional[Path] = None, environ=None):
+                 bin_dir: Optional[Path] = None, environ=None,
+                 reclaimed_dir: Optional[Path] = None):
         self.pinned = Path(codex_home) if codex_home else None
         self.environ = os.environ if environ is None else environ
         self.probe = probe
         self.app_server = app_server
         self.installed = installed
         self.bin_dir = bin_dir or Path(os.environ.get("LOCALAPPDATA", "")) / "OpenAI" / "Codex" / "bin"
+        # Markers for turns of runs the relay killed (`reclaim_turns`). None
+        # turns reclaiming off: every inProgress turn is busy, as before.
+        self.reclaimed_dir = Path(reclaimed_dir) if reclaimed_dir else None
 
     @property
     def home(self) -> Path:
@@ -215,17 +236,90 @@ class CodexBackend:
         return rollout
 
     def _turn_in_progress(self, thread: str) -> bool:
-        """A turn row still `inProgress`. Raises when the table is not as
-        expected, including any status outside TURN_STATUSES."""
+        """A turn row still `inProgress`, other than one `reclaim_turns` marked.
+        Raises when the table is not as expected, including any status outside
+        TURN_STATUSES."""
+        return bool(self._live_turns(thread))
+
+    def _live_turns(self, thread: str) -> list:
+        """(turn_id, started_at, rollout_byte_offset) of each unmarked inProgress turn."""
         with _read_only(self.home / "thread_history_1.sqlite") as conn:
-            if not TURN_COLUMNS <= _columns(conn, "thread_turns"):
+            columns = _columns(conn, "thread_turns")
+            if not TURN_COLUMNS <= columns:
                 raise LookupError("thread_turns schema changed")
-            statuses = [row[0] for row in conn.execute(
-                "SELECT status FROM thread_turns WHERE lower(thread_id) = ?", (thread,))]
-        unknown = [s for s in statuses if not isinstance(s, str) or s not in TURN_STATUSES]
+            extra = ("turn_id, started_at, rollout_byte_offset"
+                     if {"turn_id", "started_at", "rollout_byte_offset"} <= columns else "NULL, NULL, NULL")
+            rows = conn.execute(f"SELECT status, {extra} FROM thread_turns WHERE lower(thread_id) = ?",
+                                (thread,)).fetchall()
+        unknown = [r[0] for r in rows if not isinstance(r[0], str) or r[0] not in TURN_STATUSES]
         if unknown:
             raise LookupError(f"unknown turn status {unknown[0]!r}")
-        return "inProgress" in statuses
+        marked = self._marked(thread)
+        return [tuple(r[1:]) for r in rows if r[0] == "inProgress" and r[1] not in marked]
+
+    def _marked(self, thread: str) -> set:
+        """Turn ids reclaimed for this thread. A marker that can't be read, or
+        names another thread, counts for nothing (so its turn stays busy)."""
+        if self.reclaimed_dir is None or not self.reclaimed_dir.is_dir():
+            return set()
+        found = set()
+        for path in self.reclaimed_dir.glob("*.json"):
+            try:
+                marker = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if isinstance(marker, dict) and marker.get("thread") == thread and \
+                    path.stem == marker.get("turn_id"):
+                found.add(marker["turn_id"])
+        return found
+
+    def reclaim_turns(self, session: Session, attempt) -> str:
+        """Mark the inProgress turns `attempt` left behind, then answer afresh.
+
+        Only for the relay's release check, after `run_proven_gone` has shown
+        the run and everything in its kill-on-close job is gone. Every
+        unmarked inProgress turn on the thread must be this run's: started
+        between its launch and its end, with the run's ACK token in the
+        turn's own first user prompt (`_turn_prompt_has`). If any turn fails that, or the writer lock is held,
+        or the rollout can't be read, nothing is marked and the answer is
+        UNKNOWN or OPEN, exactly as before.
+        """
+        if self.reclaimed_dir is None:
+            return UNKNOWN
+        try:
+            thread = session.session_id.lower()
+            rollout = self._rollout(session)
+            if rollout is None or rollout.suffix != ".jsonl":
+                return UNKNOWN   # missing or compressed: the token can't be checked
+            if self.probe(self.home / "thread-writer-locks" / f"{thread}.lock") == HELD:
+                return OPEN
+            start = float(attempt["launched_at"])
+            end = float(attempt["ended_at"] or time.time())
+            token = str(attempt["token"] or "")
+            live = self._live_turns(thread)
+            if not live or not token:
+                return self.ownership(session)
+            for turn_id, started, offset in live:
+                if not turn_id or started is None or offset is None:
+                    return UNKNOWN
+                if not start - TURN_WINDOW_SLACK <= float(started) <= end + TURN_WINDOW_SLACK:
+                    return UNKNOWN
+                if not _turn_prompt_has(rollout, int(offset), str(turn_id), token):
+                    return UNKNOWN
+            self.reclaimed_dir.mkdir(parents=True, exist_ok=True)
+            for turn_id, started, _ in live:
+                marker = {"thread": thread, "turn_id": str(turn_id), "started_at": started,
+                          "attempt_id": attempt["attempt_id"], "recorded_at": time.time()}
+                path = self.reclaimed_dir / f"{turn_id}.json"
+                tmp = path.with_name(path.name + ".tmp")
+                tmp.write_text(json.dumps(marker), encoding="utf-8")
+                os.replace(tmp, path)
+            log.warning("%s: reclaimed %s's turn(s) %s on thread %s after its run was proven gone",
+                        attempt["attempt_id"], attempt["recipient"],
+                        ", ".join(str(t[0]) for t in live), thread)
+        except Exception:  # noqa: BLE001 -- unreadable is not idle (§2)
+            return UNKNOWN
+        return self.ownership(session)
 
     # --- §4 launch
 
@@ -271,6 +365,64 @@ class CodexBackend:
                 return any(token in line for line in handle)
         except Exception:  # noqa: BLE001 -- evidence only; never decides anything
             return None
+
+
+def _turn_prompt_has(rollout: Path, offset: int, turn_id: str, token: str) -> bool:
+    """The rollout at `offset` starts exactly this turn, and the turn's own
+    first user prompt holds `token`.
+
+    Records are parsed, not searched: the first must be the `task_started`
+    event naming `turn_id`; the answer comes from the first user `message`
+    after it, and only from its `input_text` parts. A later `task_started`
+    (the next turn) before any user prompt, a malformed record, or running
+    off the end of the window is False. A raw substring search was not
+    enough: it found the token in a LATER turn's prompt, or in an assistant
+    or tool record, and reclaimed a turn the run never owned (#275 review).
+    """
+    with open(rollout, "rb") as handle:
+        handle.seek(offset)
+        chunk = handle.read(TURN_PROMPT_WINDOW)
+    lines = chunk.split(b"\n")
+    if not chunk.endswith(b"\n"):
+        lines = lines[:-1]          # a record cut off by the window is not evidence
+    records = (line for line in lines if line.strip())
+    try:
+        first = json.loads(next(records))
+    except (StopIteration, ValueError):
+        return False
+    if not _starts_turn(first, turn_id):
+        return False
+    for raw in records:
+        try:
+            record = json.loads(raw)
+        except ValueError:
+            return False
+        if not isinstance(record, dict):
+            return False
+        payload = record.get("payload")
+        if not isinstance(payload, dict):
+            continue
+        if record.get("type") == "event_msg" and payload.get("type") == "task_started":
+            return False            # the next turn began: this one has no prompt in reach
+        if record.get("type") == "response_item" and payload.get("type") == "message" \
+                and payload.get("role") == "user":
+            parts = payload.get("content")
+            return isinstance(parts, list) and any(
+                isinstance(part, dict) and part.get("type") == "input_text"
+                and isinstance(part.get("text"), str) and token in part["text"] for part in parts)
+    return False
+
+
+def _starts_turn(record, turn_id: str) -> bool:
+    """The `task_started` event of exactly `turn_id` (layout observed 2026-12-11)."""
+    if not isinstance(record, dict) or record.get("type") != "event_msg":
+        return False
+    payload = record.get("payload")
+    if not isinstance(payload, dict) or payload.get("type") != "task_started":
+        return False
+    attribution = payload.get("turn_attribution")
+    return payload.get("turn_id") == turn_id and isinstance(attribution, dict) \
+        and attribution.get("turn_id") == turn_id
 
 
 # --- §5 a local duration guard for Codex runs ------------------------------------

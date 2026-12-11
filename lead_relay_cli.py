@@ -61,7 +61,8 @@ def build(db_path: Path, control_dir: Optional[Path]) -> Relay:
              "codex": codex_usage(db_path.with_name("codex_usage.json"),
                                   budget_seconds=codex_budget)}
     return Relay(db_path, Hub(), backends={"claude": ClaudeBackend(processes),
-                                           "codex": CodexBackend()},
+                                           "codex": CodexBackend(
+                                               reclaimed_dir=db_path.with_name("codex_reclaimed_turns"))},
                  processes=processes, usage=usage, control_dir=control_dir)
 
 

@@ -63,6 +63,22 @@ public API.
 | The probe succeeds (released before returning) or the lock file is absent, and `thread_turns` has an `inProgress` row for the id (sqlite `mode=ro`) | UNKNOWN (hold) |
 | The probe succeeds or the file is absent, and there is no `inProgress` row | **CLOSED** |
 
+**Amendment, 2026-12-11: a turn the relay killed.** Killing `codex exec` at
+RUN_TIMEOUT leaves its turn `inProgress` for good, even after the thread is
+resumed and a later turn completes (measured on a throwaway thread). Under the
+table above that held codex-lead forever, six times between 2026-10-24 and
+2026-12-11, each needing an operator to rebind it to a new thread. Now, only in
+the reservation release check and only after `run_proven_gone` has shown the run
+and its kill-on-close job gone, `CodexBackend.reclaim_turns` may mark those
+turns. Every unmarked `inProgress` row on the thread must be the run's: it
+started inside the run's launch-to-end window (5 s slack), the rollout at its
+`rollout_byte_offset` starts that turn, and the run's one-time ACK token is in
+the turn's prompt. If any row fails, or the writer lock is held, or the rollout
+is compressed, nothing is marked and the table above applies unchanged. Marks
+are files in the relay's control directory (`codex_reclaimed_turns/<turn>.json`),
+never in the Codex data directory, and the `inProgress` row itself is never
+changed. A mark covers exactly one turn, so a later run's turn is busy again.
+
 - **No probe lock is held across a return.** `ownership()` acquires the lock,
   releases it, and only then returns. It is called from three places in
   `lead_relay.py`:
@@ -77,7 +93,7 @@ public API.
   last result for UNKNOWN or OPEN only. A cached CLOSED result is never used to
   spawn.
 - **Never manufacture CLOSED.** Never delete lock files, and never clear
-  `inProgress` rows.
+  `inProgress` rows. (A reclaimed turn, above, is skipped by the relay, not cleared.)
 
 ## 3. The OPEN path: `codex queue`, proof first
 
