@@ -246,10 +246,35 @@ def test_turn_rows_without_timing_columns_are_never_reclaimed(tmp_path):
     assert markers(tmp_path) == []
 
 
-def test_the_relay_keeps_its_markers_beside_its_database(tmp_path, monkeypatch):
-    # build() also builds Claude's guard, which needs CLAUDE_RATE_GUARD_DIR on the
-    # operator's host; this test is only about the Codex wiring (#275 review).
+def _clean_host(monkeypatch):
+    """No operator settings anywhere: not in the process env, and not in the
+    HKCU\\Environment fallback that both readers use on Windows (#275 review)."""
+    import host_settings
+    for name in ("CLAUDE_RATE_GUARD_DIR", lead_relay.RELAY_SECRET):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setattr(host_settings, "setting", lambda name: None)
+    monkeypatch.setitem(lead_relay.Hub.__init__.__kwdefaults__, "user_environment", lambda name: None)
+
+
+def test_a_clean_host_really_lacks_what_build_needs(tmp_path, monkeypatch):
+    """Witness that `_clean_host` is clean: unstubbed, build() refuses."""
+    import lead_chat
+    _clean_host(monkeypatch)
+    (tmp_path / "control").mkdir()
+    with pytest.raises((SystemExit, lead_chat.LeadChatError)):
+        lead_relay_cli.build(tmp_path / "control" / "lead_relay.db", tmp_path / "control")
     monkeypatch.setattr(lead_relay_cli, "claude_usage", lambda: (lambda: None, lambda *a: None))
+    with pytest.raises(lead_chat.LeadChatError):
+        lead_relay_cli.build(tmp_path / "control" / "lead_relay.db", tmp_path / "control")
+
+
+def test_the_relay_keeps_its_markers_beside_its_database(tmp_path, monkeypatch):
+    # build() also builds Claude's guard and the hub client, which need the
+    # operator's CLAUDE_RATE_GUARD_DIR and RELAY_HUB_SECRET; this test is only
+    # about the Codex wiring, so it runs on a simulated clean host (#275 review).
+    _clean_host(monkeypatch)
+    monkeypatch.setattr(lead_relay_cli, "claude_usage", lambda: (lambda: None, lambda *a: None))
+    monkeypatch.setattr(lead_relay_cli, "Hub", lambda: object())
     (tmp_path / "control").mkdir()
     relay = lead_relay_cli.build(tmp_path / "control" / "lead_relay.db", tmp_path / "control")
     try:
