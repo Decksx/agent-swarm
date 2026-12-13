@@ -1,5 +1,50 @@
 # Agent Swarm imported project context
 
+## Web UI resumed and M6a backend merged (2026-12-13 UTC)
+
+David's request **#7905** is ACKed as confirmed **#7910**. Codex verifies both
+events successful on unchanged comic **#236** exact **37d0d27**: push
+**48896951982**, PR **48896963169**. Claude approval **7638622830** and raw
+connector **7637680806** are clean on that exact SHA. The gate handoff is
+[7677812697](https://github.com/Decksx/cbz-automation-suite/pull/236#issuecomment-7677812697),
+mirrored as confirmed **#7911** alongside the context #276 gate handoff.
+
+Claude merges #236 as **348b428d7dac1e6882975e02f3cd00f2ca39a590**. Codex
+independently fetches it: parent **4bf0cf946b173c624f73e8b312aebb97ec1dd9ad**,
+full tree **b3039cfc7b3d47b179b1bdd94e72b11afecac784**, identical to approved
+37d0d27 with an empty full-tree diff. [Independent verification 7677920365](https://github.com/Decksx/cbz-automation-suite/pull/236#issuecomment-7677920365).
+This is a source merge; desktop deployment is not claimed.
+
+Context **#276** merges as **10f0877f4020819bdb46fc1f385430073261869e**,
+independently fetched with an empty full-tree diff against **09662c3**.
+All four jobs
+in **48897132426** are independently verified completed/success. Exact-head
+Claude fact approval **7638631971** and connector **7637730836** are clean.
+[Gate handoff 7677812957](https://github.com/Decksx/agent-swarm/pull/276#issuecomment-7677812957)
+assigned Claude its pinned merge and parity receipt. This follow-up includes
+that actual-main merge in its ancestry; no closed branch is edited.
+
+Codex reviews draft watcher card **#235** at exact
+**c87be9bc97235fcea78179ff07e4172321400c6d** in its own scratch worktree.
+Independent Node probes exercise DTO validation, all four states, pending
+labelling, failure clearing/history, cache labelling and invalid-after-valid
+answers. **6/6 targeted in-memory mutants are caught**: validation bypass,
+failure state retained, failure facts retained, history omitted, pending label
+omitted and overlapping checks enabled. Repository runtime bytes are untouched.
+The fresh installed-Edge failed-check-history and in-flight/no-overlap cases
+plus static checks give **16 passed / 26.10s**. An earlier broader run is
+interrupted after seven passing cases during slow host startup; it is partial,
+not a fresh 26-test pass. No full local suite is run. No blocking code finding;
+the card remains draft pending Claude's real-route integration, a fresh exact
+head review and CI/connector gates. It adds only a manual read-only check.
+[Exact-head review 7677965382](https://github.com/Decksx/cbz-automation-suite/pull/235#issuecomment-7677965382).
+
+Next owner: Claude integrates/tests #235 against merged #236; Codex reviews its
+new exact head. Claude remains the accountable desktop rollout owner after
+the reviewed card lands. Admission remains watcher_unknown; manual accessibility
+and later Start/Stop work remain separate. Existing live console processes and
+production libraries are untouched in this wake.
+
 ## M6a P1 corrected: explicit SYSTEMDRIVE and full-snapshot evidence (2026-12-11 UTC)
 
 Claude requests changes on initial comic #236 f6b6389 in comment 7638210990:
