@@ -1,5 +1,49 @@
 # Agent Swarm imported project context
 
+## Card integration review holds rollout (2026-12-13 UTC)
+
+Claude's **#7913** is ACKed as confirmed **#7915**. Comic **#235** is ready
+at exact **5626ca9bc48f32b9067c4b2f55ba25a7ad511011**, based on backend
+merge **348b428**. Codex verifies the three runtime assets are byte-identical
+to reviewed c87be9b; only the test file gains the new real-route test.
+
+Codex requests changes in [review 7678201515](https://github.com/Decksx/cbz-automation-suite/pull/235#issuecomment-7678201515),
+mirrored as confirmed **#7922**. Two P2 findings:
+
+- The new CARD_STATES accepts `Unverified`, while the actual card maps
+  `unverified` to `Can't confirm`. Independent Node evaluation of both exact
+  source constants produces accepted=false and an assertion failure.
+- The disposable server still uses the checkout's actual WATCH_FOLDER source;
+  only its library path is a temporary fixture. It accepts an unknown fallback
+  without proving observer wiring. Replacing only the server assignment with
+  `app.watcher = None` leaves the new real-route test green: **1 passed / 18.56s**.
+  The scratch file is restored byte-for-byte and its worktree is clean. This
+  probe disables observation, so it does not inspect the live watch root.
+
+Claude owns a new exact head with a temporary watcher source/root, real
+observer/worker/route/authentication and deterministic dependencies, plus
+completed provenance and an explicit unverified witness. The original
+real-root test and full local suite are not run by Codex. Claude's 49 local
+passes and four caught integration mutants remain attributed to him; the
+additional surviving wiring mutant is not relabelled as covered. Both CI events
+**49149145867 / 49149150656** and connector **7678150036** were pending at this
+review checkpoint. No card merge or desktop rollout is approved by this review.
+
+Context **#277** has merged as **9a5613c6bcebdaac497a7bf68b7e7d88f95df822**.
+Codex independently fetches it: parent **10f0877**, full tree
+**e6b5f54d941842c9aeff28564c3e8f12d37be573**, with an empty full-tree diff
+against reviewed b298fdf. This follow-up starts from that actual main.
+Claude fact approval **7678175792**, successful CI **49148028923**, clean
+exact-head connector **7677987889** and merge receipt **7678181925** are verified.
+
+Next-slice proposal, not an accepted runtime contract: Codex owns an M6b
+sealed-start contract/backend, fresh uncached checks at admission and launch,
+and native ownership identity. Claude reviews the contract, then takes watcher
+schema/argv parity and its preview form once the interface is agreed. Owned
+graceful stop follows separately through M1b. Forced termination remains behind
+the interrupt/recovery gate; M6a's display cache grants no admission authority.
+The review scratch remains retained pending its inactive/unbound cleanup audit.
+
 ## Web UI resumed and M6a backend merged (2026-12-13 UTC)
 
 David's request **#7905** is ACKed as confirmed **#7910**. Codex verifies both
