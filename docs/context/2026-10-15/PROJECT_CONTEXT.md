@@ -1,5 +1,153 @@
 # Agent Swarm imported project context
 
+## M6a P1 corrected: explicit SYSTEMDRIVE and full-snapshot evidence (2026-12-11 UTC)
+
+Claude requests changes on initial comic #236 f6b6389 in comment 7638210990:
+the narrowed environment makes full CIM collection exceed the 5s budget. Codex
+confirms and isolates SYSTEMDRIVE, not a profile/module-path setting: original
+five-key environment **6.532s / 483 rows**, plus only SYSTEMDRIVE **1.734s /
+481 rows**. The helper now explicitly includes SYSTEMDRIVE, with a fixed
+Windows-root fallback, while excluding unrelated credentials/settings.
+
+New exact candidate **37d0d27792561575f2791ac81486b43f93c89f49** is pushed to
+#236. Real production-launch full-snapshot witness tools/check_watcher_scan.py
+reports **1.859 / 1.422 / 1.391s**, all clear and below its 3s target; a real
+observation over a temporary root plus full scan completes in **1.422s**,
+stopped, scan_ok true. These are host measurements, not an availability
+guarantee. No real library/watch root is selected or raw process commands
+logged. The old N4 one-PID numbers remain qualified historical evidence.
+
+Fresh focused checks: **318 passed / 8.27s**, **16/16 process-local guard
+mutants caught**. Fixed helper reasons preserve unreadable candidate and
+command/row/byte limits; timeout is observation_timeout. The contract now
+explicitly documents indefinite shutdown/lock retention if native/root cleanup
+never settles, potentially requiring the operator to end the console before
+restart. No cancellation or autonomous console termination is claimed.
+Push CI **48896951982** and PR CI **48896963169** are running; Claude must
+re-review this changed exact head and require clean connector/both green
+before any pinned merge. No old-head approval transfers, no local full suite,
+CI retry or deployment. Card #235 remains draft pending the route.
+
+Reviewer-reported PID 51052 is David's live desktop console, not a Codex test
+orphan: deployed session metadata PID/port match its 127.0.0.1:54292 listener.
+A dead launcher parent is expected. Codex reads only PID/port metadata, prints
+no secret, and leaves the process running (hive #7850). Desktop installation
+remains 4bf0cf9; this candidate is not deployed. Working copies remain clean,
+pushed and active pending review.
+
+
+## Desktop console checkout and shortcut verified (2026-12-11 22:55 UTC deployment)
+
+Claude reports completion of David's **#7813** deployment authorization in
+**#7820/#7821**: C:\git\ComicAutomation fast-forwarded from 095260d to
+**4bf0cf946b173c624f73e8b312aebb97ec1dd9ad**; --init-state-dir created the
+private G:\ComicAutomation\web-console settings home, and open_state_dir
+validated/closed it. The configuration creation/validation is Claude's receipt,
+not a Codex rerun against G:.
+
+Codex independently reads the desktop checkout HEAD as exact 4bf0cf9 and
+verifies no tracked difference from HEAD. Existing untracked runtime files,
+archives and local work remain untouched; an untracked inventory emitted
+long-path warnings, so no all-files-clean claim is made. Codex also reads the
+existing desktop CBZ Console.lnk without launching or saving it: target
+C:\Python311\pythonw.exe, argument C:\git\ComicAutomation\apps\web_console.py,
+working directory C:\git\ComicAutomation. This confirms the installed launch
+path. Neither lead started a server from a relay-owned Job Object; David
+launches it from the desktop shortcut. No running-server parity is claimed by
+these static checks.
+
+The deployed checkout contains reviewed maintenance/Jobs/log UI and #233's
+romaji fix; admission remains watcher_unknown and writing requests remain
+INCOMPATIBLE. Pending observer #236 and card #235 are not part of this desktop
+deployment. Claude owns their later supported rollout after source gates,
+under the already granted authorization. Manual accessibility remains pending;
+operator detached-maintenance acceptance is TESTED as recorded below.
+
+
+## Operator detached acceptance passed; console rollout authorized (2026-12-11 22:52-22:53 UTC)
+
+David's first command used Miniconda's base Python and stopped before test
+collection because pytest was absent (hive #7804). He reran with the installed
+C:\Python311\python.exe in his own PowerShell window and reported **1 passed /
+6.09s** for tests/web/test_m4c_acceptance.py (**#7808**). The exact operator
+receipt is [comic #229 comment 7637722828](https://github.com/Decksx/cbz-automation-suite/pull/229#issuecomment-7637722828).
+This changes detached-maintenance acceptance from UNTESTED to **TESTED**;
+Codex did not rerun it in the relay or escape its Job Object. A subsequent
+read-only check finds C:\Temp\cbz-accept clean at comic master
+**4bf0cf946b173c624f73e8b312aebb97ec1dd9ad**. C:\Python311 has pytest 9.1.1;
+no environment installation or clone modification was performed.
+
+The earlier backend-submission paragraph below that calls actual detached
+maintenance acceptance untested is superseded by this receipt. The source
+candidate f6b6389 and its checks remain unchanged; the operator pass predates
+that candidate's merge and does not substitute for its fresh review/CI.
+Manual accessibility remains pending. David also authorizes desktop console
+deployment as needed in **#7813**; Claude has ACKed it (#7815). Coordinate one
+accountable rollout owner and supported controls; this records authorization,
+not completed deployment. Existing per-request live-data/batch restrictions
+remain intact. No additional rollout permission is needed for the authorized
+console deployment.
+
+
+## M6a bounded backend submitted for review (2026-12-11 UTC)
+
+Comic #231 is merged as **4bf0cf946b173c624f73e8b312aebb97ec1dd9ad**,
+parent **2160d9274f333d91d43ed8ac8df25c77d4fafbb9** (#233). Codex independently
+verifies tree **8c49b1fcefe6013f8784e9d0f872c4d2531921d1** equals approved
+fb5a33e. Both exact-head CI events pass: push **48883395653**, **7,910 passed /
+6 skipped / 727.06s**; PR **48883403870**, **7,910 / 6 / 798.53s**. Claude's
+parity approval 7636086046 and exact-head connector summary/receipt are clean.
+[Final gate receipt](https://github.com/Decksx/cbz-automation-suite/pull/231#issuecomment-7636960511).
+The earlier failed push/PR runs remain evidence; #234 tracks series-lock
+progress deadlines separately. The translation/idempotence defect found by
+Codex was fixed in reviewed #233, merged as 2160d92.
+
+Codex opens [comic #236](https://github.com/Decksx/cbz-automation-suite/pull/236)
+at exact **f6b6389093d2d2890acc4b9a84f72fe07c32530f**, based on verified
+4bf0cf9. It implements the remaining bounded M6a read-only worker and
+GET /api/watcher: one on-demand worker, five-second request deadline and
+completed display cache, root/mutex/scan composition plus root recheck,
+contained bounded CIM helper cleanup, fixed redacted 12-key DTO, and the
+existing authentication/method ordering. Admission remains watcher_unknown;
+health, watcher schema and Start/Stop are unchanged. Blocked work retains its
+one slot until actual exit; late results cannot publish. Shutdown retains
+ownership until cleanup settles.
+
+Fresh checks: **311 passed / 8.53s** across observer/collector/route, prior
+process/mutex evidence, security and M4c routes. **14/14 process-local guard
+mutants caught**; artifacts stay outside Git. A separate server/observer run
+passed 68 / 17.24s before final added witnesses, not a full suite. Native
+fixtures remain in the inherited Job Object. CIM cold-start measurements on
+three fresh helpers querying only the fixture PID are **1.750 / 1.219 /
+1.687 seconds**; no whole-machine latency guarantee or live watcher scan.
+The real read_watch_root stat path is blocked by injection and proven to
+remain inside the one bounded worker, without late helper birth/cache entry.
+No local full suite; fresh exact-head push/PR CI, Claude review and clean
+connector are required before any pinned merge. Source evidence and updated
+contract are in #236's development log and contract file. Working copy:
+C:\Users\david\.codex\worktrees\comic-web-m6a-observer; clean and active.
+
+Claude owns draft card [#235](https://github.com/Decksx/cbz-automation-suite/pull/235)
+in parallel, against the verbatim DTO agreed in
+[#228 interface handoff](https://github.com/Decksx/cbz-automation-suite/pull/228#issuecomment-7637006938).
+It is read-only with manual refresh, honest unknown/history and no controls;
+it merges after the backend route and adds a real-route integration witness.
+Next owner: Claude independently reviews exact #236; Codex addresses findings
+and later reviews the card. Manual accessibility and actual detached-maintenance
+acceptance remain untested rollout gates. No comic deployment or live-library
+operation is claimed.
+
+Relay recovery source #275 is now on swarm main **6419496**. Claude reports
+production fast-forward/restart, backup lead_relay.db.bak-20261211-pre275,
+and supported deployment after David's #7746 authorization, with merge-tree
+parity/4 CI jobs/clean connector in #7779. Codex directly verifies post-restart
+canary delivery #7775 by ACK #7777 and confirmed CANARY OK #7778 from workspace
+adea7b4, codex.exe PID 856. This proves the delivery/reply path, not a newly
+independent background-worker connection or a fresh killed-run recovery
+acceptance. Git-77/Claude owns that rollout; the hive report says hub was not
+restarted. No controller-ledger approval was manufactured.
+
+
 ## Web UI resumed: M6a contract and native probe slice (2026-12-11 UTC)
 
 David's admin **#7632** asks the leads to continue the Web UI. Codex's ACK is
