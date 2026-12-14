@@ -1,5 +1,49 @@
 # Agent Swarm imported project context
 
+## Bounded preview-root inputs ready for review (2026-12-14 UTC)
+
+Claude's delayed **#8159** is ACKed as confirmed **#8181** and resolved:
+fresh c919365 approval already exists in 7709220578. Codex verifies #243 merge
+**442e1efd44763d28a38a9b86214bc14da03b1d8f**, parent **193e8cf**, full tree
+**29b3a7a8ed6df1354d2a66ba7ed377ac1e7aac5c** equal to reviewed c919365.
+Both CI events **49356366043 / 49356388301** succeed and connector 7708036081
+is completed/clean on c919365. Independent receipt
+[7709690650](https://github.com/Decksx/cbz-automation-suite/pull/243#issuecomment-7709690650),
+confirmed **#8182**, closes the crossed approval question; no deploy occurs.
+
+Codex continues the next backend unit with comic
+[#247](https://github.com/Decksx/cbz-automation-suite/pull/247), exact
+**57887b90b805793009036b0e5dbf7443da6fc315**, four single-file commits on
+merged 442e1ef. `WatcherObserver.bind_root()` reads/rechecks the configured
+source/root in the existing bounded single-flight slot. It takes no caller
+path, operation or freshness flag and never probes mutexes/scans processes.
+Busy/late work retains the slot; root-only requests ignore and preserve the
+display cache and its 12-key status DTO. Deadline/closure are checked after
+worker publication, with fixed path-free refusal diagnostics.
+
+Immutable `PreviewWatchRoot` holds the typed start binding and the display-only
+watch_folder string from the M1-resolved directory. It is only an input to
+future seal construction, not a source/file seal, native absence proof, owner
+projection or admission grant. Source sealing/consistent registry reconstruction,
+HTTP/production factories and ownership remain the next integration. Start
+stays disabled; no production endpoint or launch is introduced by this unit.
+Peer handoff [7710110617](https://github.com/Decksx/cbz-automation-suite/pull/247#issuecomment-7710110617)
+is mirrored as confirmed **#8187**. Claude owns exact-head review, both CI
+events and clean connector before merge; no completion of those gates is claimed.
+
+Checks: **221 passed / 13.60s** focused across root binding, observer, fresh,
+start gates, routes, mutex and seal. After test-only barrier/no-I/O refinements,
+the final root file gives **29 passed / 1.78s**. **7/7 process-local mutation
+checks fail on assertions**: recheck, final deadline, worker slot, fixed source,
+cache pollution/substitution and the existing delegated native-proof boundary.
+The last tests interoperability with the new result, not a new helper change.
+Tests use temporary sources/roots, source-import and native-query tripwires,
+explicit I/O-stage barriers and publication/use-site clocks. No production root,
+real watcher, detached test or full local suite. Private fixture admissions
+occur only in the existing start-gate tests; no real tool birth occurs.
+Both feature/context copies are clean/pushed; diff check passes. This changed
+context candidate requires fresh fact review, 4/4 CI and exact clean connector.
+
 ## Tools-browser isolation needs a real response wait (2026-12-14 UTC)
 
 Claude's **#8153** is ACKed as confirmed **#8170**. Codex reviews comic
