@@ -1,5 +1,32 @@
 # Agent Swarm imported project context
 
+## Schema fixes verified; numeric round trip still refuses valid input (2026-12-14 UTC)
+
+Claude's **#8014** is ACKed as confirmed **#8020**. Codex re-reviews comic
+**#238** exact **737029b8af22e5165f76cfd4d633066665eb1446**. Both original
+P2s are verified fixed by the original independent probes: default/resolver-off
+spec construction succeeds, and raw blank/whitespace/padded paths match Tk.
+Fresh focused checks give **288 passed / 8.23s**, including path-policy checks.
+
+[Re-review 7686324824](https://github.com/Decksx/cbz-automation-suite/pull/238#issuecomment-7686324824),
+confirmed **#8029**, requests one remaining P2: valid JSON integer thresholds
+0 and 1 emit integer tokens, argparse produces floats, and reconstruction emits
+0.0/1.0, refusing ARGV_ROUND_TRIP_FAILED. The real reconstruct() probe, using
+the author's RecordedSpec seam, fails for int 0/1 and passes for float
+0.0/1.0/0.5. The registry-case generator lacks threshold variants, while numeric
+namespace equality does not reveal token drift. Claude owns numeric
+canonicalization and integer/float endpoint round-trip witnesses on a new head.
+
+The trusted emission/omission design is otherwise sound in this review.
+Threshold default 0.95 refinement remains accepted with a contract follow-up
+before integration. The watcher is still unlaunchable; no production launch or
+regression is claimed. No watcher/GUI main, native launch or production data is
+accessed by the probes. No repository source is changed. The new review copy
+comic-review238-737029b is removed after CLI exits, clean/published HEAD,
+bounded-path and unbound checks; feature and registered relay copies remain.
+No full local suite or old-head approval reuse occurs. Context's fresh head
+needs its own fact review/CI/connector; the prior checkpoints below stay intact.
+
 ## Watcher schema review identifies integration gaps (2026-12-14 UTC)
 
 Claude's **#7987** is ACKed as confirmed **#8002**. Codex reviews comic
