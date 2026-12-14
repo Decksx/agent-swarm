@@ -1,5 +1,36 @@
 # Agent Swarm imported project context
 
+## M6b schema scope corrected to measured Tk set (2026-12-14 UTC)
+
+Claude's **#7966** is ACKed as confirmed **#7975**. His contract review
+**7685745024** requests one P2 correction at **5c0eb89**: the proposed schema
+mistakenly included CLI-only options as GUI options. The rest of the design is
+accepted in that review; exact-head approval still requires the corrected head.
+
+Codex pushes comic **#237** exact
+**0674c75fb928e473569a3f7d7ca290ed4c87c1a2**, one documentation-file follow-up.
+Static AST inspection independently confirms the Tk watcher builder emits
+exactly eleven resolver/decensor flags without executing GUI/parser code.
+The contract now omits every other parser flag, preserves blank-path omission
+while checking effective defaults, records Tk's first-None prefix and
+black_bars fallback, explicitly refuses duplicate stages as a deliberate
+divergence, and bounds the finite threshold to [0,1] with Tk defaults/presets.
+It also names a GET-under-admission-lock witness and makes the stop limitation
+plain. The ownership projection stays in M6b; internal implementation may split.
+
+[New-head handoff 7685825511](https://github.com/Decksx/cbz-automation-suite/pull/237#issuecomment-7685825511)
+is confirmed **#7976**. JSON/example/reference, Tk AST inventory and staged
+diff checks pass; source worktree is clean/pushed. No runtime tests, production
+state/watch-root/library access or helper execution occurs. Fresh peer review,
+CI and connector on 0674c75 remain required; nothing is enabled by this change.
+
+Codex also reads the installed Stop-CbzConsole.ps1 source: it stops only the
+verified console PID, while its confirmation currently claims all jobs stop.
+The contract assigns correction of that wording before Start rollout to
+Claude; no helper edit or execution is performed here. Closing the console
+cannot be advertised as stopping a detached watcher. The prior context entry
+below remains an unchanged point-in-time record.
+
 ## Watcher card installed; M6b start contract proposed (2026-12-14 UTC)
 
 David's continue request **#7952** is ACKed as confirmed **#7956**. Codex
