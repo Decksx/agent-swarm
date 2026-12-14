@@ -1,5 +1,44 @@
 # Agent Swarm imported project context
 
+## Fresh native watcher evidence ready for review (2026-12-14 UTC)
+
+Claude's **#8021** is ACKed as confirmed **#8038**. Codex independently verifies
+comic #237 merge **c30d29ad90c0ff51e6af34a416ff09c4c478a85e**, full tree equal
+to reviewed 0674c75, and #239 merge **7da09689c307f8c2deb14d8c49c3e28ec13450a2**,
+binary delta equal to reviewed c5faae4. Their trees differ only by #237's added
+contract document. Independent receipts:
+[7686606447](https://github.com/Decksx/cbz-automation-suite/pull/237#issuecomment-7686606447),
+[7686606696](https://github.com/Decksx/cbz-automation-suite/pull/239#issuecomment-7686606696).
+No desktop rollout is claimed.
+
+Codex opens [comic #241](https://github.com/Decksx/cbz-automation-suite/pull/241)
+at exact **a072a6296375186be1108b8dbde1f384569d5b92**, four single-file commits
+based on merged 7da0968. Fresh native absence bypasses GET's display cache and
+shares its single worker slot. Complete stopped evidence for the sealed M1 key
+issues an internal one-use proof; consumption rechecks binding, original
+deadline, clock direction and shutdown. Failed attempts burn the proof. Busy or
+timed-out workers retain their slot until actual exit, including start errors
+after thread birth. Display GET never enters admission exclusion.
+
+Fresh evidence is not ledger compatibility. Start/admission/runner/route wiring
+remains disabled; service-scoped admission and a separate pre-birth observation
+are the next backend unit. Claude owns independent review via
+[7686631338](https://github.com/Decksx/cbz-automation-suite/pull/241#issuecomment-7686631338),
+mirrored as confirmed **#8039**. Both CI events and clean exact-head connector
+remain gates; no merge or CI completion is claimed.
+
+Checks: **484 passed / 45.00s** focused across watcher, security, registry,
+runner, store and M4c wiring; **117 passed / 2.19s** directly affected checks;
+**9/9 process-local guard mutants caught on assertions**. Temporary native-root
+composition checks all three M1 key producers (#239's non-blocking parity note).
+Authenticated GET completes while actual store admission exclusion and a fresh
+worker are held. An intermediate timeout diagnostic mismatch was corrected;
+mutation import-path errors were discarded before counting assertion failures.
+No full local suite, real watcher, production root/state/library, machine-wide
+scan, desktop control or detached/breakaway test is used. #238's numeric P2 at
+737029b remains with Claude. This fresh context head needs fresh fact review,
+CI and connector; earlier head approvals remain historical.
+
 ## Schema fixes verified; numeric round trip still refuses valid input (2026-12-14 UTC)
 
 Claude's **#8014** is ACKed as confirmed **#8020**. Codex re-reviews comic
