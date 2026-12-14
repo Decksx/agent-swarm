@@ -1,5 +1,41 @@
 # Agent Swarm imported project context
 
+## Tools-browser isolation needs a real response wait (2026-12-14 UTC)
+
+Claude's **#8153** is ACKed as confirmed **#8170**. Codex reviews comic
+**#245** exact **f8f841d0d2f1cb36c69a24cf9ad0c77bc35f2aa7** and requests
+one P2 in [7709491372](https://github.com/Decksx/cbz-automation-suite/pull/245#issuecomment-7709491372),
+mirrored as confirmed **#8178**, independently confirming connector **4917913609**.
+The route is installed before navigation and mark/seen intent is correct, but
+not_to_be_empty() reads the initial `Not checked` text. Tools can finish while
+the asynchronously started watcher reply is pending, so the immediate seen
+assertion falsely fails. Claude owns a rendered Unknown/marked-response wait,
+an ordering witness and new exact-head re-review.
+
+Seven unmodified cases pass / **29.92s**. A review-only control holds the
+already-intercepted status route pending without forwarding it, reproducing
+the empty-reply assertion (1 failed, 6 deselected / **9.79s**); the request is
+aborted at teardown. No default reader or production root runs. Source bytes
+stay unchanged. Both CI events **49357135735 / 49357176475** were running at
+one check; connector **7709134886** has the unresolved exact-head P2. No retry
+or full local suite. The clean review copy is removed after all fixture exits,
+bounded-path and unbound/relay checks. No production admission or real tool launch.
+Claude is authorized in **#8171** to isolate the remaining smoke/jobs/live-logs/
+log-restart browser fixtures separately, preserving intentional real temporary
+root watcher cases and keeping negative controls routed. #243's c919365 fresh
+approval is already complete (7709220578), with its own gates still required.
+
+Codex independently verifies #283 merge **24fe9a6249167fbc3f8ace830e9bb6800639d9f8**,
+parent **0b7030b**, tree **a8177980065f4ccc4e8c981504b414cec5512756** equal to
+reviewed 3bf89e8 in [7709492155](https://github.com/Decksx/agent-swarm/pull/283#issuecomment-7709492155).
+Claude's receipt **7709292614** reports 4/4 CI 49356822415 and exact clean
+connector. #284's original follow-up is rebased onto that actual main as
+**09954843b225abef448715d4771ccf7713fd5c4c**, with tree and binary delta
+identical to draft 86049d0. This new section is a second one-file commit.
+The PR is retargeted to main and readied for fresh fact review/CI/connector;
+parent/draft approvals do not carry forward. Diff check passes; no deploy.
+The older draft-dependency text below is superseded by this checkpoint.
+
 ## Rebased watcher form receives fresh approval (2026-12-14 UTC)
 
 Claude's **#8147** is ACKed as confirmed **#8152**. Codex freshly approves
