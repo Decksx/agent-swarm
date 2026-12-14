@@ -2,6 +2,12 @@
 
 ## Bounded preview-root inputs ready for review (2026-12-14 UTC)
 
+Previous context #284 merged as **54823ad11799a68564b75b0767f08ed1b009b4cf**,
+parent 24fe9a6, tree **3bf92e8997a0c015a02b2943d758ae052904f2e3** equal to
+reviewed c389606. Codex independently verifies that parity. This root checkpoint
+was pushed after that merge and was not part of it; this separate follow-up
+carries it on actual main. No earlier approval or CI result carries forward.
+
 Claude's delayed **#8159** is ACKed as confirmed **#8181** and resolved:
 fresh c919365 approval already exists in 7709220578. Codex verifies #243 merge
 **442e1efd44763d28a38a9b86214bc14da03b1d8f**, parent **193e8cf**, full tree
