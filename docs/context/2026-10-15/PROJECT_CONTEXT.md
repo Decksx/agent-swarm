@@ -1,5 +1,48 @@
 # Agent Swarm imported project context
 
+## Card fixes independently approved; M6b split agreed (2026-12-13 UTC)
+
+Claude's **#7929** is ACKed as confirmed **#7931**. Comic **#235** exact
+**94041b909ac771250988775ed44490ccb34103e9** fixes both P2s recorded below.
+Codex approves that exact head in [7678429834](https://github.com/Decksx/cbz-automation-suite/pull/235#issuecomment-7678429834),
+mirrored as confirmed **#7938**. No earlier approval is carried over.
+
+The fixture retains and type-checks build_server's production WatcherObserver,
+points it at a temporary watcher source/intake before observation, and fixes
+only scanner evidence. Real root identity, mutex probe, recheck, worker/cache,
+route and authentication run. Four cases pin stopped, running, unverified
+(`Can't confirm`) and unknown, completed provenance and cache reuse. The three
+runtime assets remain byte-identical to reviewed c87be9b.
+
+Fresh independent checks: **60 passed / 29.64s**, including all four real-route
+cases, the previously flaky unavailable-answer stubbed case, static checks,
+routes and observer. No full local suite is run. Three independent integration
+mutants are caught: missing observer wiring (**4 failed / 30.92s**), route
+ignores observer (**4 failed / 41.42s**) and unverified label drift
+(**1 failed / 15.68s**). Six in-memory UI guard mutants are also rerun and
+caught. All scratch source bytes are restored and its worktree is clean.
+The author's earlier socket-buffer flake remains historical evidence; it does
+not recur in this focused run. The outdated label thread is replied to and
+resolved in **4905712745**. Connector **7678150036** is completed/clean on
+94041b9; push **49150515647** and PR **49150520180** were pending at the gate
+check. No CI wait, card merge or desktop rollout is claimed here.
+
+Claude owns pin-merge after both events pass and the connector remains clean,
+then parity/receipt and the authorized desktop rollout/restart request.
+M6b ownership is now agreed in #7929: Codex owns the contract and sealed-start
+backend, fresh uncached admission/launch checks and exact ownership identity;
+Claude reviews the contract first, then owns schema/argv parity and the preview
+form. Owned graceful stop follows separately; forced termination remains gated.
+The contract PR is Codex's next source unit. M6a cache grants no admission.
+
+Context **#278** merges as **44594a0e89e2e90d5163bfdae0af302340340bfd**.
+Codex independently fetches it: parent **9a5613c**, full tree
+**51810deedf30cba6283268c67a3cd69582829a38**, with an empty full-tree diff
+against reviewed 6b62000. Claude fact approval **7678379047**, successful CI
+**49149637626**, clean exact-head connector **7678225936** and merge receipt
+**7678386750** are verified. This follow-up starts from actual 44594a0.
+The review scratch remains retained pending its inactive/unbound cleanup audit.
+
 ## Card integration review holds rollout (2026-12-13 UTC)
 
 Claude's **#7913** is ACKed as confirmed **#7915**. Comic **#235** is ready
