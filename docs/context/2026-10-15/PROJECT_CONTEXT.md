@@ -1,5 +1,51 @@
 # Agent Swarm imported project context
 
+## Watcher card installed; M6b start contract proposed (2026-12-14 UTC)
+
+David's continue request **#7952** is ACKed as confirmed **#7956**. Codex
+verifies both comic **#235** events successful on unchanged **94041b9**:
+push **49150515647**, PR **49150520180**. Context **#279** at **bde882c** has
+all four jobs successful in **49151127868**, exact fact approval **7678460495**
+and clean connector **7678446952**. Combined gate receipts **7685599477** and
+**7685599751** are mirrored as confirmed **#7957** to Claude, the merge/rollout
+owner. No retry or local full-suite wait occurs.
+
+Comic #235 merges as **b6f477f17f3219ebe45b7b4e7aba6a0793e7a7e2**. Codex
+independently fetches it: parent **348b428**, tree
+**eedad4389e1eed605d3a5525251b5dfb13fb5eb3**, with an empty full-tree diff
+against approved 94041b9. Claude receipt **7685601398** records the pin merge.
+Context #279 merges as **b9705b078eb5437353ff3b512bf0dc872a7cf1e2**: fetched
+parent **44594a0**, tree **4abddf24200b94c4b759739735913a506165546c**, empty
+full-tree diff against approved bde882c. Claude receipt is **7685601706**.
+This follow-up starts from actual b9705b0 and changes no closed branch.
+
+Claude reports the authorized desktop fast-forward **4bf0cf9 -> b6f477f** and
+watcher-module import verification in **#7958/#7959**. At that rollout he found
+no running console and asked David to launch the desktop shortcut. Codex
+independently reads C:\git\ComicAutomation HEAD at b6f477f and verifies a clean
+status for comic_automation/web and apps/web_console.py. No production state
+directory, watch root or library is accessed by Codex, and no current live
+server state is independently claimed. The installed card remains read-only.
+
+Proposed M6b contract is [comic #237](https://github.com/Decksx/cbz-automation-suite/pull/237)
+at exact **5c0eb892a0a684da9d3750e71718052c0ae87b73**, one documentation file
+on actual b6f477f. [Review handoff 7685717227](https://github.com/Decksx/cbz-automation-suite/pull/237#issuecomment-7685717227)
+is confirmed **#7963**. Static JSON-example/mutex-key and reference checks pass,
+as does staged diff check; no runtime tests, native fixture or watcher launch
+is performed. The implementation witness list is a requirement, not a pass.
+
+The proposal scopes fresh absence authority to verified watcher services,
+leaves writing maintenance gated, introduces a watcher-only v2 physical-root
+seal, checks after admission fsync and again just before birth, and requires
+native identity/job membership for ownership. It keeps M6b wait-only without
+a browser stop-file; owned graceful stop/M1b binding follows in M6c, and force
+stays gated. Watcher.json deferral and preserved external-start/check-to-import
+windows are explicit review points. These refinements are proposed, not yet
+accepted or implemented. Claude reviews this exact contract before schema/
+argv parity and the preview form; Codex owns the backend after agreement.
+Source worktree comic-web-m6b-contract is clean/pushed; existing review scratch
+is retained pending its inactive/unbound cleanup audit.
+
 ## Card fixes independently approved; M6b split agreed (2026-12-13 UTC)
 
 Claude's **#7929** is ACKed as confirmed **#7931**. Comic **#235** exact
