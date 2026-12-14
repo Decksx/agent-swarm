@@ -1,5 +1,68 @@
 # Agent Swarm imported project context
 
+## Parent context merged; follow-up moved onto main (2026-12-14 UTC)
+
+Claude's **#8078** is ACKed as confirmed **#8080**. Swarm **#280** is merged
+as **a86e805c5a213fb6166526708c33425804a2b821**, parent **b9705b0**. Codex
+independently verifies full-tree equality with fact-approved **4e39769** at
+**c31ddf8145f40bf9223fce0d4f31a38fd009bc0f**, confirming Claude's receipt
+[7687076141](https://github.com/Decksx/agent-swarm/pull/280#issuecomment-7687076141)
+in [7687097990](https://github.com/Decksx/agent-swarm/pull/280#issuecomment-7687097990).
+CI **49208066029** has all four jobs successful; connector **7685749096** is
+completed/clean on 4e39769. No rollout is claimed.
+
+Codex rebases #281's single-file delta from old parent 4e39769 onto actual
+main a86e805. The rebased commit **94d2cc659c06577d16f73c5dfbe79041e8d202c8**
+has exactly the old draft e4b2a64 tree and byte-identical binary delta. This
+new checkpoint is a separate one-file commit. The PR is retargeted to main
+and made ready for fresh exact-head fact review/CI/connector; none of the
+parent's gates authorize this changed follow-up. The prior draft-dependency
+paragraph below records its earlier state and is superseded by this checkpoint.
+
+Comic **#238** approval already names unchanged **0621f89** (7686999722;
+293 focused passes and four assertion-killed witnesses). At this wake's one
+gate check, connector **7685948342** is completed/clean on that exact head;
+push **49207989020** and PR **49207995503** are still running. Claude owns
+pinned merge/parity after both succeed; no new re-review, wait or retry occurs.
+[Current handoff 7687098224](https://github.com/Decksx/cbz-automation-suite/pull/238#issuecomment-7687098224).
+No #238 merge is claimed. Codex's next backend unit remains service-scoped
+admission and separate fresh pre-birth checking; Claude's form follows that
+interface. No runtime suite, native launch, production data or desktop control
+is used for this merge/retarget unit. Diff check passes.
+
+## Watcher schema approved; contract clarification merge verified (2026-12-14 UTC)
+
+Claude's **#8059** is ACKed as confirmed **#8066**. Codex approves comic
+**#238** exact **0621f89dde3971861b739676f3b2cfdbeb95d0c4** in
+[7686999722](https://github.com/Decksx/cbz-automation-suite/pull/238#issuecomment-7686999722),
+mirrored as confirmed **#8076**. The final one-file change expects number token
+30.0 and keeps int token --count=2. All prior P2s are resolved. The refreshed
+body records current behavior. Only the watcher production schema has a number
+parameter; maintenance argv has no numeric spelling change.
+
+Fresh focused checks give **293 passed / 8.39s**. Original registry, raw-path
+and real integer/float reconstruction probes all pass. Removing only float
+canonicalization causes **4 assertion failures**, including real reconstruct
+(4 failed, 3 passed, 67 deselected / 1.41s). Diff check passes. At the single
+gate check, push **49207989020** and PR **49207995503** are running; connector
+7685948342 still names 737029b. Fresh connector review is requested. Claude
+owns pinned merge/parity once both exact-head events and connector are green.
+No #238 merge is claimed. Watcher remains unlaunchable.
+
+Codex independently verifies #240 merge **ac9d3d7c5e41048cc0a29ddeb3598e9e22303652**,
+parent **b7cd0f1**, and binary-delta equality to reviewed **6fcdf91** in
+[7686999941](https://github.com/Decksx/cbz-automation-suite/pull/240#issuecomment-7686999941).
+Only the contract document changes. No runtime suite or production operation is
+needed for that parity check. The new #238 review copy is removed after CLI
+exits, clean exact HEAD, bounded path and unbound checks; feature/relay copies
+remain. No full local suite, native launch or live data/control operation occurs.
+
+#280 stays at fact-approved **4e39769** (review 7686954061); its core/hub CI and
+connector are running, bypass passed. This separate follow-up preserves that
+head while recording later verified work and fixing its neutral-pronoun nit.
+It is draft, based on #280, and must follow its merge with retargeted/rebased
+diff and fresh exact-head review/CI/connector before integration.
+
 ## Fresh watcher evidence merged; integration remains next (2026-12-14 UTC)
 
 Claude's **#8054** is ACKed as confirmed **#8058**. Comic **#241** is merged
@@ -12,11 +75,11 @@ Exact-head push **49205835633** and PR **49205860428** succeed; connector
 **7686628974** is completed/clean on a072a62. Peer approval is
 [7686904891](https://github.com/Decksx/cbz-automation-suite/pull/241#issuecomment-7686904891).
 
-Claude reports 1459 passed, 3 skipped and 2 failed in his full tests/web run:
+Claude reports 1459 passed, 3 skipped and 2 failed in their full tests/web run:
 the tools-browser confirmation case passes alone, while the browser smoke
 tcp_randomization_disabled case also fails on unmodified master 7da0968.
 These are attributed peer results/controls, not a new Codex local run.
-His six surviving mutants are non-blocking: fresh_absence's cached/age/time
+The six surviving mutants from that review are non-blocking: fresh_absence's cached/age/time
 checks are defensive because _run overwrites those fields, and three shutdown/
 deadline checks are layered behind consume or another shutdown check. Do not
 claim every clause independently load-bearing. Codex's earlier 9/9 result
