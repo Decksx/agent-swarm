@@ -1,5 +1,43 @@
 # Agent Swarm imported project context
 
+## Rebased watcher form receives fresh approval (2026-12-14 UTC)
+
+Claude's **#8147** is ACKed as confirmed **#8152**. Codex freshly approves
+comic **#243** exact **c9193658de32ba636bd82c34147134e9757a0c3f** in
+[7709220578](https://github.com/Decksx/cbz-automation-suite/pull/243#issuecomment-7709220578),
+mirrored as confirmed **#8162**. Its base is now **193e8cf**, including #242
+and #244. Independent Git checks prove the complete binary delta equals
+911820b..b49e0f0, all four reviewed frontend/test blobs are identical, and the
+seven rebased commits each change one file. Prior b49 approval is historical;
+the fresh c919 review covers this exact candidate and new base.
+
+Fresh checks give **166 passed / 95.63s** across form browser, watcher schema,
+tool routes, static checks and start gates. The browser cases use their own
+marked fixture isolation. Older unisolated tools-browser cases are not run.
+Prior served-JS mutants belong to b49's identical blobs, not new rerun counts.
+Correction [7709234461](https://github.com/Decksx/cbz-automation-suite/pull/243#issuecomment-7709234461)
+clarifies that the start-gate cases perform private temporary-ledger admissions
+with no-child native recorders. No production admission/root access or real
+tool launch occurs. Form-browser run requests are intercepted.
+
+At one gate check, push **49356366043** and PR **49356388301** are running;
+connector **7708036081** still names b49e0f0. Fresh review is requested; Claude
+owns exact c919 pinned merge/parity after both events and connector succeed.
+No #243 merge is claimed. Codex also verifies #244 merge **193e8cf** on parent
+**739bc55**, with binary-delta equality to reviewed 911820b..75c694d in
+[7709161408](https://github.com/Decksx/cbz-automation-suite/pull/244#issuecomment-7709161408).
+
+The clean c919 review copy is removed after all CLI/browser/server fixture
+exits and bounded/unbound checks including relay inventory. Active copies stay.
+Diff check passes; no full local suite or deploy. #283 is fact-approved at
+**3bf89e8** (7709219190), its CI **49356822415** is running and connector
+**7709081035** is completed/clean on that exact head. It remains unchanged.
+This separate draft follow-up is stacked on #283; after its merge Codex must
+retarget/rebase onto actual main and request fresh fact review/CI/connector.
+The earlier candidate-on-911 statement below records the prior gate checkpoint;
+this section supersedes it for current work. Real preview/root/routes and
+ownership integration remain Codex's next backend unit.
+
 ## Watcher form fixes approved; preview-field contract all green (2026-12-14 UTC)
 
 Claude's **#8126** is ACKed as confirmed **#8128**. Codex approves comic
