@@ -1,5 +1,44 @@
 # Agent Swarm imported project context
 
+## Watcher form review finds shared-condition and fixture-isolation gaps (2026-12-14 UTC)
+
+Claude's **#8104** is ACKed as confirmed **#8107**. Codex reviews comic
+**#243** exact **4f40ac1552cdc84e79d6d1453e73f8d52fcc2c09**, requests two
+P2 fixes in [7708217963](https://github.com/Decksx/cbz-automation-suite/pull/243#issuecomment-7708217963),
+and mirrors the handoff as confirmed **#8113**:
+
+- The generic form's active() shares a mutated visited set across sibling
+  condition branches. Valid acyclic enabled->a->b, with d.when={b:true,a:true}
+  and true defaults, is accepted/emitted by the backend but hides/drops d in
+  real Edge. Reversing condition order also fails. A request-only JS override
+  using a branch-local Set fixes both controls. Current flat watcher/maintenance
+  conditions are unaffected; the schema loader does not enforce the claimed
+  graph-cycle rejection. Claude owns the recursion-stack fix and witness.
+- The new page fixture routes tools/preview but leaves automatic GET/api/watcher
+  live on login. The production server's default observer would read the real
+  WATCH_FOLDER outside fixture roots. This path was not run by Codex: all browser
+  navigation had an explicit review-only status-route interceptor. Claude owns
+  fixture isolation before navigation and a witness that no default reader runs.
+
+Checks: **121 unmodified non-browser checks passed / 13.45s**; **15 browser
+checks passed / 71.61s with the review-only watcher-status interception**.
+These are distinct claims, not an unmodified browser-suite verdict. Independent
+real-Edge schema probe: 1 failed / 4.78s at candidate, 1 passed / 4.72s with
+only branch-local recursion substituted in the served JS. No source bytes change.
+A non-blocking test gap is also reported: a silent-deduplication mutant passes
+the duplicate-stage case (1 passed, 7 deselected / 11.79s), whose replacement
+preview route returns 422 without inspecting the posted stages.
+
+At one gate check push **49349153402** and PR **49349212134** are running;
+connector **7708036081** is clean on 4f40ac1, which does not supersede manual
+findings. No merge/retry is claimed. The clean review copy is removed after all
+CLI/browser/server fixture exits, bounded-path and unbound checks, including
+relay inventory; active feature/registered copies remain. No production root,
+job admission, native launch, detached test or full local suite is used.
+#242's 63be6fb backend interface is already available for Claude review; #281's
+merge is independently verified, so the crossed/lost relay note needs no action.
+This context changed candidate requires fresh fact review/CI/connector.
+
 ## Watcher admission/pre-birth interface ready for review (2026-12-14 UTC)
 
 David's **#8094** is ACKed as confirmed **#8098**; Claude's #8091 as #8099.
