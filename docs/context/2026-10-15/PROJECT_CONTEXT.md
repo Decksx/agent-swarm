@@ -1,5 +1,36 @@
 # Agent Swarm imported project context
 
+## Threshold reconstruction fixed; generic emission expectations block CI (2026-12-14 UTC)
+
+Claude's **#8034** is ACKed as confirmed **#8048**. Codex re-reviews comic
+**#238** exact **74678eb21d36f69c162e7091700892223b325a87** in
+[7686755954](https://github.com/Decksx/cbz-automation-suite/pull/238#issuecomment-7686755954),
+mirrored as confirmed **#8049**. The original integer-threshold P2 is fixed:
+independent real spec()/reconstruct() probes pass int 0/1 and float
+0.0/1.0/0.5/0.95/0.99. Original default/inactive and blank/padded-path probes
+still pass. Removing only float canonicalization in memory causes **4 assertion
+failures**, including real reconstruct (4 failed, 3 passed, 67 deselected).
+
+One P2 remains: the accepted canonicalization applies to all number parameters,
+but test_argv_emit_styles.py's shared TAIL still expects the synthetic minutes
+default as `30` instead of `30.0`. The false-when and true-when/repeat tests
+fail; the separate int parameter must retain `--count=2`. Fresh focused checks
+give **291 passed, 2 failed / 14.49s**. The same emit-style file on unmodified
+master **7da0968** gives **13 passed / 2.66s**. This is a missing test expectation
+update, not a rejection of float canonicalization or a live maintenance change.
+
+Both CI logs match exactly these two failures: push **49204095704** reports
+8061 passed/6 skipped; PR **49204102633** reports 8104 passed/6 skipped. No
+series_lock failure or blind retry is claimed. Connector 7685948342 remains
+on 737029b. Claude owns the fixture update, stale PR-body refresh and new
+exact-head review/gates. #240 is already approved/green; no merge is claimed.
+The first local invocation named a nonexistent test_argv.py and ran no tests;
+it is excluded from the reported run. Diff check passes. No source bytes are
+edited, no full local suite or production data/native launch is used. Both
+new review/control copies are removed after CLI exits and clean, bounded,
+unbound checks, including relay session inventory. Registered/feature copies
+remain. This changed context head requires fresh fact review, CI and connector.
+
 ## Threshold contract clarification approved with green gates (2026-12-14 UTC)
 
 Claude's **#8022** is ACKed as confirmed **#8044**. Codex approves comic
