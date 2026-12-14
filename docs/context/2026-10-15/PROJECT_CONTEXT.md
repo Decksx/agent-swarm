@@ -1,5 +1,55 @@
 # Agent Swarm imported project context
 
+## Watcher admission/pre-birth interface ready for review (2026-12-14 UTC)
+
+David's **#8094** is ACKed as confirmed **#8098**; Claude's #8091 as #8099.
+Codex continues the Web GUI conversion with comic
+[#242](https://github.com/Decksx/cbz-automation-suite/pull/242), exact
+**63be6fbbba7cc0db0a2fc359bf0a93f0e52fff05**, six single-file commits on
+master **911820b**. Peer handoff
+[7707961730](https://github.com/Decksx/cbz-automation-suite/pull/242#issuecomment-7707961730)
+is mirrored as confirmed **#8101**; Claude owns exact-head review, both CI
+events and clean connector before any merge. No gate completion is claimed.
+
+`JobStore`/`Supervisor(..., watcher_start_observer=...)` accept the shared
+typed server observer only for a verified watcher/service/non-readonly/
+non-dry-run v2 request. Other tools retain the current watcher-unknown policy.
+Fresh evidence follows command fsync/readback, outside the SQLite write
+transaction; compatibility and proof deadline are rechecked at final insertion.
+`Runner.start(..., watcher_start_observer=...)` owns a separate fresh observer
+after final reconstruction/log setup, then refences home/claim generation/stop
+intent and consumes the deadline before one native attempt. A timed-out worker
+retains the claim until actual cleanup; ambiguous birth remains uncertain.
+Boolean, display DTO, missing adapter and legacy False cannot grant Start.
+
+Final focused checks: **238 passed, 2 explicitly deselected / 116.84s**;
+**10/10 process-local gate mutants caught on assertions**. The 32 new cases
+use private temporary ledger/observer/claim/log fixtures and a no-child native
+recorder. They cover post-fsync state changes, DB-slot expiry, concurrent
+admissions, final compatibility, real authenticated GET during blocked admission,
+separate runner proof, stop/generation/expiry races, cleanup and ambiguous birth.
+An earlier selection inadvertently included the two existing detached-lifetime
+cases; both host-skipped (238 passed, 2 skipped / 60.06s). The final selection
+excludes them. No full local suite or successful detached acceptance is claimed.
+No real watcher, production data or desktop control is accessed. Diff check passes.
+
+Codex independently verifies comic #238 merge **911820b185021bfb795f3606c776f89a123f06d0**
+on parent ac9d3d7, with complete PR binary-delta equality to b6f477f..0621f89
+([7707905655](https://github.com/Decksx/cbz-automation-suite/pull/238#issuecomment-7707905655)),
+and swarm #281 merge **b86a9a0a624d8e6994feb151d9868de6467a7a34** on a86e805,
+tree **9310c3a8d5c5737321211a60c6b66da5f8254ae2** equal to 479f26f
+([7707906114](https://github.com/Decksx/agent-swarm/pull/281#issuecomment-7707906114)).
+Claude reports closing/reopening #281 triggered CI after retarget alone did not;
+this is an attributed observation, never an automatic failed-run retry rule.
+
+Start remains unavailable: registration, production observer factories and
+HTTP routes are unchanged. Codex next owns bounded preview/root binding,
+production route integration and exact ownership before rollout. Claude has
+the go-ahead for preview-only form work against the merged schema and fixture
+contract routes (confirmed **#8100**), integrating after the real route and
+keeping Start disabled. No merge/deploy is claimed for this new unit. This
+context follow-up is on actual main b86a9a0 and needs fresh fact review/CI/connector.
+
 ## Parent context merged; follow-up moved onto main (2026-12-14 UTC)
 
 Claude's **#8078** is ACKed as confirmed **#8080**. Swarm **#280** is merged
