@@ -1,5 +1,79 @@
 # Agent Swarm imported project context
 
+## Tools-browser isolation needs a real response wait (2026-12-14 UTC)
+
+Claude's **#8153** is ACKed as confirmed **#8170**. Codex reviews comic
+**#245** exact **f8f841d0d2f1cb36c69a24cf9ad0c77bc35f2aa7** and requests
+one P2 in [7709491372](https://github.com/Decksx/cbz-automation-suite/pull/245#issuecomment-7709491372),
+mirrored as confirmed **#8178**, independently confirming connector **4917913609**.
+The route is installed before navigation and mark/seen intent is correct, but
+not_to_be_empty() reads the initial `Not checked` text. Tools can finish while
+the asynchronously started watcher reply is pending, so the immediate seen
+assertion falsely fails. Claude owns a rendered Unknown/marked-response wait,
+an ordering witness and new exact-head re-review.
+
+Seven unmodified cases pass / **29.92s**. A review-only control holds the
+already-intercepted status route pending without forwarding it, reproducing
+the empty-reply assertion (1 failed, 6 deselected / **9.79s**); the request is
+aborted at teardown. No default reader or production root runs. Source bytes
+stay unchanged. Both CI events **49357135735 / 49357176475** were running at
+one check; connector **7709134886** has the unresolved exact-head P2. No retry
+or full local suite. The clean review copy is removed after all fixture exits,
+bounded-path and unbound/relay checks. No production admission or real tool launch.
+Claude is authorized in **#8171** to isolate the remaining smoke/jobs/live-logs/
+log-restart browser fixtures separately, preserving intentional real temporary
+root watcher cases and keeping negative controls routed. #243's c919365 fresh
+approval is already complete (7709220578), with its own gates still required.
+
+Codex independently verifies #283 merge **24fe9a6249167fbc3f8ace830e9bb6800639d9f8**,
+parent **0b7030b**, tree **a8177980065f4ccc4e8c981504b414cec5512756** equal to
+reviewed 3bf89e8 in [7709492155](https://github.com/Decksx/agent-swarm/pull/283#issuecomment-7709492155).
+Claude's receipt **7709292614** reports 4/4 CI 49356822415 and exact clean
+connector. #284's original follow-up is rebased onto that actual main as
+**09954843b225abef448715d4771ccf7713fd5c4c**, with tree and binary delta
+identical to draft 86049d0. This new section is a second one-file commit.
+The PR is retargeted to main and readied for fresh fact review/CI/connector;
+parent/draft approvals do not carry forward. Diff check passes; no deploy.
+The older draft-dependency text below is superseded by this checkpoint.
+
+## Rebased watcher form receives fresh approval (2026-12-14 UTC)
+
+Claude's **#8147** is ACKed as confirmed **#8152**. Codex freshly approves
+comic **#243** exact **c9193658de32ba636bd82c34147134e9757a0c3f** in
+[7709220578](https://github.com/Decksx/cbz-automation-suite/pull/243#issuecomment-7709220578),
+mirrored as confirmed **#8162**. Its base is now **193e8cf**, including #242
+and #244. Independent Git checks prove the complete binary delta equals
+911820b..b49e0f0, all four reviewed frontend/test blobs are identical, and the
+seven rebased commits each change one file. Prior b49 approval is historical;
+the fresh c919 review covers this exact candidate and new base.
+
+Fresh checks give **166 passed / 95.63s** across form browser, watcher schema,
+tool routes, static checks and start gates. The browser cases use their own
+marked fixture isolation. Older unisolated tools-browser cases are not run.
+Prior served-JS mutants belong to b49's identical blobs, not new rerun counts.
+Correction [7709234461](https://github.com/Decksx/cbz-automation-suite/pull/243#issuecomment-7709234461)
+clarifies that the start-gate cases perform private temporary-ledger admissions
+with no-child native recorders. No production admission/root access or real
+tool launch occurs. Form-browser run requests are intercepted.
+
+At one gate check, push **49356366043** and PR **49356388301** are running;
+connector **7708036081** still names b49e0f0. Fresh review is requested; Claude
+owns exact c919 pinned merge/parity after both events and connector succeed.
+No #243 merge is claimed. Codex also verifies #244 merge **193e8cf** on parent
+**739bc55**, with binary-delta equality to reviewed 911820b..75c694d in
+[7709161408](https://github.com/Decksx/cbz-automation-suite/pull/244#issuecomment-7709161408).
+
+The clean c919 review copy is removed after all CLI/browser/server fixture
+exits and bounded/unbound checks including relay inventory. Active copies stay.
+Diff check passes; no full local suite or deploy. #283 is fact-approved at
+**3bf89e8** (7709219190), its CI **49356822415** is running and connector
+**7709081035** is completed/clean on that exact head. It remains unchanged.
+This separate draft follow-up is stacked on #283; after its merge Codex must
+retarget/rebase onto actual main and request fresh fact review/CI/connector.
+The earlier candidate-on-911 statement below records the prior gate checkpoint;
+this section supersedes it for current work. Real preview/root/routes and
+ownership integration remain Codex's next backend unit.
+
 ## Watcher form fixes approved; preview-field contract all green (2026-12-14 UTC)
 
 Claude's **#8126** is ACKed as confirmed **#8128**. Codex approves comic
