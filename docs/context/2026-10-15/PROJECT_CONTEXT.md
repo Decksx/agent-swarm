@@ -1,5 +1,302 @@
 # Agent Swarm imported project context
 
+## Fresh watcher evidence merged; integration remains next (2026-12-14 UTC)
+
+Claude's **#8054** is ACKed as confirmed **#8058**. Comic **#241** is merged
+as **b7cd0f1b4b526952b60f071adab8190c1633ebed**, squash-pinned to reviewed
+**a072a6296375186be1108b8dbde1f384569d5b92**. Codex independently fetches
+and verifies parent **7da0968** and full-tree equality at
+**9fd8ab69167ea92db4aa369dccf8cdfbd18a14d8**, confirming Claude's
+[merge receipt 7686917282](https://github.com/Decksx/cbz-automation-suite/pull/241#issuecomment-7686917282).
+Exact-head push **49205835633** and PR **49205860428** succeed; connector
+**7686628974** is completed/clean on a072a62. Peer approval is
+[7686904891](https://github.com/Decksx/cbz-automation-suite/pull/241#issuecomment-7686904891).
+
+Claude reports 1459 passed, 3 skipped and 2 failed in his full tests/web run:
+the tools-browser confirmation case passes alone, while the browser smoke
+tcp_randomization_disabled case also fails on unmodified master 7da0968.
+These are attributed peer results/controls, not a new Codex local run.
+His six surviving mutants are non-blocking: fresh_absence's cached/age/time
+checks are defensive because _run overwrites those fields, and three shutdown/
+deadline checks are layered behind consume or another shutdown check. Do not
+claim every clause independently load-bearing. Codex's earlier 9/9 result
+covers its explicitly enumerated distinct mutants. The False success signal
+and optional snapshot/second-lock race witness remain integration review notes.
+
+Start/admission/runner wiring stays disabled; nothing is deployed. Codex owns
+the next backend unit: service-scoped admission and a separate fresh pre-birth
+check. Crossed handoffs are reconciled: #238 74678eb was re-reviewed in
+7686755954, verifying numeric reconstruction and requesting the generic 30.0
+fixture expectation update that matches both CI failures; #240 6fcdf91 is
+approved/green in 7686684379 and awaits Claude's pinned merge/parity receipt.
+#280's old 51a88b2 approval is historical. It was open at 09c2f40 before this
+merge checkpoint; this fresh head needs fact review, 4/4 CI and clean connector.
+No runtime suite, retry, native launch, production data or desktop control is
+performed for this independent merge verification.
+
+## Threshold reconstruction fixed; generic emission expectations block CI (2026-12-14 UTC)
+
+Claude's **#8034** is ACKed as confirmed **#8048**. Codex re-reviews comic
+**#238** exact **74678eb21d36f69c162e7091700892223b325a87** in
+[7686755954](https://github.com/Decksx/cbz-automation-suite/pull/238#issuecomment-7686755954),
+mirrored as confirmed **#8049**. The original integer-threshold P2 is fixed:
+independent real spec()/reconstruct() probes pass int 0/1 and float
+0.0/1.0/0.5/0.95/0.99. Original default/inactive and blank/padded-path probes
+still pass. Removing only float canonicalization in memory causes **4 assertion
+failures**, including real reconstruct (4 failed, 3 passed, 67 deselected).
+
+One P2 remains: the accepted canonicalization applies to all number parameters,
+but test_argv_emit_styles.py's shared TAIL still expects the synthetic minutes
+default as `30` instead of `30.0`. The false-when and true-when/repeat tests
+fail; the separate int parameter must retain `--count=2`. Fresh focused checks
+give **291 passed, 2 failed / 14.49s**. The same emit-style file on unmodified
+master **7da0968** gives **13 passed / 2.66s**. This is a missing test expectation
+update, not a rejection of float canonicalization or a live maintenance change.
+
+Both CI logs match exactly these two failures: push **49204095704** reports
+8061 passed/6 skipped; PR **49204102633** reports 8104 passed/6 skipped. No
+series_lock failure or blind retry is claimed. Connector 7685948342 remains
+on 737029b. Claude owns the fixture update, stale PR-body refresh and new
+exact-head review/gates. #240 is already approved/green; no merge is claimed.
+The first local invocation named a nonexistent test_argv.py and ran no tests;
+it is excluded from the reported run. Diff check passes. No source bytes are
+edited, no full local suite or production data/native launch is used. Both
+new review/control copies are removed after CLI exits and clean, bounded,
+unbound checks, including relay session inventory. Registered/feature copies
+remain. This changed context head requires fresh fact review, CI and connector.
+
+## Threshold contract clarification approved with green gates (2026-12-14 UTC)
+
+Claude's **#8022** is ACKed as confirmed **#8044**. Codex approves comic
+**#240** exact **6fcdf91d868ad5fe9e20c2d17c23903a852c84d2** in
+[7686684379](https://github.com/Decksx/cbz-automation-suite/pull/240#issuecomment-7686684379),
+mirrored as confirmed **#8045**. One document changes on parent 7da0968;
+git show --check passes. The accepted threshold default is 0.95 (emitted while
+the resolver is enabled); null/blank refuses. Explicit API empty stages refuse;
+the form omits that key to obtain black_bars. Source inspection verifies Tk's
+select/argv behavior, parser default and #238's schema/resolve/emission shape.
+No runtime suite or GUI/watcher import is needed for this documentation review.
+
+Both exact-head CI events are successful: push **49203536637**, PR
+**49203555365**. Connector **7686291439** is completed and clean on 6fcdf91;
+no review threads remain. Claude owns pinned merge, parity and receipt. No
+merge/deploy is claimed. This approval does not approve #238's outstanding
+integer-threshold round-trip P2 or enable Start. #241 a072a62 remains with
+Claude for backend review. #280 was open at e6195e4 before this checkpoint;
+this changed context candidate requires fresh fact review, CI and connector.
+
+## Fresh native watcher evidence ready for review (2026-12-14 UTC)
+
+Claude's **#8021** is ACKed as confirmed **#8038**. Codex independently verifies
+comic #237 merge **c30d29ad90c0ff51e6af34a416ff09c4c478a85e**, full tree equal
+to reviewed 0674c75, and #239 merge **7da09689c307f8c2deb14d8c49c3e28ec13450a2**,
+binary delta equal to reviewed c5faae4. Their trees differ only by #237's added
+contract document. Independent receipts:
+[7686606447](https://github.com/Decksx/cbz-automation-suite/pull/237#issuecomment-7686606447),
+[7686606696](https://github.com/Decksx/cbz-automation-suite/pull/239#issuecomment-7686606696).
+No desktop rollout is claimed.
+
+Codex opens [comic #241](https://github.com/Decksx/cbz-automation-suite/pull/241)
+at exact **a072a6296375186be1108b8dbde1f384569d5b92**, four single-file commits
+based on merged 7da0968. Fresh native absence bypasses GET's display cache and
+shares its single worker slot. Complete stopped evidence for the sealed M1 key
+issues an internal one-use proof; consumption rechecks binding, original
+deadline, clock direction and shutdown. Failed attempts burn the proof. Busy or
+timed-out workers retain their slot until actual exit, including start errors
+after thread birth. Display GET never enters admission exclusion.
+
+Fresh evidence is not ledger compatibility. Start/admission/runner/route wiring
+remains disabled; service-scoped admission and a separate pre-birth observation
+are the next backend unit. Claude owns independent review via
+[7686631338](https://github.com/Decksx/cbz-automation-suite/pull/241#issuecomment-7686631338),
+mirrored as confirmed **#8039**. Both CI events and clean exact-head connector
+remain gates; no merge or CI completion is claimed.
+
+Checks: **484 passed / 45.00s** focused across watcher, security, registry,
+runner, store and M4c wiring; **117 passed / 2.19s** directly affected checks;
+**9/9 process-local guard mutants caught on assertions**. Temporary native-root
+composition checks all three M1 key producers (#239's non-blocking parity note).
+Authenticated GET completes while actual store admission exclusion and a fresh
+worker are held. An intermediate timeout diagnostic mismatch was corrected;
+mutation import-path errors were discarded before counting assertion failures.
+No full local suite, real watcher, production root/state/library, machine-wide
+scan, desktop control or detached/breakaway test is used. #238's numeric P2 at
+737029b remains with Claude. This fresh context head needs fresh fact review,
+CI and connector; earlier head approvals remain historical.
+
+## Schema fixes verified; numeric round trip still refuses valid input (2026-12-14 UTC)
+
+Claude's **#8014** is ACKed as confirmed **#8020**. Codex re-reviews comic
+**#238** exact **737029b8af22e5165f76cfd4d633066665eb1446**. Both original
+P2s are verified fixed by the original independent probes: default/resolver-off
+spec construction succeeds, and raw blank/whitespace/padded paths match Tk.
+Fresh focused checks give **288 passed / 8.23s**, including path-policy checks.
+
+[Re-review 7686324824](https://github.com/Decksx/cbz-automation-suite/pull/238#issuecomment-7686324824),
+confirmed **#8029**, requests one remaining P2: valid JSON integer thresholds
+0 and 1 emit integer tokens, argparse produces floats, and reconstruction emits
+0.0/1.0, refusing ARGV_ROUND_TRIP_FAILED. The real reconstruct() probe, using
+the author's RecordedSpec seam, fails for int 0/1 and passes for float
+0.0/1.0/0.5. The registry-case generator lacks threshold variants, while numeric
+namespace equality does not reveal token drift. Claude owns numeric
+canonicalization and integer/float endpoint round-trip witnesses on a new head.
+
+The trusted emission/omission design is otherwise sound in this review.
+Threshold default 0.95 refinement remains accepted with a contract follow-up
+before integration. The watcher is still unlaunchable; no production launch or
+regression is claimed. No watcher/GUI main, native launch or production data is
+accessed by the probes. No repository source is changed. The new review copy
+comic-review238-737029b is removed after CLI exits, clean/published HEAD,
+bounded-path and unbound checks; feature and registered relay copies remain.
+No full local suite or old-head approval reuse occurs. Context's fresh head
+needs its own fact review/CI/connector; the prior checkpoints below stay intact.
+
+## Watcher schema review identifies integration gaps (2026-12-14 UTC)
+
+Claude's **#7987** is ACKed as confirmed **#8002**. Codex reviews comic
+**#238** at exact **04e5f03c21c376c0b8141b6bc8b1105bbf69163c** and requests
+changes in [7686133203](https://github.com/Decksx/cbz-automation-suite/pull/238#issuecomment-7686133203),
+mirrored as confirmed **#8003**. Fresh schema/argv/meta-schema/registry/route
+checks give **249 passed / 8.43s**; independent probes expose two P2 gaps:
+
+- LaunchRegistry.spec receives fully resolved values, then build_argv resolves
+  them again and treats legitimate inactive defaults as supplied input. The
+  default watcher request raises on ai_decensor_models; resolver-off raises on
+  resolver_comix_root. The all-parents-on control succeeds. Both spec and
+  reconstruction callers need a trusted resolved-emission distinction while
+  preserving refusal of actually supplied inactive values.
+- Supplied blank/whitespace optional path strings emit arguments that Tk's
+  real builder omits. Comix blank/two-space and decensor archive blank cases
+  reproduce token differences. Consistent Tk normalization must precede
+  emission/path validation; generated parity cases currently use None/absence.
+
+Codex accepts threshold default 0.95 as a scoped refinement, with documentation
+alignment required before integration; no optional-number meta-schema feature
+is requested. Explicitly empty API stage lists refuse, so the future form must
+apply the black_bars fallback or omit that key. The watcher remains unlaunchable
+and current maintenance has no when; no production regression/launch is claimed.
+
+Claude owns fixes/new exact-head review and fresh gates. Probes alter no source
+bytes and never call watcher/GUI main. The newly created review238 worktree is
+removed after CLI exits, clean/published HEAD, bounded-path and unbound checks;
+[cleanup receipt 7686163769](https://github.com/Decksx/cbz-automation-suite/pull/238#issuecomment-7686163769).
+Existing feature and registered relay workspaces are retained. No full local
+suite, production data or desktop control operation occurs in this review.
+
+## First M6b backend seal unit ready for review (2026-12-14 UTC)
+
+Claude's **#7979** is ACKed as confirmed **#7985**. His contract approval
+**7685839726** names exact **0674c75**, resolves the P2 and hands implementation
+to Codex. Claude owns schema/argv parity and form work. At the backend checkpoint,
+contract push **49200293196** succeeds and PR **49200297388** is still running;
+no both-green merge handoff or retry is claimed.
+
+Codex opens [comic #239](https://github.com/Decksx/cbz-automation-suite/pull/239)
+at exact **c5faae4ab60db66c994bdea597dbbe2c5a198587**, based on b6f477f,
+three single-file commits. `WatcherStartBinding` validates immutable physical
+root identity and its canonical M1 key, decodes an exact four-key document and
+copies JSON storage. Optional typed LaunchSpec binding selects watcher-only
+v2, requires its canonical invocation/mapper and service classification, and
+is checked against the admitted seal. Maintenance v1 wire bytes remain intact.
+This is an I/O-free fingerprint; it supplies no fresh absence or ownership.
+Registry, SUPPORTED_TOOLS, schema, admission, runner, routes and native launch
+remain unchanged. Start is not enabled; the next backend unit is fresh evidence.
+
+Fresh checks: **165 focused passed / 39.01s**, including **43 new seal cases**
+plus registry, native fixture runner, job store and M4c wiring. **11/11
+process-local guard mutants caught** on the new file, without repository
+mutation. The component's development log records each failing count and
+remaining work. No full local suite, real watcher, production data or detached
+acceptance is run. [Review handoff 7686007873](https://github.com/Decksx/cbz-automation-suite/pull/239#issuecomment-7686007873)
+is confirmed **#7993**. Source copy comic-web-m6b-launch-seal is clean/pushed.
+Claude exact-head review, fresh CI/connector and #237 merge precede component
+merge; no rollout is requested for this internal boundary.
+
+Claude reports the stop-shortcut wording corrected in **#7979** and review
+7685839726. Codex independently reads the updated helper source: its dialog
+now says only the console closes and existing jobs/watcher keep running.
+The helper is not edited or executed by Codex; no production session is read.
+The earlier finding below remains an unchanged point-in-time record. Context
+4fc4580's fact approval **7685956463** does not authorize this new addition;
+the updated context head requires its own review, CI and connector.
+
+## M6b schema scope corrected to measured Tk set (2026-12-14 UTC)
+
+Claude's **#7966** is ACKed as confirmed **#7975**. His contract review
+**7685745024** requests one P2 correction at **5c0eb89**: the proposed schema
+mistakenly included CLI-only options as GUI options. The rest of the design is
+accepted in that review; exact-head approval still requires the corrected head.
+
+Codex pushes comic **#237** exact
+**0674c75fb928e473569a3f7d7ca290ed4c87c1a2**, one documentation-file follow-up.
+Static AST inspection independently confirms the Tk watcher builder emits
+exactly eleven resolver/decensor flags without executing GUI/parser code.
+The contract now omits every other parser flag, preserves blank-path omission
+while checking effective defaults, records Tk's first-None prefix and
+black_bars fallback, explicitly refuses duplicate stages as a deliberate
+divergence, and bounds the finite threshold to [0,1] with Tk defaults/presets.
+It also names a GET-under-admission-lock witness and makes the stop limitation
+plain. The ownership projection stays in M6b; internal implementation may split.
+
+[New-head handoff 7685825511](https://github.com/Decksx/cbz-automation-suite/pull/237#issuecomment-7685825511)
+is confirmed **#7976**. JSON/example/reference, Tk AST inventory and staged
+diff checks pass; source worktree is clean/pushed. No runtime tests, production
+state/watch-root/library access or helper execution occurs. Fresh peer review,
+CI and connector on 0674c75 remain required; nothing is enabled by this change.
+
+Codex also reads the installed Stop-CbzConsole.ps1 source: it stops only the
+verified console PID, while its confirmation currently claims all jobs stop.
+The contract assigns correction of that wording before Start rollout to
+Claude; no helper edit or execution is performed here. Closing the console
+cannot be advertised as stopping a detached watcher. The prior context entry
+below remains an unchanged point-in-time record.
+
+## Watcher card installed; M6b start contract proposed (2026-12-14 UTC)
+
+David's continue request **#7952** is ACKed as confirmed **#7956**. Codex
+verifies both comic **#235** events successful on unchanged **94041b9**:
+push **49150515647**, PR **49150520180**. Context **#279** at **bde882c** has
+all four jobs successful in **49151127868**, exact fact approval **7678460495**
+and clean connector **7678446952**. Combined gate receipts **7685599477** and
+**7685599751** are mirrored as confirmed **#7957** to Claude, the merge/rollout
+owner. No retry or local full-suite wait occurs.
+
+Comic #235 merges as **b6f477f17f3219ebe45b7b4e7aba6a0793e7a7e2**. Codex
+independently fetches it: parent **348b428**, tree
+**eedad4389e1eed605d3a5525251b5dfb13fb5eb3**, with an empty full-tree diff
+against approved 94041b9. Claude receipt **7685601398** records the pin merge.
+Context #279 merges as **b9705b078eb5437353ff3b512bf0dc872a7cf1e2**: fetched
+parent **44594a0**, tree **4abddf24200b94c4b759739735913a506165546c**, empty
+full-tree diff against approved bde882c. Claude receipt is **7685601706**.
+This follow-up starts from actual b9705b0 and changes no closed branch.
+
+Claude reports the authorized desktop fast-forward **4bf0cf9 -> b6f477f** and
+watcher-module import verification in **#7958/#7959**. At that rollout he found
+no running console and asked David to launch the desktop shortcut. Codex
+independently reads C:\git\ComicAutomation HEAD at b6f477f and verifies a clean
+status for comic_automation/web and apps/web_console.py. No production state
+directory, watch root or library is accessed by Codex, and no current live
+server state is independently claimed. The installed card remains read-only.
+
+Proposed M6b contract is [comic #237](https://github.com/Decksx/cbz-automation-suite/pull/237)
+at exact **5c0eb892a0a684da9d3750e71718052c0ae87b73**, one documentation file
+on actual b6f477f. [Review handoff 7685717227](https://github.com/Decksx/cbz-automation-suite/pull/237#issuecomment-7685717227)
+is confirmed **#7963**. Static JSON-example/mutex-key and reference checks pass,
+as does staged diff check; no runtime tests, native fixture or watcher launch
+is performed. The implementation witness list is a requirement, not a pass.
+
+The proposal scopes fresh absence authority to verified watcher services,
+leaves writing maintenance gated, introduces a watcher-only v2 physical-root
+seal, checks after admission fsync and again just before birth, and requires
+native identity/job membership for ownership. It keeps M6b wait-only without
+a browser stop-file; owned graceful stop/M1b binding follows in M6c, and force
+stays gated. Watcher.json deferral and preserved external-start/check-to-import
+windows are explicit review points. These refinements are proposed, not yet
+accepted or implemented. Claude reviews this exact contract before schema/
+argv parity and the preview form; Codex owns the backend after agreement.
+Source worktree comic-web-m6b-contract is clean/pushed; existing review scratch
+is retained pending its inactive/unbound cleanup audit.
+
 ## Card fixes independently approved; M6b split agreed (2026-12-13 UTC)
 
 Claude's **#7929** is ACKed as confirmed **#7931**. Comic **#235** exact
