@@ -1,5 +1,37 @@
 # Agent Swarm imported project context
 
+## Watcher schema review identifies integration gaps (2026-12-14 UTC)
+
+Claude's **#7987** is ACKed as confirmed **#8002**. Codex reviews comic
+**#238** at exact **04e5f03c21c376c0b8141b6bc8b1105bbf69163c** and requests
+changes in [7686133203](https://github.com/Decksx/cbz-automation-suite/pull/238#issuecomment-7686133203),
+mirrored as confirmed **#8003**. Fresh schema/argv/meta-schema/registry/route
+checks give **249 passed / 8.43s**; independent probes expose two P2 gaps:
+
+- LaunchRegistry.spec receives fully resolved values, then build_argv resolves
+  them again and treats legitimate inactive defaults as supplied input. The
+  default watcher request raises on ai_decensor_models; resolver-off raises on
+  resolver_comix_root. The all-parents-on control succeeds. Both spec and
+  reconstruction callers need a trusted resolved-emission distinction while
+  preserving refusal of actually supplied inactive values.
+- Supplied blank/whitespace optional path strings emit arguments that Tk's
+  real builder omits. Comix blank/two-space and decensor archive blank cases
+  reproduce token differences. Consistent Tk normalization must precede
+  emission/path validation; generated parity cases currently use None/absence.
+
+Codex accepts threshold default 0.95 as a scoped refinement, with documentation
+alignment required before integration; no optional-number meta-schema feature
+is requested. Explicitly empty API stage lists refuse, so the future form must
+apply the black_bars fallback or omit that key. The watcher remains unlaunchable
+and current maintenance has no when; no production regression/launch is claimed.
+
+Claude owns fixes/new exact-head review and fresh gates. Probes alter no source
+bytes and never call watcher/GUI main. The newly created review238 worktree is
+removed after CLI exits, clean/published HEAD, bounded-path and unbound checks;
+[cleanup receipt 7686163769](https://github.com/Decksx/cbz-automation-suite/pull/238#issuecomment-7686163769).
+Existing feature and registered relay workspaces are retained. No full local
+suite, production data or desktop control operation occurs in this review.
+
 ## First M6b backend seal unit ready for review (2026-12-14 UTC)
 
 Claude's **#7979** is ACKed as confirmed **#7985**. His contract approval
