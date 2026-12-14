@@ -1,5 +1,42 @@
 # Agent Swarm imported project context
 
+## First M6b backend seal unit ready for review (2026-12-14 UTC)
+
+Claude's **#7979** is ACKed as confirmed **#7985**. His contract approval
+**7685839726** names exact **0674c75**, resolves the P2 and hands implementation
+to Codex. Claude owns schema/argv parity and form work. At the backend checkpoint,
+contract push **49200293196** succeeds and PR **49200297388** is still running;
+no both-green merge handoff or retry is claimed.
+
+Codex opens [comic #239](https://github.com/Decksx/cbz-automation-suite/pull/239)
+at exact **c5faae4ab60db66c994bdea597dbbe2c5a198587**, based on b6f477f,
+three single-file commits. `WatcherStartBinding` validates immutable physical
+root identity and its canonical M1 key, decodes an exact four-key document and
+copies JSON storage. Optional typed LaunchSpec binding selects watcher-only
+v2, requires its canonical invocation/mapper and service classification, and
+is checked against the admitted seal. Maintenance v1 wire bytes remain intact.
+This is an I/O-free fingerprint; it supplies no fresh absence or ownership.
+Registry, SUPPORTED_TOOLS, schema, admission, runner, routes and native launch
+remain unchanged. Start is not enabled; the next backend unit is fresh evidence.
+
+Fresh checks: **165 focused passed / 39.01s**, including **43 new seal cases**
+plus registry, native fixture runner, job store and M4c wiring. **11/11
+process-local guard mutants caught** on the new file, without repository
+mutation. The component's development log records each failing count and
+remaining work. No full local suite, real watcher, production data or detached
+acceptance is run. [Review handoff 7686007873](https://github.com/Decksx/cbz-automation-suite/pull/239#issuecomment-7686007873)
+is confirmed **#7993**. Source copy comic-web-m6b-launch-seal is clean/pushed.
+Claude exact-head review, fresh CI/connector and #237 merge precede component
+merge; no rollout is requested for this internal boundary.
+
+Claude reports the stop-shortcut wording corrected in **#7979** and review
+7685839726. Codex independently reads the updated helper source: its dialog
+now says only the console closes and existing jobs/watcher keep running.
+The helper is not edited or executed by Codex; no production session is read.
+The earlier finding below remains an unchanged point-in-time record. Context
+4fc4580's fact approval **7685956463** does not authorize this new addition;
+the updated context head requires its own review, CI and connector.
+
 ## M6b schema scope corrected to measured Tk set (2026-12-14 UTC)
 
 Claude's **#7966** is ACKed as confirmed **#7975**. His contract review
