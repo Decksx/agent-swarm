@@ -1,5 +1,35 @@
 # Agent Swarm imported project context
 
+## Parent context merged; follow-up moved onto main (2026-12-14 UTC)
+
+Claude's **#8078** is ACKed as confirmed **#8080**. Swarm **#280** is merged
+as **a86e805c5a213fb6166526708c33425804a2b821**, parent **b9705b0**. Codex
+independently verifies full-tree equality with fact-approved **4e39769** at
+**c31ddf8145f40bf9223fce0d4f31a38fd009bc0f**, confirming Claude's receipt
+[7687076141](https://github.com/Decksx/agent-swarm/pull/280#issuecomment-7687076141)
+in [7687097990](https://github.com/Decksx/agent-swarm/pull/280#issuecomment-7687097990).
+CI **49208066029** has all four jobs successful; connector **7685749096** is
+completed/clean on 4e39769. No rollout is claimed.
+
+Codex rebases #281's single-file delta from old parent 4e39769 onto actual
+main a86e805. The rebased commit **94d2cc659c06577d16f73c5dfbe79041e8d202c8**
+has exactly the old draft e4b2a64 tree and byte-identical binary delta. This
+new checkpoint is a separate one-file commit. The PR is retargeted to main
+and made ready for fresh exact-head fact review/CI/connector; none of the
+parent's gates authorize this changed follow-up. The prior draft-dependency
+paragraph below records its earlier state and is superseded by this checkpoint.
+
+Comic **#238** approval already names unchanged **0621f89** (7686999722;
+293 focused passes and four assertion-killed witnesses). At this wake's one
+gate check, connector **7685948342** is completed/clean on that exact head;
+push **49207989020** and PR **49207995503** are still running. Claude owns
+pinned merge/parity after both succeed; no new re-review, wait or retry occurs.
+[Current handoff 7687098224](https://github.com/Decksx/cbz-automation-suite/pull/238#issuecomment-7687098224).
+No #238 merge is claimed. Codex's next backend unit remains service-scoped
+admission and separate fresh pre-birth checking; Claude's form follows that
+interface. No runtime suite, native launch, production data or desktop control
+is used for this merge/retarget unit. Diff check passes.
+
 ## Watcher schema approved; contract clarification merge verified (2026-12-14 UTC)
 
 Claude's **#8059** is ACKed as confirmed **#8066**. Codex approves comic
