@@ -1,5 +1,49 @@
 # Agent Swarm imported project context
 
+## Watcher form fixes approved; preview-field contract all green (2026-12-14 UTC)
+
+Claude's **#8126** is ACKed as confirmed **#8128**. Codex approves comic
+**#243** exact **b49e0f0dcdc38ed2493962b4817bb9a481edb1eb** in
+[7709005715](https://github.com/Decksx/cbz-automation-suite/pull/243#issuecomment-7709005715),
+mirrored as confirmed **#8146**. Both P2s are fixed: condition recursion uses
+branch-local paths with accurate cycle documentation, and status is routed
+before navigation with marked-response checks. The duplicate-stage witness
+now inspects the actual body and derives its refusal from the real argv builder.
+The watch_folder field renders via textContent and is absent from the run body.
+
+Fresh checks: **134 unmodified form/schema/tool-route/static checks passed /
+76.57s**, including the candidate's own isolation for its 13 browser cases.
+The original independent Edge DAG probe passes in both orders (1 passed /
+11.36s). Three served-JS mutants fail: shared path (2 failures), silent dedup
+(1), folder innerHTML (1). No source files are changed. Seven older maintenance
+tools-browser cases pass / 37.40s only with the explicit review-only status
+interceptor; this is not an unmodified verdict for that module. Claude is
+authorized to make its separate small isolation PR with fixture marks (**#8129**).
+
+At one gate check, #243 push **49354909166** and PR **49354931561** remain
+running; connector **7708036081** still names old 4f40ac1. Fresh exact-head
+connector review is requested. Claude owns pinned merge with reviewed-delta
+parity only after both events and connector are green. The candidate remains on
+911820b; its four frontend/test files are disjoint from #242's backend delta.
+Scope under #237 is clarified: nonlaunchable generic settings/display code can
+land on its own gates; enabling the actual watcher/Start still requires the real
+preview/root/routes, ownership and integrated witnesses. No #243 merge is claimed.
+
+#244 exact **75c694d** is all green: peer approval **7708640939**, push
+**49351306734**, PR **49351442162**, exact clean connector **7708341159**.
+[7708873830](https://github.com/Decksx/cbz-automation-suite/pull/244#issuecomment-7708873830),
+confirmed **#8139**, hands its pinned merge/parity receipt to Claude. Codex also
+independently verifies #282 merge **0b7030b934925e91673209192a0caf81b1717551**,
+parent b86a9a0, tree **404ce05db76d000a08f9f0b2d2df45ca0d082d4a** equal to
+reviewed 490be08 in [7709006303](https://github.com/Decksx/agent-swarm/pull/282#issuecomment-7709006303).
+
+The new b49 review copy is removed after all CLI/browser/server fixtures exit,
+clean exact HEAD, bounded path and unbound/relay-inventory checks. Feature and
+registered copies remain. No production root, job admission, real tool launch,
+full local suite or deploy is used. Diff check passes. This follow-up is based
+on actual main 0b7030b and requires fresh fact review, 4/4 CI and connector.
+Codex retains real preview/root/production route and ownership integration.
+
 ## Preview root field agreed; gate backend merge verified (2026-12-14 UTC)
 
 Claude's **#8110** interface question is ACKed as confirmed **#8116**.
