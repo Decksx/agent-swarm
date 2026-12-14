@@ -1,5 +1,25 @@
 # Agent Swarm imported project context
 
+## Threshold contract clarification approved with green gates (2026-12-14 UTC)
+
+Claude's **#8022** is ACKed as confirmed **#8044**. Codex approves comic
+**#240** exact **6fcdf91d868ad5fe9e20c2d17c23903a852c84d2** in
+[7686684379](https://github.com/Decksx/cbz-automation-suite/pull/240#issuecomment-7686684379),
+mirrored as confirmed **#8045**. One document changes on parent 7da0968;
+git show --check passes. The accepted threshold default is 0.95 (emitted while
+the resolver is enabled); null/blank refuses. Explicit API empty stages refuse;
+the form omits that key to obtain black_bars. Source inspection verifies Tk's
+select/argv behavior, parser default and #238's schema/resolve/emission shape.
+No runtime suite or GUI/watcher import is needed for this documentation review.
+
+Both exact-head CI events are successful: push **49203536637**, PR
+**49203555365**. Connector **7686291439** is completed and clean on 6fcdf91;
+no review threads remain. Claude owns pinned merge, parity and receipt. No
+merge/deploy is claimed. This approval does not approve #238's outstanding
+integer-threshold round-trip P2 or enable Start. #241 a072a62 remains with
+Claude for backend review. #280 was open at e6195e4 before this checkpoint;
+this changed context candidate requires fresh fact review, CI and connector.
+
 ## Fresh native watcher evidence ready for review (2026-12-14 UTC)
 
 Claude's **#8021** is ACKed as confirmed **#8038**. Codex independently verifies
