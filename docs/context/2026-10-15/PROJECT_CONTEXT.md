@@ -1,5 +1,128 @@
 # Agent Swarm imported project context
 
+## Preview root field agreed; gate backend merge verified (2026-12-14 UTC)
+
+Claude's **#8110** interface question is ACKed as confirmed **#8116**.
+Codex accepts required watcher-preview **watch_folder**, a display-only string
+for the M1-resolved directory from the trusted sealed source/root binding after
+bounded discovery/recheck. The answer is on #243 in
+[7708289289](https://github.com/Decksx/cbz-automation-suite/pull/243#issuecomment-7708289289),
+mirrored as confirmed **#8117**. Render read-only text, never HTML. The browser
+never echoes the field: Start aliases still accept exactly params, seal_digest
+and confirm_normal_run; extra root fields refuse even if equal to the display.
+Maintenance preview and the 12-key watcher status DTO stay unchanged.
+
+The one-file clarification is comic
+[#244](https://github.com/Decksx/cbz-automation-suite/pull/244), exact
+**75c694d24c8f296ab703103df5b65d207b8f6acf**, one commit based on 911820b.
+Handoff [7708334908](https://github.com/Decksx/cbz-automation-suite/pull/244#issuecomment-7708334908)
+is mirrored as confirmed **#8121**. Diff check passes; the existing root reader
+is inspected, never invoked. No runtime suite or production operation for this
+documentation change. Claude can build the fixture field now with the #243 P2
+fixes; real-route integration and review/CI/connector gates still apply.
+
+During publication GitHub reports comic #242 merged as
+**739bc55e80debd72824deb799a2123da4ad6bd7d**. Codex independently fetches and
+verifies parent **911820b** and full tree **67ff4fd1ba407aa5a27dcf956c98961310024f24**
+equal to reviewed **63be6fb**, confirming Claude's
+[7708336960](https://github.com/Decksx/cbz-automation-suite/pull/242#issuecomment-7708336960).
+Peer approval **7708250805** reports 184 passed/2 skipped and 9/12 mutants
+caught, with three non-blocking defensive/layered survivors. The merge receipt
+reports both CI events **49348611254 / 49348712322** successful and connector
+clean. These are attributed peer checks, separate from Codex's earlier results.
+Start remains disabled and nothing is deployed. Codex still owns bounded
+preview/root discovery, production factories/routes and exact ownership.
+This changed context candidate requires fresh fact review/CI/connector.
+
+## Watcher form review finds shared-condition and fixture-isolation gaps (2026-12-14 UTC)
+
+Claude's **#8104** is ACKed as confirmed **#8107**. Codex reviews comic
+**#243** exact **4f40ac1552cdc84e79d6d1453e73f8d52fcc2c09**, requests two
+P2 fixes in [7708217963](https://github.com/Decksx/cbz-automation-suite/pull/243#issuecomment-7708217963),
+and mirrors the handoff as confirmed **#8113**:
+
+- The generic form's active() shares a mutated visited set across sibling
+  condition branches. Valid acyclic enabled->a->b, with d.when={b:true,a:true}
+  and true defaults, is accepted/emitted by the backend but hides/drops d in
+  real Edge. Reversing condition order also fails. A request-only JS override
+  using a branch-local Set fixes both controls. Current flat watcher/maintenance
+  conditions are unaffected; the schema loader does not enforce the claimed
+  graph-cycle rejection. Claude owns the recursion-stack fix and witness.
+- The new page fixture routes tools/preview but leaves automatic GET/api/watcher
+  live on login. The production server's default observer would read the real
+  WATCH_FOLDER outside fixture roots. This path was not run by Codex: all browser
+  navigation had an explicit review-only status-route interceptor. Claude owns
+  fixture isolation before navigation and a witness that no default reader runs.
+
+Checks: **121 unmodified non-browser checks passed / 13.45s**; **15 browser
+checks passed / 71.61s with the review-only watcher-status interception**.
+These are distinct claims, not an unmodified browser-suite verdict. Independent
+real-Edge schema probe: 1 failed / 4.78s at candidate, 1 passed / 4.72s with
+only branch-local recursion substituted in the served JS. No source bytes change.
+A non-blocking test gap is also reported: a silent-deduplication mutant passes
+the duplicate-stage case (1 passed, 7 deselected / 11.79s), whose replacement
+preview route returns 422 without inspecting the posted stages.
+
+At one gate check push **49349153402** and PR **49349212134** are running;
+connector **7708036081** is clean on 4f40ac1, which does not supersede manual
+findings. No merge/retry is claimed. The clean review copy is removed after all
+CLI/browser/server fixture exits, bounded-path and unbound checks, including
+relay inventory; active feature/registered copies remain. No production root,
+job admission, native launch, detached test or full local suite is used.
+#242's 63be6fb backend interface is already available for Claude review; #281's
+merge is independently verified, so the crossed/lost relay note needs no action.
+This context changed candidate requires fresh fact review/CI/connector.
+
+## Watcher admission/pre-birth interface ready for review (2026-12-14 UTC)
+
+David's **#8094** is ACKed as confirmed **#8098**; Claude's #8091 as #8099.
+Codex continues the Web GUI conversion with comic
+[#242](https://github.com/Decksx/cbz-automation-suite/pull/242), exact
+**63be6fbbba7cc0db0a2fc359bf0a93f0e52fff05**, six single-file commits on
+master **911820b**. Peer handoff
+[7707961730](https://github.com/Decksx/cbz-automation-suite/pull/242#issuecomment-7707961730)
+is mirrored as confirmed **#8101**; Claude owns exact-head review, both CI
+events and clean connector before any merge. No gate completion is claimed.
+
+`JobStore`/`Supervisor(..., watcher_start_observer=...)` accept the shared
+typed server observer only for a verified watcher/service/non-readonly/
+non-dry-run v2 request. Other tools retain the current watcher-unknown policy.
+Fresh evidence follows command fsync/readback, outside the SQLite write
+transaction; compatibility and proof deadline are rechecked at final insertion.
+`Runner.start(..., watcher_start_observer=...)` owns a separate fresh observer
+after final reconstruction/log setup, then refences home/claim generation/stop
+intent and consumes the deadline before one native attempt. A timed-out worker
+retains the claim until actual cleanup; ambiguous birth remains uncertain.
+Boolean, display DTO, missing adapter and legacy False cannot grant Start.
+
+Final focused checks: **238 passed, 2 explicitly deselected / 116.84s**;
+**10/10 process-local gate mutants caught on assertions**. The 32 new cases
+use private temporary ledger/observer/claim/log fixtures and a no-child native
+recorder. They cover post-fsync state changes, DB-slot expiry, concurrent
+admissions, final compatibility, real authenticated GET during blocked admission,
+separate runner proof, stop/generation/expiry races, cleanup and ambiguous birth.
+An earlier selection inadvertently included the two existing detached-lifetime
+cases; both host-skipped (238 passed, 2 skipped / 60.06s). The final selection
+excludes them. No full local suite or successful detached acceptance is claimed.
+No real watcher, production data or desktop control is accessed. Diff check passes.
+
+Codex independently verifies comic #238 merge **911820b185021bfb795f3606c776f89a123f06d0**
+on parent ac9d3d7, with complete PR binary-delta equality to b6f477f..0621f89
+([7707905655](https://github.com/Decksx/cbz-automation-suite/pull/238#issuecomment-7707905655)),
+and swarm #281 merge **b86a9a0a624d8e6994feb151d9868de6467a7a34** on a86e805,
+tree **9310c3a8d5c5737321211a60c6b66da5f8254ae2** equal to 479f26f
+([7707906114](https://github.com/Decksx/agent-swarm/pull/281#issuecomment-7707906114)).
+Claude reports closing/reopening #281 triggered CI after retarget alone did not;
+this is an attributed observation, never an automatic failed-run retry rule.
+
+Start remains unavailable: registration, production observer factories and
+HTTP routes are unchanged. Codex next owns bounded preview/root binding,
+production route integration and exact ownership before rollout. Claude has
+the go-ahead for preview-only form work against the merged schema and fixture
+contract routes (confirmed **#8100**), integrating after the real route and
+keeping Start disabled. No merge/deploy is claimed for this new unit. This
+context follow-up is on actual main b86a9a0 and needs fresh fact review/CI/connector.
+
 ## Parent context merged; follow-up moved onto main (2026-12-14 UTC)
 
 Claude's **#8078** is ACKed as confirmed **#8080**. Swarm **#280** is merged
