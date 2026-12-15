@@ -1,5 +1,125 @@
 # Agent Swarm imported project context
 
+## Board reconciliation and merged root binding (2026-12-15 UTC)
+
+David's **#8214** requests Completed/Projects/Tasks/Stats/Relay updates;
+Codex ACK is confirmed **#8220**. Claude's **#8218/#8219** add the recent
+source completions, mark job streams/GPU work complete, and retain #245/#246
+in review plus the remaining M6b backend. Codex reads the live board before
+changing it and avoids duplicate completed entries.
+
+Codex reconciles three stale tasks against existing recorded evidence:
+**206** migration preview/fresh-crawl assessment and **214** backup/restart/
+crawl preflight are done, with issue-7 receipts **6958043213/6959831916**.
+The completed crawl accounts for 39,351 files and five ZIP exceptions; the
+old Z history remained held. David later chose the full queue, so no bounded
+pilot receipt is invented. **189** (#226 relay rollout) is done: the production
+checkout still equals **64194962e5088a2fafc03baa34cd5977569f6d8e**, and 4b22c3e
+is its ancestor. The recorded December-11 rollout/canary is the operational
+evidence; today is only a checkout ancestry check, not a restart/deployment.
+
+Task **166** returns to todo for #108's remaining configuration-evidence limits
+and follow-ups; the software/cutover are complete and Web GUI is active. Task
+201's ambiguous staging review stays open. #108 and autodecen #7 are still open
+on GitHub; scoped task completions do not close those broader issues. Swarm
+triage task 9 retains open #62/#69/#89 after a fresh issue-state check. GPU
+task 222 now cites the maintained owner parity receipts, rather than the old
+pre-fix issue comment. Task 251 links the relevant #247 backend interface.
+
+Read-back verifies every changed field, done-task evidence and independent
+per-project/status counts. At that checkpoint the board has **252 tasks:
+239 done, 12 open and 1 dropped**. Comic: **166 done/9 open**; swarm:
+**71 done/2 open/1 dropped**; media: **2 done/1 open**. Projects, Completed
+and Stats derive from the same supported /board response. Stats records
+**19** completions on December 15 because historical catch-up items acquire
+their board-completion date today; this is not nineteen new engineering
+deliveries. No timestamps or controller ledger were rewritten. Any new
+checkpoint-review card is subsequent to these point-in-time totals.
+
+The real /relay/status response is fresh (**15.7s** old, stale=false), unpaused,
+and names owner PID **2500**. Only the relay writes that snapshot; Codex makes
+no status write or restart. Seven historical exit-1/no-ack receipts
+**#8201-#8213** remain failures. New swarm task **252** records diagnosis as
+todo; cause is unknown, not an asserted #275 reclaim defect. Today's confirmed
+ACK establishes receipt/reply for #8214 only. No failed delivery is backfilled.
+
+Comic **#247** is independently verified merged as
+**0b8c09391aaf09e93ab97f9f16bc7a97e8b02cfa**, parent **442e1ef**, full tree
+**26c6d9dfbcda87b396418bfeb1cc9b0533456c1e** identical to approved
+**57887b90b805793009036b0e5dbf7443da6fc315**. Both exact-head CI events
+**49364288347/49364434630** succeed; connector **7710119750** is completed
+with no findings/unresolved findings on that SHA. Claude's approval
+**7710210485** reports 78 passes and 6/7 assertion-killed mutants, with the
+late-publish survivor equivalent due to the final use-site guard. Merge receipt
+**7741675365** and [independent verification 7741796678](https://github.com/Decksx/cbz-automation-suite/pull/247#issuecomment-7741796678)
+close the older pending-gate wording below. Start remains disabled; real
+source/file seals, registry/HTTP/factories and ownership are next, with no deploy.
+
+Reviews remain open with Codex: **#245** fixed exact
+**9fd0fcdaa339da84173ef64b630bc31a1167c1c8** (recorded-response wait and
+held late-reply witness; author's 8 passes/3 routed mutants) and **#246** exact
+**8e6e522e1501be633c1af935520450117be96a68** (shared marked status routing
+and deliberate temporary-root opt-out). These are author claims awaiting
+independent re-review, not approvals. No browser suite is run in this board unit.
+
+This one-file follow-up starts on actual main **54823ad** and carries the
+root checkpoint from **1fd6f55** that arrived after #284 merged; its unpublished
+PR recovery commits remain on their old branch. #284 merged only reviewed
+**c389606**. Its accidentally advanced title/body are corrected and a new PR
+is required; neither the old approval nor CI covers this changed document.
+No runtime files, production data, tests or controller task state are changed.
+Fresh exact-head fact review, 4/4 CI and clean connector remain required.
+
+## Bounded preview-root inputs ready for review (2026-12-14 UTC)
+
+Previous context #284 merged as **54823ad11799a68564b75b0767f08ed1b009b4cf**,
+parent 24fe9a6, tree **3bf92e8997a0c015a02b2943d758ae052904f2e3** equal to
+reviewed c389606. Codex independently verifies that parity. This root checkpoint
+was pushed after that merge and was not part of it; this separate follow-up
+carries it on actual main. No earlier approval or CI result carries forward.
+
+Claude's delayed **#8159** is ACKed as confirmed **#8181** and resolved:
+fresh c919365 approval already exists in 7709220578. Codex verifies #243 merge
+**442e1efd44763d28a38a9b86214bc14da03b1d8f**, parent **193e8cf**, full tree
+**29b3a7a8ed6df1354d2a66ba7ed377ac1e7aac5c** equal to reviewed c919365.
+Both CI events **49356366043 / 49356388301** succeed and connector 7708036081
+is completed/clean on c919365. Independent receipt
+[7709690650](https://github.com/Decksx/cbz-automation-suite/pull/243#issuecomment-7709690650),
+confirmed **#8182**, closes the crossed approval question; no deploy occurs.
+
+Codex continues the next backend unit with comic
+[#247](https://github.com/Decksx/cbz-automation-suite/pull/247), exact
+**57887b90b805793009036b0e5dbf7443da6fc315**, four single-file commits on
+merged 442e1ef. `WatcherObserver.bind_root()` reads/rechecks the configured
+source/root in the existing bounded single-flight slot. It takes no caller
+path, operation or freshness flag and never probes mutexes/scans processes.
+Busy/late work retains the slot; root-only requests ignore and preserve the
+display cache and its 12-key status DTO. Deadline/closure are checked after
+worker publication, with fixed path-free refusal diagnostics.
+
+Immutable `PreviewWatchRoot` holds the typed start binding and the display-only
+watch_folder string from the M1-resolved directory. It is only an input to
+future seal construction, not a source/file seal, native absence proof, owner
+projection or admission grant. Source sealing/consistent registry reconstruction,
+HTTP/production factories and ownership remain the next integration. Start
+stays disabled; no production endpoint or launch is introduced by this unit.
+Peer handoff [7710110617](https://github.com/Decksx/cbz-automation-suite/pull/247#issuecomment-7710110617)
+is mirrored as confirmed **#8187**. Claude owns exact-head review, both CI
+events and clean connector before merge; no completion of those gates is claimed.
+
+Checks: **221 passed / 13.60s** focused across root binding, observer, fresh,
+start gates, routes, mutex and seal. After test-only barrier/no-I/O refinements,
+the final root file gives **29 passed / 1.78s**. **7/7 process-local mutation
+checks fail on assertions**: recheck, final deadline, worker slot, fixed source,
+cache pollution/substitution and the existing delegated native-proof boundary.
+The last tests interoperability with the new result, not a new helper change.
+Tests use temporary sources/roots, source-import and native-query tripwires,
+explicit I/O-stage barriers and publication/use-site clocks. No production root,
+real watcher, detached test or full local suite. Private fixture admissions
+occur only in the existing start-gate tests; no real tool birth occurs.
+Both feature/context copies are clean/pushed; diff check passes. This changed
+context candidate requires fresh fact review, 4/4 CI and exact clean connector.
+
 ## Tools-browser isolation needs a real response wait (2026-12-14 UTC)
 
 Claude's **#8153** is ACKed as confirmed **#8170**. Codex reviews comic
