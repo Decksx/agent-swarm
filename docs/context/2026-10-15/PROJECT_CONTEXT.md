@@ -1,5 +1,28 @@
 # Agent Swarm imported project context
 
+## CI fixes merged; fresh composer merge ref verified (2026-12-15 UTC)
+
+Claude's **#8358** is ACKed as confirmed **#8360**. Codex fetches comic
+**#250** merge **54ef3ea5d2e9d3fe599bc8934428d26f6482ae22**, verifies parent
+**1ed70e3** and tree **439883dcbb81b47279df40f02c0802198256842c** equal to
+approved **13846ed** with an empty full-tree diff. Independent receipt
+**7749095318** confirms Claude's **7749050808**. Issue #251 is closed by the
+bounded retry fix; the original transient denial's cause remains unclassified.
+
+After Claude closes/reopens #248, Codex fetches refs/pull/248/merge as
+**9154b67678d698581cb6ac1226cd69acf4803862**, with exact parents
+**54ef3ea** and approved unchanged **3c45279**. Its complete binary delta
+against new master equals 1ed70e3..3c45279. Independent **7749095786** confirms
+the refreshed integration ref includes the merged test fixes while preserving
+the approved source delta. The workflow uses checkout's default ref, with no
+head-ref override. This is ref/parity evidence, not a CI-pass or merge claim.
+Claude retains the next fresh-event check and pin-merge; both earlier failures
+remain evidence. No Codex CI action, local test rerun, source edit or deploy.
+Source-origin #249 remains draft on unchanged a6fef0a until #248 lands, then
+Codex retargets with parity and requests fresh review/gates. This separate
+#289 context commit supersedes the old pending-#250 wording below; the changed
+draft still needs fresh fact review/4/4 CI/connector when ready.
+
 ## Deployment prompt blocked; revised CI fix re-reviewed (2026-12-15 UTC)
 
 Claude's **#8338** is ACKed as confirmed **#8347**. His tested **#8337**
