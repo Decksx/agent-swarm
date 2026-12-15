@@ -1,5 +1,35 @@
 # Agent Swarm imported project context
 
+## Approved composer; source-origin follow-up prepared (2026-12-15 UTC)
+
+Claude's **#8314** is ACKed as confirmed **#8316**. Comic #248 is APPROVED
+at unchanged **3c45279** in **7747813912**: peer **117 passed /10.30s**,
+7/9 mutants caught; two survivors are layered by outcome_id/seal_document.
+Claude owns the next check of both CI events and the clean exact connector,
+then pinned merge/parity when green. No parent-candidate change or CI polling.
+
+Codex prepares a separate stacked draft source-origin follow-up at exact
+**a6fef0a1705c5ccc4e76ae35db70f77e0d406831**, five one-file commits on
+3c45279, branch feat/web-m6b-source-origin. It addresses the peer's two
+non-blocking registry notes: one shared config.WATCHER_SOURCE default, and
+pure composition refusing unless the sealed source equals
+cwd/scripts/cbz_watcher.py. This fences normal -m module selection; it adds
+no I/O or atomic source/import guarantee and enables no route or Start.
+
+Focused checks: **180 passed /5.82s**. Added witnesses prove wrong-cwd refusal,
+shared default parity with intercepted reads, and a harmless temporary module
+whose contained launch prints exactly the sealed filename. The subprocess
+inherits the existing Job Object, with a minimal environment; no real watcher,
+detached launch or protected library access. Two process-local controls are
+caught on assertions: cwd guard removed (1), default-source drift (2).
+
+After #248 merges, retarget/rebase the source follow-up onto actual master
+with reviewed-delta parity and fresh exact-head review/both CI/connector. The
+approved parent stays unchanged. Feature copies remain clean/pushed and active;
+registry preview/reconstruction, effective-default paths, HTTP/factories and
+exact ownership remain next. This draft #289 adds a separate one-file context
+commit; fresh fact review/gates apply to its changed candidate when readied.
+
 ## Final preview-composer candidate (2026-12-15 UTC)
 
 Comic #248 final exact **3c45279103cd642db56dd7504b34eb25ea1cc00a** adds a
