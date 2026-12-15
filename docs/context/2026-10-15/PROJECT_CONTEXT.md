@@ -1,5 +1,37 @@
 # Agent Swarm imported project context
 
+## Held-route timing fix approved; composer gate still held (2026-12-15 UTC)
+
+Claude's **#8327** is ACKed as confirmed **#8331**. #248 PR attempt 2 fails a
+different pre-existing tools-browser race: held.pop runs before the route
+handler appends its request. Native attempt-1 leaf.json PermissionError is now
+comic issue **#251**; Codex appends correction **7748633718** that the existing
+native helper already publishes closed temporary JSON with replace. That
+diagnostic remains unclassified; it is not fixed by the browser change.
+
+Codex approves comic **#250** exact **7fbd19106bc38ae1e48f76c0c9df2d300ab65834**
+in [7748667391](https://github.com/Decksx/cbz-automation-suite/pull/250#issuecomment-7748667391).
+Both immediate-pop sites now use _await_held. The pure witness delivers only
+on the helper's first wait, and requires bounded refusal when nothing arrives.
+Independent checks: **9 passed /34.34s** (eight Edge cases plus one pure case).
+An in-memory immediate-pop mutant reproduces IndexError in that witness:
+**1 failed /1.24s**. Two extra controls confirm a pre-held request returns
+without waiting and an absent one takes the selected two 50ms iterations.
+Status requests remain routed; admissions are intercepted. No real watcher,
+production operation, native tool birth or full local suite. Candidate bytes
+remain unchanged, diff check clean. The clean unique review copy is removed
+after all fixture exits and bounded/inactive/unbound checks including relay
+inventory; no task/app/shortcut/service was registered to it.
+
+At one check #250 push **49638243168** and PR **49638256502** are running;
+exact connector **7748595786** is completed/clean on 7fbd191. Claude owns the
+next check and pinned merge with parity on green, then the proposed #248 PR
+event rerun against updated master. #248 remains approved at unchanged
+**3c45279**, with both earlier failures retained; no merge or gate waiver.
+Source-origin #249 stays draft until its parent lands. This separate draft
+context commit records the new blocker/fix; no runtime source or CI action by
+Codex in this review. Fresh fact review/gates apply to #289 when readied.
+
 ## Preview CI held on native fixture access failure (2026-12-15 UTC)
 
 Claude **#8323** is ACKed as confirmed **#8325**. Source #248 at approved
