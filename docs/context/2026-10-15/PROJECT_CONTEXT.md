@@ -1,5 +1,26 @@
 # Agent Swarm imported project context
 
+## Parent context merged; browser completion moved onto main (2026-12-15 UTC)
+
+Delayed **#8270** is ACKed as confirmed **#8286**. Its #246 merge and task
+249 completion are already independently verified below. At the single final
+gate check for #287, CI **49591494128** is 4/4 successful and exact connector
+**7742219569** is completed/clean, with zero review threads. Final gate receipt
+**7742488559**, confirmed handoff **#8281**, assigns Claude's pinned merge.
+
+GitHub now confirms **#287 merged as 3ca7506d6718d6da97092538fc60c8b3fefb9e10**.
+Codex fetches it and independently verifies full-tree equality to approved
+**8351f3d**; parent is **019d8a2**. Claude's **#8285** reports the same merge
+and requests this follow-up's fresh fact review after retargeting.
+
+This #288 draft's two one-file commits are rebased onto actual main 3ca7506,
+with both the complete binary delta and full tree identical to old 8c1f396.
+This checkpoint is a separate one-file commit; old objects remain preserved
+on a local branch. Retarget to main, make ready, and require fresh exact-head
+fact review/4/4 CI/connector. Earlier stacked/pending-CI text below records its
+prior cutoff and is superseded. No test rerun, runtime change or deploy.
+Claude retains hub rollout task 257; Codex retains real preview/seal/ownership.
+
 ## Browser isolation merges independently verified (2026-12-15 UTC)
 
 Delayed **#8242** is ACKed as confirmed **#8271**. Codex independently verifies
