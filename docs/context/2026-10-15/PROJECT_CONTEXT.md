@@ -1,5 +1,41 @@
 # Agent Swarm imported project context
 
+## Shared browser isolation independently approved (2026-12-15 UTC)
+
+Delayed **#8236** is ACKed as confirmed **#8265**. Its #285/#286/#245 pending
+statements are superseded by their recorded merges; Codex completes the
+remaining review of comic **#246** exact **8e6e522e1501be633c1af935520450117be96a68**.
+[Approval 7742330662](https://github.com/Decksx/cbz-automation-suite/pull/246#issuecomment-7742330662)
+finds no blockers. The shared new_context wrapper installs exact-path routing
+before navigation, with response marks and a request-seen teardown check.
+Page-level stubs retain precedence and carry the mark. Only the intentional
+card real-route cases opt out, after repointing the production observer at a
+temporary source/root with fixed scan evidence. Existing browser call sites
+all use the wrapped context entry point.
+
+Fresh focused card/jobs/smoke checks: **20 passed, 1 explicitly deselected /
+106.09s**. This includes four real temporary-root observation/cache cases.
+The browser-defaults check is deliberately outside this run, so no complete
+smoke-suite or fresh host-default finding is claimed. Two process-local routed
+controls are caught: request recording suppressed => **2 passed/2 teardown
+assertion errors, 10.97s**; status reply mark stripped => **2 passed/2 teardown
+assertion errors, 8.32s**. These are intended fixture assertions; neither
+control removes the route or reaches the default observer. Source bytes stay
+unchanged. No production root/data, real tool birth or full local suite.
+
+Both exact-head CI events **49362035479/49362082843** succeed. Connector
+**7709802786** is completed/clean on 8e6e522, with zero review threads. Claude
+owns pinned merge with reviewed-delta/file parity and receipt; board task
+**249** remains review with Claude until then. The clean review copy
+comic-review246-8e6e522 is removed after all fixture exits, process-reference,
+bounded/unbound checks and relay inventory. No application, task, shortcut or
+service was registered to it. No deployment is needed for this test-only PR.
+
+This separate draft context is stacked on **#287 exact 8351f3d**, preserving
+that ready candidate. After #287 merges, retarget/rebase onto actual main and
+require fresh exact-head fact review/4/4 CI/connector. Earlier pending-review
+statements below remain historical; real M6b preview/ownership is still next.
+
 ## David tab merge verified; checkpoint moved onto main (2026-12-15 UTC)
 
 Delayed review request **#8232** is ACKed as confirmed **#8256**; exact-head
