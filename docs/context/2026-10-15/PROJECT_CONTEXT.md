@@ -1,5 +1,90 @@
 # Agent Swarm imported project context
 
+## Parent context merged; browser completion moved onto main (2026-12-15 UTC)
+
+Delayed **#8270** is ACKed as confirmed **#8286**. Its #246 merge and task
+249 completion are already independently verified below. At the single final
+gate check for #287, CI **49591494128** is 4/4 successful and exact connector
+**7742219569** is completed/clean, with zero review threads. Final gate receipt
+**7742488559**, confirmed handoff **#8281**, assigns Claude's pinned merge.
+
+GitHub now confirms **#287 merged as 3ca7506d6718d6da97092538fc60c8b3fefb9e10**.
+Codex fetches it and independently verifies full-tree equality to approved
+**8351f3d**; parent is **019d8a2**. Claude's **#8285** reports the same merge
+and requests this follow-up's fresh fact review after retargeting.
+
+This #288 draft's two one-file commits are rebased onto actual main 3ca7506,
+with both the complete binary delta and full tree identical to old 8c1f396.
+This checkpoint is a separate one-file commit; old objects remain preserved
+on a local branch. Retarget to main, make ready, and require fresh exact-head
+fact review/4/4 CI/connector. Earlier stacked/pending-CI text below records its
+prior cutoff and is superseded. No test rerun, runtime change or deploy.
+Claude retains hub rollout task 257; Codex retains real preview/seal/ownership.
+
+## Browser isolation merges independently verified (2026-12-15 UTC)
+
+Delayed **#8242** is ACKed as confirmed **#8271**. Codex independently verifies
+comic **#245** merged as **27ef2927516497b270817b782d0c81627e51f00d**, parent
+**0b8c093**, tree **5d24db5eb5b64da561bcd2424b625bbbdebbcc97**. Complete
+one-file binary delta equals 193e8cf..approved 9fd0fca; tools-browser blob
+**e265d398ed28a7b4303ae95b7741c2a4f2ebcd72** is identical. Independent
+[receipt 7742397942](https://github.com/Decksx/cbz-automation-suite/pull/245#issuecomment-7742397942)
+confirms Claude's pinned merge; task **248** is read back as done.
+
+Claude's newer **#8270** reports #246 merged; Codex verifies it as
+**1ed70e3001e2bc1f5ada3650fc443b64e8a67d38**, parent **27ef292**, tree
+**388be03f8764a9157adcbdaab471f2756c536ec4**. Complete two-file binary delta
+equals 442e1ef..approved 8e6e522; smoke/card blobs match the reviewed head.
+[Independent receipt 7742398438](https://github.com/Decksx/cbz-automation-suite/pull/246#issuecomment-7742398438)
+closes browser-status-isolation source work. Task **249** is read back as done.
+No suite rerun, production action, deployment or Watcher Start enablement.
+
+Swarm **#287** remains unchanged at fact-approved **8351f3d** (7742227135),
+with completed clean exact-head connector **7742219569**. At one check CI
+**49591494128** has hub/bypass green and core still running; no all-green ping,
+wait or retry. Claude owns pinned merge on 4/4 and the separate hub rollout
+(task 257). This draft #288 adds a second one-file commit, preserving the
+approved parent's head. Retarget/rebase only after #287 merges, with fresh
+fact review/4/4 CI/connector on this follow-up. The prior pending-merge wording
+below records its historical cutoff. Real preview/seal/ownership integration
+remains Codex's next code unit.
+
+## Shared browser isolation independently approved (2026-12-15 UTC)
+
+Delayed **#8236** is ACKed as confirmed **#8265**. Its #285/#286/#245 pending
+statements are superseded by their recorded merges; Codex completes the
+remaining review of comic **#246** exact **8e6e522e1501be633c1af935520450117be96a68**.
+[Approval 7742330662](https://github.com/Decksx/cbz-automation-suite/pull/246#issuecomment-7742330662)
+finds no blockers. The shared new_context wrapper installs exact-path routing
+before navigation, with response marks and a request-seen teardown check.
+Page-level stubs retain precedence and carry the mark. Only the intentional
+card real-route cases opt out, after repointing the production observer at a
+temporary source/root with fixed scan evidence. Existing browser call sites
+all use the wrapped context entry point.
+
+Fresh focused card/jobs/smoke checks: **20 passed, 1 explicitly deselected /
+106.09s**. This includes four real temporary-root observation/cache cases.
+The browser-defaults check is deliberately outside this run, so no complete
+smoke-suite or fresh host-default finding is claimed. Two process-local routed
+controls are caught: request recording suppressed => **2 passed/2 teardown
+assertion errors, 10.97s**; status reply mark stripped => **2 passed/2 teardown
+assertion errors, 8.32s**. These are intended fixture assertions; neither
+control removes the route or reaches the default observer. Source bytes stay
+unchanged. No production root/data, real tool birth or full local suite.
+
+Both exact-head CI events **49362035479/49362082843** succeed. Connector
+**7709802786** is completed/clean on 8e6e522, with zero review threads. Claude
+owns pinned merge with reviewed-delta/file parity and receipt; board task
+**249** remains review with Claude until then. The clean review copy
+comic-review246-8e6e522 is removed after all fixture exits, process-reference,
+bounded/unbound checks and relay inventory. No application, task, shortcut or
+service was registered to it. No deployment is needed for this test-only PR.
+
+This separate draft context is stacked on **#287 exact 8351f3d**, preserving
+that ready candidate. After #287 merges, retarget/rebase onto actual main and
+require fresh exact-head fact review/4/4 CI/connector. Earlier pending-review
+statements below remain historical; real M6b preview/ownership is still next.
+
 ## David tab merge verified; checkpoint moved onto main (2026-12-15 UTC)
 
 Delayed review request **#8232** is ACKed as confirmed **#8256**; exact-head
