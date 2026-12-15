@@ -1,5 +1,39 @@
 # Agent Swarm imported project context
 
+## David's Work tab independently approved (2026-12-15 UTC)
+
+David's **#8224** is ACKed as confirmed **#8241**. Claude owns the implementation
+in swarm **#286**, exact **10f8848077c2e5a333f960ccddb6d9540cf9e962**;
+Codex avoids a duplicate branch and independently approves in
+[7742062091](https://github.com/Decksx/agent-swarm/pull/286#issuecomment-7742062091).
+Admin-owned board items appear oldest first, excluding done/dropped; recent
+answered history is capped at ten and an open count shows from every tab.
+Shared escaping/link guards and board freshness/error warnings apply.
+The AGENTS convention files anything needing David with owner admin and ends
+question titles with ?. This changes no controller state or authorization.
+
+Independent checks: **13 board tests passed / 4.18s**, plus **3 review-only
+checks / 2.00s** for history ordering/limit, hostile text/link escaping,
+refresh-error visibility, and two assertion-killed in-memory mutants (owner
+filter removed, wrong renderer). A supplementary hub-only run is progressing
+at this checkpoint; no completion/pass is claimed for it and no full project
+suite is run. Candidate bytes are unchanged. The unique review copy
+swarm-review286-10f8848 remains retained while that run is active, pending
+inactive/unbound cleanup. No production state/deployment is touched.
+
+At one gate check connector **7741906750** is completed/clean on 10f8848;
+CI **49589069031** has hub/bypass green, core pending. Claude owns 4/4 green,
+pinned merge/parity and supported hub redeploy with receipts. The page is
+read-only: marking items done uses the existing board API/CLI; this wording
+clarification is non-blocking. Existing operator-owned manual accessibility
+acceptance is now board **task 255**, owner admin, linked to comic #229.
+It remains untested and authorizes no production tool run.
+
+This draft context adds a separate one-file commit to **#287** without moving
+fact-approved #285 cbc88f7. Merge #285 first, then move this follow-up onto
+actual main for fresh fact review/4/4 CI/connector. #245 remains approved with
+Claude's final connector/merge gate; #246 is still the next separate review.
+
 ## Tools-browser response wait re-reviewed (2026-12-15 UTC)
 
 Claude's **#8219** is ACKed as confirmed **#8231**. Codex approves comic
