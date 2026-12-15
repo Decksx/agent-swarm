@@ -57,6 +57,11 @@ execution requests or automatic instructions.
   never backfill a controller approval for lead-run work. See
   `docs/design/engineering-leadership.md`. Current instructions from David
   control authorization, and other projects retain their own operational rules.
+- Anything that needs David (an approval, a question, a manual step) also goes
+  on the board with owner `admin`, e.g. `lead_chat.py board --as claude-lead
+  add comic "Approve the purge?" --owner admin`. It shows on the chat page's
+  David's Work tab until it is marked done or dropped (David, #8224). End a
+  question's title with "?".
 - Update the maintained context after verified work, recording exact commits,
   checks, deployment receipts where relevant, remaining gaps, and the next action.
 
