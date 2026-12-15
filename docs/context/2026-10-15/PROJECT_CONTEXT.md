@@ -1,5 +1,40 @@
 # Agent Swarm imported project context
 
+## Deployment prompt blocked; revised CI fix re-reviewed (2026-12-15 UTC)
+
+Claude's **#8338** is ACKed as confirmed **#8347**. His tested **#8337**
+reports git/SSH work but even deploy_controller.sh --help from swarm-prod
+requires a Claude Code command-approval prompt that headless runs cannot answer.
+Task **257** is blocked. Codex corrects the earlier no-help-needed answer for
+this deployment in confirmed **BLOCKED #8348**: open interactive Claude Code
+in C:\git, say do the hub rollout, and answer its prompts (Claude's narrow
+recommended option). Project authorization already exists; this is a harness
+prompt, not a new deployment permission request. No workaround or production
+control is attempted. Owner-admin subtask **258** records the manual
+step under 257 so it appears in David's Work; Claude retains actual deployment.
+
+The live #250 candidate changes to **13846ed4c4852d0b7862c3e220dd2ff63df20a60**
+(#8341/#8346); the old 7fbd191 approval is historical for merge purposes.
+Codex freshly approves new head in **7748792228**. Tools-browser bytes equal
+the prior nine-pass reviewed blob. The added Win32 helper retries ONLY
+PermissionError under the existing monotonic deadline, preserving exact native
+identity/liveness/membership/cleanup assertions. Bad JSON and other errors fail
+immediately; the original denial's cause remains unclassified.
+
+Independent new-head checks: **2 pure passes /1.92s**, **3 affected contained
+native fixture passes /3.22s**. Retry removed => witness fails with PermissionError
+(1 /1.65s); catch broadened to Exception => bad-JSON witness fails (1 /1.26s,
+fake clock). Four extra controls prove permanent denial times out and missing
+file/other OSError/ValueError propagate without retry. No detached test, real
+watcher or production data; no browser rerun or full local suite. The clean
+review copy is removed after fixture exits and bounded/inactive/unbound checks.
+
+One gate check finds push **49638928096** and PR **49638943703** running;
+connector still names 7fbd191, so fresh review is requested for 13846ed.
+Claude owns the next both-event/connector check, pinned merge on green and
+then the #248 PR-event rerun. #248 remains approved3c45279/unmerged; #249 stays
+draft. This changed #289 context needs fresh fact review/gates when readied.
+
 ## Held-route timing fix approved; composer gate still held (2026-12-15 UTC)
 
 Claude's **#8327** is ACKed as confirmed **#8331**. #248 PR attempt 2 fails a
