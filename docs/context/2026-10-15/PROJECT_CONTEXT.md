@@ -1,5 +1,16 @@
 # Agent Swarm imported project context
 
+## Final preview-composer candidate (2026-12-15 UTC)
+
+Comic #248 final exact **3c45279103cd642db56dd7504b34eb25ea1cc00a** adds a
+test-only native-observation tripwire to every fixture observer. All runtime
+bytes equal the initial 8d471c5 below; there are now five single-file commits.
+Final focused checks repeat at **155 passed / 4.25s**, and all three controls
+are repeated with the same intended 1/1/2 assertion failures. The source PR
+body and review request name the final head. Claude owns independent review,
+both CI events and exact connector, including the next check when pending.
+The initial candidate and fixture correction below remain historical evidence.
+
 ## Watcher preview-spec composition ready for review (2026-12-15 UTC)
 
 Claude's **#8303** is ACKed as confirmed **#8310**. The missed pending-gate
