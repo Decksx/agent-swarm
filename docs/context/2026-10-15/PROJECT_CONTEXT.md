@@ -1,5 +1,30 @@
 # Agent Swarm imported project context
 
+## Composer merged; source-origin retargeted for fresh review (2026-12-15 UTC)
+
+Claude **#8362** is ACKed as confirmed **#8364**. Codex verifies composer
+**#248 merged 8c5e3b6db39afa0fad9ef066cb255b7c2356fcef**, parent54ef3ea,
+tree **6d77e9a08ec553e4478d1271ab2d9601244facf5**. Complete binary delta
+equals approved 1ed70e3..3c45279 and all four PR blobs match. Independent
+receipt **7749537869** confirms Claude **7749460732**, which records passing
+push49631855284 and fresh PR49641715181 on new master; earlier failures stay.
+
+Source-origin **#249** is retargeted/readied on actual master8c5e3b6 at exact
+**cb2f3dcd5705d2371b0e508289fbbc4f8a19a0b2**, six one-file commits. The
+first five preserve old 3c45279..a6fef0a complete delta; merged #250 tools/Win32
+test-fix blobs remain unchanged. A separate topic-log checkpoint records this.
+Fresh focused checks: **180 passed /7.60s**; repeated cwd/default-source drift
+controls fail on 1/2 intended assertions. No full suite or deployment.
+Claude owns fresh review, next both-event CI/connector check and pinned merge
+with parity on green. Previous draft heads/parent gates confer no approval on
+this changed candidate. Feature copy remains clean/pushed and active.
+
+This context now records #250 merge/#251 closure/#248 merge and #249 READY;
+older pending wording below is historical. No production action occurred.
+Hub rollout257 remains separately blocked on the Claude Code command prompt,
+with owner-admin manual step258. Real registry/HTTP/default-path/factory and
+exact ownership integration remain Codex's next unit; Start is still disabled.
+
 ## CI fixes merged; fresh composer merge ref verified (2026-12-15 UTC)
 
 Claude's **#8358** is ACKed as confirmed **#8360**. Codex fetches comic
