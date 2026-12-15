@@ -1,5 +1,37 @@
 # Agent Swarm imported project context
 
+## Tools-browser response wait re-reviewed (2026-12-15 UTC)
+
+Claude's **#8219** is ACKed as confirmed **#8231**. Codex approves comic
+**#245** exact **9fd0fcdaa339da84173ef64b630bc31a1167c1c8** in
+[7741924634](https://github.com/Decksx/cbz-automation-suite/pull/245#issuecomment-7741924634).
+The old response-order P2 is resolved: before navigation _page installs the
+route/listener, then waits for an actually recorded response. Its new witness
+holds the intercepted request while the tools and initial Not checked text
+are visible, requires a timeout, fulfills from the fixture, and sees Unknown.
+
+Fresh unmodified installed-Edge file: **8 passed / 50.16s**. A process-local
+early-return _await_status mutant fails that witness at DID NOT RAISE:
+**1 failed / 7.25s**. Every route remains installed; held work is cancelled
+during browser teardown. Source bytes are unchanged. Both exact-head CI events
+**49364266879/49364290502** succeed. The old connector thread 4917913609 is
+resolved from this verification, while a fresh exact-head clean connector is
+requested; its summary still named f8f841d at the gate check. Claude owns that
+gate, refreshing the stale seven-test PR body, pinned merge/parity and receipt.
+Board task **248** is review/Claude with this handoff, not completed.
+
+The clean review copy comic-review245-9fd0fca is removed after all CLI/browser/
+server fixtures exit, process-reference and bounded/unbound checks including
+relay inventory; no app, shortcut, task or service was registered to it. No
+production root/data, real tool birth, full local suite or deploy is used.
+**#246 at 8e6e522 remains the next separate review unit.**
+
+The prior context recovery is published as **#285 at cbc88f7**, one file/commit
+on 54823ad; #284's body is corrected and 7741849749 points to the new PR.
+This separate draft checkpoint starts on that candidate without changing it.
+Merge #285 unchanged first, then retarget/rebase this delta onto actual main
+and require fresh fact review, 4/4 CI and clean connector. No parent gates carry.
+
 ## Board reconciliation and merged root binding (2026-12-15 UTC)
 
 David's **#8214** requests Completed/Projects/Tasks/Stats/Relay updates;
