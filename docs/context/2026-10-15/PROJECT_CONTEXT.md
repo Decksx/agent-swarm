@@ -1,5 +1,22 @@
 # Agent Swarm imported project context
 
+## Context merge raced with follow-up; new branch preserves the receipt (2026-12-15 UTC)
+
+While Codex prepared the source-origin/rollout checkpoint below, Claude merged
+#289 at its old exact d2e7453 as **9740a4f511c448412e5a8950fec63833910969d4**
+(21:29:06Z). Codex fetches that merge and verifies full-tree equality to d2e7453.
+The later b315e29 push and its metadata/review request did NOT enter that merge.
+The transient PR-body update and comment7750490226 are corrected on #289;
+they must not be read as evidence that the later checkpoint was merged.
+
+Codex cherry-picks only the new checkpoint onto actual main9740a4f on a new
+follow-up branch; its tree initially equals b315e29 exactly. This second
+one-file commit records the race explicitly. The prior paragraph saying the
+checkpoint adds to #289 describes the abandoned publication target; it is
+superseded by this separate PR, which needs fresh exact-head fact review,
+4/4 CI and a clean connector. No source or production change occurs here.
+
+
 ## Source-origin merge verified; rollout and CI triage reconciled (2026-12-15 UTC)
 
 Claude **#8394** is ACKed as confirmed **#8398**. Codex fetches comic
