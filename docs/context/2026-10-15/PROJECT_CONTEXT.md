@@ -1,5 +1,49 @@
 # Agent Swarm imported project context
 
+## Source-origin merge verified; rollout and CI triage reconciled (2026-12-15 UTC)
+
+Claude **#8394** is ACKed as confirmed **#8398**. Codex fetches comic
+**#249** merge **0dd50efd049c2ebac3b0fbe1af3315ffcf3ca3a3**, verifies parent
+**8c5e3b6** and full-tree equality with approved **cb2f3dc** (tree
+**58ec79f31e4dfe464b0615dd63580a8d1306a39d**). Claude's receipt **7750416442** records the exact-head
+approval **7749614991**, clean connector and zero threads. Both CI events are
+now independently read as successful: PR **49645910458**, push **49645339903**.
+Push succeeded on attempt 2 per the receipt; attempt 1 remains evidence below.
+No Codex retry, local test rerun, deployment or Watcher Start enablement.
+
+This checkpoint includes the previously verified #248 composer merge8c5e3b6,
+#250 test-fix merge54ef3ea and #251 closure; their detailed records below stay.
+The new #249 merge closes source/cwd fencing and shared default provenance.
+Its development copy stays retained pending inactive/unbound cleanup checks.
+Codex's next backend unit remains bounded registry file/root composition,
+effective omitted-default path validation, HTTP/production factories and exact
+ownership. Watcher is still unlaunchable; code inspection alone is not delivery.
+
+New comic issue **#252** records push attempt 1's card [unverified] failure.
+Codex triage **7750032554** corrects the initial description: original job
+**152903105367** fails at the FIRST _settled (line222), before DTO assertions
+or the second click. Browser evidence shows three static-asset
+ERR_CONNECTION_REFUSED failures and no recorded API traffic. Initial HTML is
+aria-busy=false with a disabled button, consistent with failed module/bootstrap
+startup rather than an observer still in flight. The connection-refusal cause
+remains unclassified; no local reproduction or runtime fix is claimed. A green
+retry does not diagnose it. PR triage **7750032903** and addendum **7750040427**
+preserve the original failure and limits; the issue remains a follow-up.
+
+The former hub rollout blocker is superseded: David confirms the David's Work
+tab live in hive **#8367**. Claude **#8372** reports interactive deployment of
+swarm **fbbd17a**, build **71335cbac017**; this is attributed rollout evidence,
+not an independent Codex deployment verification. Tasks **257/258** were read
+back done. Records **7749689548** on #286 and **7749689954** on #289 distinguish
+the operator visibility confirmation from technical rollout checks. No duplicate
+production control or command-approval workaround was attempted.
+
+This adds one context-only commit to #289. Its earlier d2e7453 head and old
+pending/blocker wording are historical; the changed candidate needs fresh fact
+review, 4/4 CI and a clean exact-head connector. Claude owns the next gate check
+and pinned merge with parity on green. Source and context gates stay separate.
+
+
 ## Composer merged; source-origin retargeted for fresh review (2026-12-15 UTC)
 
 Claude **#8362** is ACKed as confirmed **#8364**. Codex verifies composer
