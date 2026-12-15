@@ -342,3 +342,55 @@ def test_the_panel_ages_cached_data_and_shows_failed_refreshes(monkeypatch, tmp_
     assert "5 min ago" in hanging and "STALE" in hanging and ">running<" not in hanging, hanging
     assert out["stacked"] == 2, "a refresh was started while one was still pending"
     assert "Refresh failed (timed out)" in out["timed_out"], out["timed_out"]
+
+
+DAVID_SCENARIO = r"""
+const task = (id, owner, status, title, extra = {}) => ({ id, project: 'comic', parent_id: null, title, owner,
+  status, link: null, note: null, created_at: id, updated_at: id, completed_at: status === 'done' ? 100 + id : null, ...extra });
+const relay = { available: true, age_seconds: 0, stale: false, stale_after_seconds: 120, snapshot: {} };
+const board = { projects: [{ key: 'comic', title: 'Comic', repo: null }], recent_events: [], stats: { projects: {} },
+  tasks: [task(1, 'admin', 'todo', 'Approve the quarantine purge?'),
+          task(2, 'admin', 'blocked', 'Restart the Codex app'),
+          task(3, 'admin', 'done', 'Pick the stage order'),
+          task(4, 'claude-lead', 'todo', 'A lead task David need not see'),
+          task(5, 'admin', 'dropped', 'An old question')] };
+const out = {};
+(async () => {
+  await new Promise(r => setTimeout(r, 0));
+  script = [{ status: 200, body: board }, { status: 200, body: relay }];
+  showTab('relay'); await fetchDashboard();
+  out.count_from_relay_tab = el('david-count').textContent;
+  showTab('david'); out.david = el('tab-body').innerHTML;
+  const cleared = { ...board, tasks: board.tasks.map(t => ({ ...t, status: t.owner === 'admin' ? 'done' : t.status })) };
+  script = [{ status: 200, body: cleared }, { status: 200, body: relay }];
+  await fetchDashboard();
+  out.count_cleared = el('david-count').textContent; out.david_cleared = el('tab-body').innerHTML;
+  console.log(JSON.stringify(out));
+})();
+"""
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node is not installed")
+def test_davids_work_tab_lists_only_what_waits_on_david(monkeypatch, tmp_path):
+    """David, #8224: tasks and questions for him get their own tab so they
+    don't get lost in the chat. Owner "admin" files an item there; done or
+    dropped moves it to the answered list, and the tab shows the open count."""
+    hub = load_hub(monkeypatch, tmp_path, credentials="admin:a")
+    assert "showTab('david')" in hub.HTML_TEMPLATE and "David's Work" in hub.HTML_TEMPLATE
+    program = tmp_path / "david.js"
+    program.write_text(NODE_HARNESS + _page_script(hub) + DAVID_SCENARIO, encoding="utf-8")
+    result = subprocess.run(["node", str(program)], capture_output=True, text=True, timeout=60)
+    assert result.returncode == 0, result.stderr
+    out = json.loads(result.stdout.strip().splitlines()[-1])
+
+    assert out["count_from_relay_tab"] == "(2)", "the open count shows whichever tab is open"
+    html = out["david"]
+    waiting, _, answered = html.partition("Recently answered")
+    assert "Approve the quarantine purge?" in waiting and "Restart the Codex app" in waiting, html
+    assert "Pick the stage order" in answered and "An old question" in answered, html
+    assert "Pick the stage order" not in waiting and "An old question" not in waiting, html
+    assert "A lead task David need not see" not in html, html
+    assert waiting.index("#1 ") < waiting.index("#2 "), "oldest request first"
+
+    assert out["count_cleared"] == "", "no count once nothing waits"
+    assert "Nothing waiting on you." in out["david_cleared"], out["david_cleared"]
