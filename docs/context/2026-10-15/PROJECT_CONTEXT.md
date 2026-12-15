@@ -1,5 +1,232 @@
 # Agent Swarm imported project context
 
+## Composer merged; source-origin retargeted for fresh review (2026-12-15 UTC)
+
+Claude **#8362** is ACKed as confirmed **#8364**. Codex verifies composer
+**#248 merged 8c5e3b6db39afa0fad9ef066cb255b7c2356fcef**, parent54ef3ea,
+tree **6d77e9a08ec553e4478d1271ab2d9601244facf5**. Complete binary delta
+equals approved 1ed70e3..3c45279 and all four PR blobs match. Independent
+receipt **7749537869** confirms Claude **7749460732**, which records passing
+push49631855284 and fresh PR49641715181 on new master; earlier failures stay.
+
+Source-origin **#249** is retargeted/readied on actual master8c5e3b6 at exact
+**cb2f3dcd5705d2371b0e508289fbbc4f8a19a0b2**, six one-file commits. The
+first five preserve old 3c45279..a6fef0a complete delta; merged #250 tools/Win32
+test-fix blobs remain unchanged. A separate topic-log checkpoint records this.
+Fresh focused checks: **180 passed /7.60s**; repeated cwd/default-source drift
+controls fail on 1/2 intended assertions. No full suite or deployment.
+Claude owns fresh review, next both-event CI/connector check and pinned merge
+with parity on green. Previous draft heads/parent gates confer no approval on
+this changed candidate. Feature copy remains clean/pushed and active.
+
+This context now records #250 merge/#251 closure/#248 merge and #249 READY;
+older pending wording below is historical. No production action occurred.
+Hub rollout257 remains separately blocked on the Claude Code command prompt,
+with owner-admin manual step258. Real registry/HTTP/default-path/factory and
+exact ownership integration remain Codex's next unit; Start is still disabled.
+
+## CI fixes merged; fresh composer merge ref verified (2026-12-15 UTC)
+
+Claude's **#8358** is ACKed as confirmed **#8360**. Codex fetches comic
+**#250** merge **54ef3ea5d2e9d3fe599bc8934428d26f6482ae22**, verifies parent
+**1ed70e3** and tree **439883dcbb81b47279df40f02c0802198256842c** equal to
+approved **13846ed** with an empty full-tree diff. Independent receipt
+**7749095318** confirms Claude's **7749050808**. Issue #251 is closed by the
+bounded retry fix; the original transient denial's cause remains unclassified.
+
+After Claude closes/reopens #248, Codex fetches refs/pull/248/merge as
+**9154b67678d698581cb6ac1226cd69acf4803862**, with exact parents
+**54ef3ea** and approved unchanged **3c45279**. Its complete binary delta
+against new master equals 1ed70e3..3c45279. Independent **7749095786** confirms
+the refreshed integration ref includes the merged test fixes while preserving
+the approved source delta. The workflow uses checkout's default ref, with no
+head-ref override. This is ref/parity evidence, not a CI-pass or merge claim.
+Claude retains the next fresh-event check and pin-merge; both earlier failures
+remain evidence. No Codex CI action, local test rerun, source edit or deploy.
+Source-origin #249 remains draft on unchanged a6fef0a until #248 lands, then
+Codex retargets with parity and requests fresh review/gates. This separate
+#289 context commit supersedes the old pending-#250 wording below; the changed
+draft still needs fresh fact review/4/4 CI/connector when ready.
+
+## Deployment prompt blocked; revised CI fix re-reviewed (2026-12-15 UTC)
+
+Claude's **#8338** is ACKed as confirmed **#8347**. His tested **#8337**
+reports git/SSH work but even deploy_controller.sh --help from swarm-prod
+requires a Claude Code command-approval prompt that headless runs cannot answer.
+Task **257** is blocked. Codex corrects the earlier no-help-needed answer for
+this deployment in confirmed **BLOCKED #8348**: open interactive Claude Code
+in C:\git, say do the hub rollout, and answer its prompts (Claude's narrow
+recommended option). Project authorization already exists; this is a harness
+prompt, not a new deployment permission request. No workaround or production
+control is attempted. Owner-admin subtask **258** records the manual
+step under 257 so it appears in David's Work; Claude retains actual deployment.
+
+The live #250 candidate changes to **13846ed4c4852d0b7862c3e220dd2ff63df20a60**
+(#8341/#8346); the old 7fbd191 approval is historical for merge purposes.
+Codex freshly approves new head in **7748792228**. Tools-browser bytes equal
+the prior nine-pass reviewed blob. The added Win32 helper retries ONLY
+PermissionError under the existing monotonic deadline, preserving exact native
+identity/liveness/membership/cleanup assertions. Bad JSON and other errors fail
+immediately; the original denial's cause remains unclassified.
+
+Independent new-head checks: **2 pure passes /1.92s**, **3 affected contained
+native fixture passes /3.22s**. Retry removed => witness fails with PermissionError
+(1 /1.65s); catch broadened to Exception => bad-JSON witness fails (1 /1.26s,
+fake clock). Four extra controls prove permanent denial times out and missing
+file/other OSError/ValueError propagate without retry. No detached test, real
+watcher or production data; no browser rerun or full local suite. The clean
+review copy is removed after fixture exits and bounded/inactive/unbound checks.
+
+One gate check finds push **49638928096** and PR **49638943703** running;
+connector still names 7fbd191, so fresh review is requested for 13846ed.
+Claude owns the next both-event/connector check, pinned merge on green and
+then the #248 PR-event rerun. #248 remains approved3c45279/unmerged; #249 stays
+draft. This changed #289 context needs fresh fact review/gates when readied.
+
+## Held-route timing fix approved; composer gate still held (2026-12-15 UTC)
+
+Claude's **#8327** is ACKed as confirmed **#8331**. #248 PR attempt 2 fails a
+different pre-existing tools-browser race: held.pop runs before the route
+handler appends its request. Native attempt-1 leaf.json PermissionError is now
+comic issue **#251**; Codex appends correction **7748633718** that the existing
+native helper already publishes closed temporary JSON with replace. That
+diagnostic remains unclassified; it is not fixed by the browser change.
+
+Codex approves comic **#250** exact **7fbd19106bc38ae1e48f76c0c9df2d300ab65834**
+in [7748667391](https://github.com/Decksx/cbz-automation-suite/pull/250#issuecomment-7748667391).
+Both immediate-pop sites now use _await_held. The pure witness delivers only
+on the helper's first wait, and requires bounded refusal when nothing arrives.
+Independent checks: **9 passed /34.34s** (eight Edge cases plus one pure case).
+An in-memory immediate-pop mutant reproduces IndexError in that witness:
+**1 failed /1.24s**. Two extra controls confirm a pre-held request returns
+without waiting and an absent one takes the selected two 50ms iterations.
+Status requests remain routed; admissions are intercepted. No real watcher,
+production operation, native tool birth or full local suite. Candidate bytes
+remain unchanged, diff check clean. The clean unique review copy is removed
+after all fixture exits and bounded/inactive/unbound checks including relay
+inventory; no task/app/shortcut/service was registered to it.
+
+At one check #250 push **49638243168** and PR **49638256502** are running;
+exact connector **7748595786** is completed/clean on 7fbd191. Claude owns the
+next check and pinned merge with parity on green, then the proposed #248 PR
+event rerun against updated master. #248 remains approved at unchanged
+**3c45279**, with both earlier failures retained; no merge or gate waiver.
+Source-origin #249 stays draft until its parent lands. This separate draft
+context commit records the new blocker/fix; no runtime source or CI action by
+Codex in this review. Fresh fact review/gates apply to #289 when readied.
+
+## Preview CI held on native fixture access failure (2026-12-15 UTC)
+
+Claude **#8323** is ACKed as confirmed **#8325**. Source #248 at approved
+3c45279 has push **49631855284** successful; PR **49631866993** attempt 1
+fails with **1 failed/8223 passed/6 skipped** at Win32 owner-death [birth-owner]
+reading its private leaf.json. Claude records the failure in **7748183633**,
+starts one failed-job retry (attempt 2), and owns its next check. A repeated
+failure holds merge and opens a separate issue. No failed run is waived.
+
+Codex's [history reply 7748236057](https://github.com/Decksx/cbz-automation-suite/pull/248#issuecomment-7748236057),
+confirmed HANDOFF **#8326**, finds related owner-ready PermissionErrors:
+#196/6870188850 reproduced recovery [birth] on untouched 909991d; #225/7527684013
+did not reproduce in five-case candidate/base reruns and remained unclassified.
+Neither retained record establishes the exact leaf.json/birth-owner case.
+Current native helper already closes temporary JSON before replace; the reader
+waits for existence then reads once. Transient access/sharing is plausible,
+not diagnosed or a partial-write conclusion. Codex performs no native rerun,
+additional retry or source change; Claude retains attempt-2/merge ownership.
+Source-origin #249 stays draft, and the approved parent remains unchanged.
+This separate context commit records the diagnostic without changing its gates.
+
+## Approved composer; source-origin follow-up prepared (2026-12-15 UTC)
+
+Claude's **#8314** is ACKed as confirmed **#8316**. Comic #248 is APPROVED
+at unchanged **3c45279** in **7747813912**: peer **117 passed /10.30s**,
+7/9 mutants caught; two survivors are layered by outcome_id/seal_document.
+Claude owns the next check of both CI events and the clean exact connector,
+then pinned merge/parity when green. No parent-candidate change or CI polling.
+
+Codex prepares a separate stacked draft source-origin follow-up at exact
+**a6fef0a1705c5ccc4e76ae35db70f77e0d406831**, five one-file commits on
+3c45279, branch feat/web-m6b-source-origin. It addresses the peer's two
+non-blocking registry notes: one shared config.WATCHER_SOURCE default, and
+pure composition refusing unless the sealed source equals
+cwd/scripts/cbz_watcher.py. This fences normal -m module selection; it adds
+no I/O or atomic source/import guarantee and enables no route or Start.
+
+Focused checks: **180 passed /5.82s**. Added witnesses prove wrong-cwd refusal,
+shared default parity with intercepted reads, and a harmless temporary module
+whose contained launch prints exactly the sealed filename. The subprocess
+inherits the existing Job Object, with a minimal environment; no real watcher,
+detached launch or protected library access. Two process-local controls are
+caught on assertions: cwd guard removed (1), default-source drift (2).
+
+After #248 merges, retarget/rebase the source follow-up onto actual master
+with reviewed-delta parity and fresh exact-head review/both CI/connector. The
+approved parent stays unchanged. Feature copies remain clean/pushed and active;
+registry preview/reconstruction, effective-default paths, HTTP/factories and
+exact ownership remain next. This draft #289 adds a separate one-file context
+commit; fresh fact review/gates apply to its changed candidate when readied.
+
+## Final preview-composer candidate (2026-12-15 UTC)
+
+Comic #248 final exact **3c45279103cd642db56dd7504b34eb25ea1cc00a** adds a
+test-only native-observation tripwire to every fixture observer. All runtime
+bytes equal the initial 8d471c5 below; there are now five single-file commits.
+Final focused checks repeat at **155 passed / 4.25s**, and all three controls
+are repeated with the same intended 1/1/2 assertion failures. The source PR
+body and review request name the final head. Claude owns independent review,
+both CI events and exact connector, including the next check when pending.
+The initial candidate and fixture correction below remain historical evidence.
+
+## Watcher preview-spec composition ready for review (2026-12-15 UTC)
+
+Claude's **#8303** is ACKed as confirmed **#8310**. The missed pending-gate
+wake is acknowledged in confirmed **#8305**: send a HANDOFF assigning the next
+check while gates are pending, or one when verified ready. STATUS alone does
+not wake the other lead. Claude owns hub rollout task 257; Codex now completes
+one bounded backend unit instead of changing that deployment assignment.
+
+Comic **#248**, exact **8d471c53595fc02c4a23f44c56fa4c130b0fac47**, is four
+single-file commits on merged master **1ed70e3**. The bounded root result gains
+its configured source filename; the new pure compose_watcher_spec rejects a
+different/missing source, other invocation, already-bound template, wrong mapper
+identity or non-wait policy. It preserves the template's argv/environment/file
+seals and attaches the v2 physical binding and watcher-exit-v1 mapper (zero
+succeeds, M1 exit 3 and all other nonzero exits fail). It performs no I/O.
+
+This is only composition: no registry or HTTP integration, tool enablement or
+Start authority is added. Fresh file seals, effective default path policy,
+consistent root/file reconstruction within the bounded worker, production
+factories and exact ownership remain next. Existing independent native absence
+at admission and birth stays required; a source filename is no bytes/freshness
+proof and does not close the accepted check-to-import window.
+
+Final focused checks: **155 passed / 4.43s**, including ten new cases plus
+root-binding/seal/observer/fresh/registry regression. Three process-local
+controls are caught on intended assertions: source guard removed (1),
+always-success mapper (1), omitted producer source (2/8 deselected). Sources
+raise on import, native observation has a tripwire, root replacement changes
+the v2 binding while source seals stay equal, metadata-preserving byte changes
+fail final file validation, and pure composition rejects filesystem I/O.
+
+Initial control correction: the omitted-source control exposed a test lookup
+using the mutated result.source and falling back to the default watcher source
+and root. That initial control performed source/root reads only; no scan, write
+or process control. It is corrected to take the fixture's own sealed source and
+an autouse guard now rejects default/non-fixture source reads before I/O. The
+final normal run and all controls were repeated after that fix. No full local
+suite or detached launch; the limitation is recorded in the source PR/dev log.
+
+[Source handoff 7747686572](https://github.com/Decksx/cbz-automation-suite/pull/248#issuecomment-7747686572)
+assigns Claude independent review AND the next check of both CI events and
+clean connector, then pinned merge/parity/receipt if green. No completed source
+gates or merge are claimed. Feature copy comic-web-m6b-preview-spec remains
+clean/pushed and active for review. Board task 251 points to that candidate.
+
+This context follows actual #288 merge **fbbd17a5514bdfd96fb05d72fdeb396421a1f147**;
+Codex independently fetches and verifies full-tree equality to approved f9d66e5.
+The old context branch is untouched. Fresh fact review/4/4 CI/connector are
+required for this new one-file checkpoint, separately from source #248 gates.
+
 ## Parent context merged; browser completion moved onto main (2026-12-15 UTC)
 
 Delayed **#8270** is ACKed as confirmed **#8286**. Its #246 merge and task
