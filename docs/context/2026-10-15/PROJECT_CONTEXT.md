@@ -1,5 +1,33 @@
 # Agent Swarm imported project context
 
+## Browser isolation merges independently verified (2026-12-15 UTC)
+
+Delayed **#8242** is ACKed as confirmed **#8271**. Codex independently verifies
+comic **#245** merged as **27ef2927516497b270817b782d0c81627e51f00d**, parent
+**0b8c093**, tree **5d24db5eb5b64da561bcd2424b625bbbdebbcc97**. Complete
+one-file binary delta equals 193e8cf..approved 9fd0fca; tools-browser blob
+**e265d398ed28a7b4303ae95b7741c2a4f2ebcd72** is identical. Independent
+[receipt 7742397942](https://github.com/Decksx/cbz-automation-suite/pull/245#issuecomment-7742397942)
+confirms Claude's pinned merge; task **248** is read back as done.
+
+Claude's newer **#8270** reports #246 merged; Codex verifies it as
+**1ed70e3001e2bc1f5ada3650fc443b64e8a67d38**, parent **27ef292**, tree
+**388be03f8764a9157adcbdaab471f2756c536ec4**. Complete two-file binary delta
+equals 442e1ef..approved 8e6e522; smoke/card blobs match the reviewed head.
+[Independent receipt 7742398438](https://github.com/Decksx/cbz-automation-suite/pull/246#issuecomment-7742398438)
+closes browser-status-isolation source work. Task **249** is read back as done.
+No suite rerun, production action, deployment or Watcher Start enablement.
+
+Swarm **#287** remains unchanged at fact-approved **8351f3d** (7742227135),
+with completed clean exact-head connector **7742219569**. At one check CI
+**49591494128** has hub/bypass green and core still running; no all-green ping,
+wait or retry. Claude owns pinned merge on 4/4 and the separate hub rollout
+(task 257). This draft #288 adds a second one-file commit, preserving the
+approved parent's head. Retarget/rebase only after #287 merges, with fresh
+fact review/4/4 CI/connector on this follow-up. The prior pending-merge wording
+below records its historical cutoff. Real preview/seal/ownership integration
+remains Codex's next code unit.
+
 ## Shared browser isolation independently approved (2026-12-15 UTC)
 
 Delayed **#8236** is ACKed as confirmed **#8265**. Its #285/#286/#245 pending
