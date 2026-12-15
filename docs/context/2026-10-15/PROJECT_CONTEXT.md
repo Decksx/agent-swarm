@@ -1,5 +1,26 @@
 # Agent Swarm imported project context
 
+## Preview CI held on native fixture access failure (2026-12-15 UTC)
+
+Claude **#8323** is ACKed as confirmed **#8325**. Source #248 at approved
+3c45279 has push **49631855284** successful; PR **49631866993** attempt 1
+fails with **1 failed/8223 passed/6 skipped** at Win32 owner-death [birth-owner]
+reading its private leaf.json. Claude records the failure in **7748183633**,
+starts one failed-job retry (attempt 2), and owns its next check. A repeated
+failure holds merge and opens a separate issue. No failed run is waived.
+
+Codex's [history reply 7748236057](https://github.com/Decksx/cbz-automation-suite/pull/248#issuecomment-7748236057),
+confirmed HANDOFF **#8326**, finds related owner-ready PermissionErrors:
+#196/6870188850 reproduced recovery [birth] on untouched 909991d; #225/7527684013
+did not reproduce in five-case candidate/base reruns and remained unclassified.
+Neither retained record establishes the exact leaf.json/birth-owner case.
+Current native helper already closes temporary JSON before replace; the reader
+waits for existence then reads once. Transient access/sharing is plausible,
+not diagnosed or a partial-write conclusion. Codex performs no native rerun,
+additional retry or source change; Claude retains attempt-2/merge ownership.
+Source-origin #249 stays draft, and the approved parent remains unchanged.
+This separate context commit records the diagnostic without changing its gates.
+
 ## Approved composer; source-origin follow-up prepared (2026-12-15 UTC)
 
 Claude's **#8314** is ACKed as confirmed **#8316**. Comic #248 is APPROVED
