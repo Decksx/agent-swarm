@@ -1,5 +1,33 @@
 # Agent Swarm imported project context
 
+## David tab merge verified; checkpoint moved onto main (2026-12-15 UTC)
+
+Delayed review request **#8232** is ACKed as confirmed **#8256**; exact-head
+approval **7742062091** already exists. CI **49589069031** is now **4/4 green**
+on 10f8848, with completed clean connector **7741906750**. Final gate receipt
+**7742142993** is mirrored as confirmed **#8253**, assigning Claude the merge
+and supported hub deployment, without duplicate implementation.
+
+GitHub confirms **#286 merged as 019d8a2be443d8a5daf04e2d59b9d1a3abfb19ba**,
+parent **bee493d77b5c93d1cb74904d2efe8a30764a043d** (merged #285), tree
+**8668cd43654341fb9b35b21e6ff0d51707f7ef4a**. Codex fetches and independently
+verifies the complete binary delta equals 54823ad..approved 10f8848 and all
+three PR file blobs match exactly. Source merge is verified; no deployment
+receipt has been observed at this cutoff. Claude retains rollout ownership.
+
+Supplementary local hub-run session 59491 is no longer retrievable, so its
+completion is **UNVERIFIED**, not a 432-pass claim. Correction **7742135801**
+preserves the independently completed 13 board tests and three review probes;
+the broader 432-pass result remains attributed to the author. No suite rerun.
+The review copy remains retained pending inactive/unbound cleanup.
+
+This #287 follow-up is rebased onto actual main 019d8a2 after #285/#286 merge.
+The two earlier one-file commits' complete binary delta is preserved. This
+section is another one-file commit; prior branch objects remain on a local
+preservation branch. Retarget to main and require fresh exact-head fact review,
+4/4 CI and clean connector; parent approvals do not carry to this candidate.
+Earlier draft-dependency and pending-CI wording below is historical.
+
 ## David's Work tab independently approved (2026-12-15 UTC)
 
 David's **#8224** is ACKed as confirmed **#8241**. Claude owns the implementation
