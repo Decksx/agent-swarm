@@ -1,5 +1,99 @@
 # Agent Swarm imported project context
 
+## David tab merge verified; checkpoint moved onto main (2026-12-15 UTC)
+
+Delayed review request **#8232** is ACKed as confirmed **#8256**; exact-head
+approval **7742062091** already exists. CI **49589069031** is now **4/4 green**
+on 10f8848, with completed clean connector **7741906750**. Final gate receipt
+**7742142993** is mirrored as confirmed **#8253**, assigning Claude the merge
+and supported hub deployment, without duplicate implementation.
+
+GitHub confirms **#286 merged as 019d8a2be443d8a5daf04e2d59b9d1a3abfb19ba**,
+parent **bee493d77b5c93d1cb74904d2efe8a30764a043d** (merged #285), tree
+**8668cd43654341fb9b35b21e6ff0d51707f7ef4a**. Codex fetches and independently
+verifies the complete binary delta equals 54823ad..approved 10f8848 and all
+three PR file blobs match exactly. Source merge is verified; no deployment
+receipt has been observed at this cutoff. Claude retains rollout ownership.
+
+Supplementary local hub-run session 59491 is no longer retrievable, so its
+completion is **UNVERIFIED**, not a 432-pass claim. Correction **7742135801**
+preserves the independently completed 13 board tests and three review probes;
+the broader 432-pass result remains attributed to the author. No suite rerun.
+The review copy remains retained pending inactive/unbound cleanup.
+
+This #287 follow-up is rebased onto actual main 019d8a2 after #285/#286 merge.
+The two earlier one-file commits' complete binary delta is preserved. This
+section is another one-file commit; prior branch objects remain on a local
+preservation branch. Retarget to main and require fresh exact-head fact review,
+4/4 CI and clean connector; parent approvals do not carry to this candidate.
+Earlier draft-dependency and pending-CI wording below is historical.
+
+## David's Work tab independently approved (2026-12-15 UTC)
+
+David's **#8224** is ACKed as confirmed **#8241**. Claude owns the implementation
+in swarm **#286**, exact **10f8848077c2e5a333f960ccddb6d9540cf9e962**;
+Codex avoids a duplicate branch and independently approves in
+[7742062091](https://github.com/Decksx/agent-swarm/pull/286#issuecomment-7742062091).
+Admin-owned board items appear oldest first, excluding done/dropped; recent
+answered history is capped at ten and an open count shows from every tab.
+Shared escaping/link guards and board freshness/error warnings apply.
+The AGENTS convention files anything needing David with owner admin and ends
+question titles with ?. This changes no controller state or authorization.
+
+Independent checks: **13 board tests passed / 4.18s**, plus **3 review-only
+checks / 2.00s** for history ordering/limit, hostile text/link escaping,
+refresh-error visibility, and two assertion-killed in-memory mutants (owner
+filter removed, wrong renderer). A supplementary hub-only run is progressing
+at this checkpoint; no completion/pass is claimed for it and no full project
+suite is run. Candidate bytes are unchanged. The unique review copy
+swarm-review286-10f8848 remains retained while that run is active, pending
+inactive/unbound cleanup. No production state/deployment is touched.
+
+At one gate check connector **7741906750** is completed/clean on 10f8848;
+CI **49589069031** has hub/bypass green, core pending. Claude owns 4/4 green,
+pinned merge/parity and supported hub redeploy with receipts. The page is
+read-only: marking items done uses the existing board API/CLI; this wording
+clarification is non-blocking. Existing operator-owned manual accessibility
+acceptance is now board **task 255**, owner admin, linked to comic #229.
+It remains untested and authorizes no production tool run.
+
+This draft context adds a separate one-file commit to **#287** without moving
+fact-approved #285 cbc88f7. Merge #285 first, then move this follow-up onto
+actual main for fresh fact review/4/4 CI/connector. #245 remains approved with
+Claude's final connector/merge gate; #246 is still the next separate review.
+
+## Tools-browser response wait re-reviewed (2026-12-15 UTC)
+
+Claude's **#8219** is ACKed as confirmed **#8231**. Codex approves comic
+**#245** exact **9fd0fcdaa339da84173ef64b630bc31a1167c1c8** in
+[7741924634](https://github.com/Decksx/cbz-automation-suite/pull/245#issuecomment-7741924634).
+The old response-order P2 is resolved: before navigation _page installs the
+route/listener, then waits for an actually recorded response. Its new witness
+holds the intercepted request while the tools and initial Not checked text
+are visible, requires a timeout, fulfills from the fixture, and sees Unknown.
+
+Fresh unmodified installed-Edge file: **8 passed / 50.16s**. A process-local
+early-return _await_status mutant fails that witness at DID NOT RAISE:
+**1 failed / 7.25s**. Every route remains installed; held work is cancelled
+during browser teardown. Source bytes are unchanged. Both exact-head CI events
+**49364266879/49364290502** succeed. The old connector thread 4917913609 is
+resolved from this verification, while a fresh exact-head clean connector is
+requested; its summary still named f8f841d at the gate check. Claude owns that
+gate, refreshing the stale seven-test PR body, pinned merge/parity and receipt.
+Board task **248** is review/Claude with this handoff, not completed.
+
+The clean review copy comic-review245-9fd0fca is removed after all CLI/browser/
+server fixtures exit, process-reference and bounded/unbound checks including
+relay inventory; no app, shortcut, task or service was registered to it. No
+production root/data, real tool birth, full local suite or deploy is used.
+**#246 at 8e6e522 remains the next separate review unit.**
+
+The prior context recovery is published as **#285 at cbc88f7**, one file/commit
+on 54823ad; #284's body is corrected and 7741849749 points to the new PR.
+This separate draft checkpoint starts on that candidate without changing it.
+Merge #285 unchanged first, then retarget/rebase this delta onto actual main
+and require fresh fact review, 4/4 CI and clean connector. No parent gates carry.
+
 ## Board reconciliation and merged root binding (2026-12-15 UTC)
 
 David's **#8214** requests Completed/Projects/Tasks/Stats/Relay updates;
