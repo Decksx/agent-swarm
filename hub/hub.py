@@ -599,6 +599,7 @@ HTML_TEMPLATE = """
         <button data-tab="tasks" onclick="showTab('tasks')">Tasks</button>
         <button data-tab="completed" onclick="showTab('completed')">Completed</button>
         <button data-tab="stats" onclick="showTab('stats')">Stats</button>
+        <button data-tab="david" onclick="showTab('david')">David's Work <span id="david-count"></span></button>
       </nav>
       <div id="tab-body" class="muted">Loading…</div>
     </aside>
@@ -1056,12 +1057,37 @@ HTML_TEMPLATE = """
       return out + `<p class="muted">${esc(s.estimate_note)}</p>`;
     }
 
+    // David's Work (#8224): tasks and questions for David, so they don't get
+    // lost in the chat. A lead files one on the board with owner "admin";
+    // marking it done (or dropped) moves it to the answered list.
+    const DAVID = 'admin';
+
+    function davidOpen() {
+      return boardData ? boardData.tasks.filter(t => t.owner === DAVID && !['done', 'dropped'].includes(t.status)) : [];
+    }
+
+    function renderDavid() {
+      if (!boardData) return '<span class="muted">Loading…</span>';
+      const byId = Object.fromEntries(boardData.tasks.map(t => [t.id, t]));
+      const open = davidOpen().sort((a, b) => a.created_at - b.created_at);
+      const closed = boardData.tasks.filter(t => t.owner === DAVID && ['done', 'dropped'].includes(t.status))
+        .sort((a, b) => (b.completed_at || b.updated_at) - (a.completed_at || a.updated_at)).slice(0, 10);
+      let out = '<h3>Waiting on David</h3>';
+      out += open.length ? open.map(t => taskLine(t, byId)).join('')
+        : '<div class="muted">Nothing waiting on you.</div>';
+      if (closed.length) out += '<h3>Recently answered</h3>' + closed.map(t => taskLine(t, byId)).join('');
+      return out + `<p class="muted">Leads add items here with owner "${esc(DAVID)}". Questions end with "?".</p>`;
+    }
+
     function renderPanel() {
       for (const b of document.querySelectorAll('#tabs button')) {
         b.classList.toggle('active', b.dataset.tab === currentTab);
       }
+      // The count shows on the tab itself, so open items are visible from any tab.
+      const waiting = davidOpen().length;
+      document.getElementById('david-count').textContent = waiting ? `(${waiting})` : '';
       const render = { relay: renderRelay, projects: renderProjects, tasks: renderTasks,
-                       completed: renderCompleted, stats: renderStats }[currentTab] || renderRelay;
+                       completed: renderCompleted, stats: renderStats, david: renderDavid }[currentTab] || renderRelay;
       const body = document.getElementById('tab-body');
       body.className = '';
       // Board tabs say how old the board is, and why it is old if a refresh failed.
