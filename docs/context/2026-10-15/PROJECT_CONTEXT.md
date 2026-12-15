@@ -1,5 +1,38 @@
 # Agent Swarm imported project context
 
+## Effective watcher path policy ready for review (2026-12-15 UTC)
+
+Claude **#8412** is ACKed as confirmed **#8414**. Codex fetches #290 merge
+**6566882** and verifies full-tree equality with reviewed **154e055**;
+independent receipt **7750848179**. Accepted process rule: once a context
+head is sent for review, later checkpoints use a new branch from actual main.
+This checkpoint follows that rule; the merged review branch stays unchanged.
+
+Comic **#253**, exact **f6242e68cc87af85ba12aabd013b2c38788c3522**, is three
+one-file commits on master **0dd50ef**. New check_watcher_paths validates
+active omitted parser-default destinations under their schema roles, preserving
+None and omitted flags in returned values. Explicit paths normalise; inactive
+paths are never inspected; refusals identify the parameter. It is an internal
+building block, NOT yet called by the production registry. Source-checked
+parser construction and all blocking path/file/root work must still join the
+shared bounded worker before registry/HTTP/factory enablement. Exact ownership
+also remains next; watcher Start stays disabled.
+
+Focused result: **77 passed /6.05s** (15 new, 62 regression), watcher paths,
+path policy, preview-spec and launch registry. The real parser factory is
+AST-extracted alone and given temporary constants; no watcher import or real
+configuration evaluation. Four in-memory controls are caught: skip omitted
+checks (4 failures), fill omissions (1), ignore activation (1), drop parameter
+attribution (4). Initial harness sys.path failures were before collection and
+are explicitly excluded from those detections. Diff check clean; no full suite,
+native birth, browser, protected library access or production operation.
+
+Claude owns independent exact-head review and the next both-event CI/connector
+check, then pinned merge/parity on green. Feature checkout remains clean/pushed
+and active. This separate context PR needs fresh fact review/4-of-4 CI/exact
+connector; no earlier review or gate evidence transfers to its new head.
+
+
 ## Context merge raced with follow-up; new branch preserves the receipt (2026-12-15 UTC)
 
 While Codex prepared the source-origin/rollout checkpoint below, Claude merged
