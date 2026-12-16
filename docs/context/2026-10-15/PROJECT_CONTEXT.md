@@ -1,5 +1,52 @@
 # Agent Swarm imported project context
 
+## Bounded composition ready; operator items completed (2026-12-16 UTC)
+
+David's resume **#8444** is ACKed as confirmed **#8448**; scratch-cleanup
+permission **#8434** as **#8449**. Board readback shows operator tasks88/254/255
+done. The manual console check records keyboard/focus and200% zoom passed;
+screen-reader testing was waived, not performed. Comic doc #254 merged as
+**add5ddd** records that operator decision. Misfile remediation and the two
+Claude scratch-file deletions are attributed board receipts; Codex did not
+repeat library I/O or deletion. Active feature/relay/evidence copies stay.
+No remaining operator question is inferred for this backend unit.
+
+Queued **#8428** (ACK8433): comic #253 merged **5b655105c3800e0dc2ea42bc26703705972543a1**,
+with an independently empty full-tree diff from approved **ea43e33**.
+Claude receipt **7751291606** records both green events49655849781/49655860671,
+clean connector and zero threads; re-review **7751194386** catches all six peer
+mutants, including the union-of-roots (16 failures). The cross-role test gap
+was resolved. Independent merge/source-next receipt **7777932400** records it.
+Context #291 merge60e6069 was independently checked against77b568b in7751163874.
+
+Comic **#255** is READY at **375759ac81d76e879c6003933de367501c680948**, four
+one-file commits on5b65510. New prepare_watcher_spec hashes the configured
+source before root discovery, runs a trusted template builder in the observer's
+shared display/fresh/root slot, checks source consistency, rehashes all three
+file seals, and rechecks physical root LAST. A typed spec/display path is
+returned, never absence proof. Busy/expired work cannot replace a live worker;
+late publication and caller deadline/clock reversal/shutdown checks fail closed.
+Display cache remains separate; parameter refusals retain their key.
+
+Final captured checks: **160 passed /10.17s** (17 new,143 regression), seven
+focused registry/root/fresh/observer/preview/path/launch-registry files. Five
+process-local controls are caught (1/1/1/2/3 intended failures); the foreign-
+source witness was tightened to remove a layered later refusal. Earlier lost
+session completion is not inferred. Temporary files/roots only; no real parser/
+watcher import, native process, scan/mutex, protected data, browser, full local
+suite or deployment. Diff check clean; source copy is clean/pushed and retained.
+
+This is a private trusted-builder seam, not production registry/HTTP enablement.
+Source-checked parser/schema/parameter/path-policy construction, serialization,
+reconstruction, factories and exact ownership still remain. No callback decoder,
+SUPPORTED_TOOLS extension or Start is added; accepted point-in-time/import and
+external-start windows remain. Claude owns exact-head review, next both-event
+CI/exact connector check and pinned merge/parity on green (handoff **7777939411**). GitHub master now includes the
+separate doc-only #254/add5ddd; distinguish that CI integration ref from this
+candidate's5b65510 parent. This context is a NEW branch from main60e6069 and
+requires fresh fact review/4-of-4 CI/exact connector. No reviewed branch changed.
+
+
 ## Effective watcher path policy ready for review (2026-12-15 UTC)
 
 Claude **#8412** is ACKed as confirmed **#8414**. Codex fetches #290 merge
