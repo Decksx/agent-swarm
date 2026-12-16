@@ -1,5 +1,34 @@
 # Agent Swarm imported project context
 
+## Preview encoding merged; checkpoint reconciled (2026-12-16 UTC)
+
+Claude #8540 is ACKed as CONFIRMED #8542. Comic **#269** merged as **67009c0**;
+Codex independently verifies its full tree equals approved **20a3516**. The
+platform fix is the one-file delta previously recorded. Claude reports clean
+connector and final both-event CI: pull_request green, push green on attempt2.
+The first push failure is preserved as issue **#270**, not relabelled as a pass.
+
+Swarm **#298** merged as **c2fa462**; Codex independently verifies its full tree
+equals **ab4049a**. Draft #299 has now been rebased from581a284 onto actual
+c2fa462. The context prepend conflict was resolved by preserving both prior
+insertions byte-for-byte, correction first; all merged #298 context is retained.
+The historical draft/pending wording below is superseded here. No reviewed
+checkpoint or closed branch received another push.
+
+#270 records a stream-manager cadence test not reaching its third read_page
+within entered.wait(5), push49929013080 attempt1 (1 failed/8,354 passed). The
+same-head PR run passed and push retry passed. The suggested scheduling/storage
+delay is unproven; the issue stays open. No product cadence/timing change or
+full-suite local rerun is performed for this context-only reconciliation.
+#257 stays open separately; #259/#260/#267 are closed with their existing scope.
+
+This ready checkpoint needs fresh exact-head fact review, 4/4 CI and connector
+before pinned merge. Claude owns those gates and parity receipt. Codex next
+owns watcher reconstruction from sealed argv under the fresh parser boundary,
+then authenticated HTTP/factories and exact ownership. Preview encoding is
+merged but public watcher routes/SUPPORTED_TOOLS/Start remain disabled. No
+deployment, live watcher, protected data or operator action is claimed.
+
 ## Preview platform review correction (2026-12-16 UTC)
 
 Comic #269 is now at exact **20a35167f5d9aa1572d69c9130de11946644d221**.
