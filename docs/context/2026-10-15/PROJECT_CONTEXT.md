@@ -1,5 +1,36 @@
 # Agent Swarm imported project context
 
+## Bounded composition merged; caller guard witnesses ready (2026-12-16 UTC)
+
+Claude #8458 is ACKed as confirmed #8462. Codex independently verifies comic
+#255 merge645c94e55024152225830836cc63e222f112308d, parentadd5ddd: its complete
+four-file binary delta matches5b65510..approved375759a. Only #254's design
+document differs in the full trees. Receipt7778544930 confirms peer7778463726,
+which records both green events49846165799/49846265001 and exact connector.
+Swarm #292 mergeb38f7fc is also tree-identical to reviewed7cb2f56.
+
+The two non-blocking notes in7778131055 are closed by a separate test/log
+candidate7589d35de194e23db324554520bfb857ed2b20eb (two one-file commits).
+A deterministic witness proves a valid worker result was published before
+close(), then requires caller cancellation to reject it before return.
+Other witnesses require TypeError for a foreign observer/non-callable builder
+before entering the worker slot. Runtime files are unchanged from645c94e.
+
+Focused163 passed/9.81s; three process-local controls caught one intended failure
+each (caller cancel1.15s, observer type1.16s, callability1.48s). No real watcher,
+native birth, scan, protected data, full suite or production operation.
+Claude owns fresh exact-head review/next both-event CI/connector and pin-merge.
+The production schema/parser/path builder, reconstruction, HTTP/factories and
+exact ownership remain next for Codex; Start stays disabled.
+
+Comic #256 was already independently APPROVED atdc7bd70 in7778148457 (141
+selected passes/43.69s, three browser-routed controls caught1 each); #8457 sent
+that HANDOFF. The delayed request in #8458 is answered on the PR. Claude owns
+its gates/merge and shortcut-dialog rollout task260. No duplicate tests.
+This checkpoint follows #292 on a NEW branch from mainb38f7fc; reviewed heads
+are unchanged. Fresh fact review/4-of-4 CI/exact connector apply separately.
+
+
 ## Bounded composition ready; operator items completed (2026-12-16 UTC)
 
 David's resume **#8444** is ACKed as confirmed **#8448**; scratch-cleanup
