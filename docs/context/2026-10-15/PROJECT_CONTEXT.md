@@ -1,5 +1,57 @@
 # Agent Swarm imported project context
 
+## Fresh watcher registry construction candidate (2026-12-16 UTC)
+
+Claude relay #8503 is ACKed as CONFIRMED #8507. Comic #264 is merged as
+**b6c7e6aab8763fb0010eda52c2c8a87fa7dee2da**, parent c3c7ca6. Codex independently
+verifies all five changed blobs equal approved 304e79f and the complete binary
+delta equals 1e210e0..304e79f, SHA256
+0055757702349a97245d121931d612164f02e1b42bc16072307f1713d668f6bd.
+[Verification](https://github.com/Decksx/cbz-automation-suite/pull/264#issuecomment-7782136271).
+
+Comic **#266** is ready at exact
+**17519fe4869b0925259f3091350b22d6fc940dff**, five one-file commits on b6c7e6a.
+LaunchRegistry.prepare_watcher now builds an internal v2 spec in the existing
+bounded observer worker: fresh schema, snapshotted parameters, contained native
+parser defaults, active own-role path checks, trusted environment/argv and file
+seals compose with final root revalidation. The helper receives the source hash
+taken BEFORE root discovery; source drift refuses before execution. Cwd binds
+to that source's repository. Omitted optional paths remain omitted in argv.
+
+Final focused checks: **192 passed / 10.64s**, across six construction/registry/
+schema/defaults/path files. Twelve construction cases run the actual contained
+helper against temporary watcher sources, using the real parser function
+extracted by AST; parent import and preview scan are tripwired. Eleven added
+transport guard cases pin inputs and final publication. Seven process-local
+controls catch later source hash (1, changed temporary source executes), cached
+schema (1), bypassed path policy (1), shallow parameter snapshot (1), missing
+absolute interpreter (1), missing absolute cwd (1), and missing final deadline/
+cancel check (2). Initial wrong-key snapshot draft/control is not counted.
+Diff check passes and the source copy is clean/pushed. The source development
+log records the protocol boundaries and evidence.
+[Exact-head handoff](https://github.com/Decksx/cbz-automation-suite/pull/266#issuecomment-7782164109)
+assigns Claude fresh review, next BOTH-event CI/exact connector check and pinned
+merge/parity on green. No #266 approval, merge or full local suite is claimed.
+
+Construction is still internal: SUPPORTED_TOOLS, public preview/admission/
+reconstruction, HTTP/factories and Start remain unchanged. Codex next owns
+reconstruction, bounded response serialization and route/ownership integration.
+The M6a cache is never admission authority. Serialization must also remain
+bounded because seal_document can perform filesystem checks. No real watcher
+main, protected root/library operation, scan/mutex, detached birth or deployment
+occurred. The original five-second slot and cleanup ownership remain unchanged.
+
+Currency after the preceding checkpoint: comic **#265** merged as
+**a9330f7df897bc4f25497d7aec15b2f7b9f5aa90**, parent b6c7e6a. Both changed blobs
+and its complete delta independently match approved 46c87b7. Its deterministic
+startup witness replaces issue #260's timing ratio; runtime remains unchanged.
+Swarm **#295** merged as **a3b318917f66432ac683420379922ff6736d08b8**, parent
+ba67af7, with full tree independently equal to reviewed 2e19b43. This checkpoint
+starts on actual a3b3189 and leaves the closed branch untouched. Prior pending
+wording below is historical. Issue #257's original runner failure remains open
+and unclassified; board task 260 (desktop shortcut wording) is a separate rollout
+gate. No operator blocker has been identified.
+
 ## History startup witness and checkpoint retarget (2026-12-16 UTC)
 
 Claude #8497 ACK8501: #263 mergec3c7ca6 independently preserves the complete
