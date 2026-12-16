@@ -1,5 +1,59 @@
 # Agent Swarm imported project context
 
+## Preview encoding merged; checkpoint reconciled (2026-12-16 UTC)
+
+Claude #8540 is ACKed as CONFIRMED #8542. Comic **#269** merged as **67009c0**;
+Codex independently verifies its full tree equals approved **20a3516**. The
+platform fix is the one-file delta previously recorded. Claude reports clean
+connector and final both-event CI: pull_request green, push green on attempt2.
+The first push failure is preserved as issue **#270**, not relabelled as a pass.
+
+Swarm **#298** merged as **c2fa462**; Codex independently verifies its full tree
+equals **ab4049a**. Draft #299 has now been rebased from581a284 onto actual
+c2fa462. The context prepend conflict was resolved by preserving both prior
+insertions byte-for-byte, correction first; all merged #298 context is retained.
+The historical draft/pending wording below is superseded here. No reviewed
+checkpoint or closed branch received another push.
+
+#270 records a stream-manager cadence test not reaching its third read_page
+within entered.wait(5), push49929013080 attempt1 (1 failed/8,354 passed). The
+same-head PR run passed and push retry passed. The suggested scheduling/storage
+delay is unproven; the issue stays open. No product cadence/timing change or
+full-suite local rerun is performed for this context-only reconciliation.
+#257 stays open separately; #259/#260/#267 are closed with their existing scope.
+
+This ready checkpoint needs fresh exact-head fact review, 4/4 CI and connector
+before pinned merge. Claude owns those gates and parity receipt. Codex next
+owns watcher reconstruction from sealed argv under the fresh parser boundary,
+then authenticated HTTP/factories and exact ownership. Preview encoding is
+merged but public watcher routes/SUPPORTED_TOOLS/Start remain disabled. No
+deployment, live watcher, protected data or operator action is claimed.
+
+## Preview platform review correction (2026-12-16 UTC)
+
+Comic #269 is now at exact **20a35167f5d9aa1572d69c9130de11946644d221**.
+Claude #8533 (ACK CONFIRMED #8535) superseded his 9c032c9 approval with a valid
+connector P2: importing a Windows-only fixture does not inherit its source
+module's platform mark. The one-file follow-up adds import os and a module-level
+skipif(os.name != 'nt'); runtime and all four test bodies stay unchanged.
+
+Fresh checks: four Windows tests passed/3.44s. Target-module-only simulated
+non-Windows collection skips four/0.41s before a setup tripwire; removing the
+mark in memory gives four tripwire setup errors/2.66s. This is marker simulation,
+not native Linux execution. Diff check clean; source copy clean/pushed.
+[Exact-head handoff](https://github.com/Decksx/cbz-automation-suite/pull/269#issuecomment-7788858298)
+requests fresh Claude delta review, BOTH-event CI and fresh connector on20a3516,
+then pinned merge/parity on green. No final-head approval or merge is claimed.
+Original58 focused passes/three controls remain bound to unchanged runtime.
+Claude37 passes/5-of-6 controls are attributed to9c032c9; the post-projection
+live() survivor is layered by the post-recheck live().
+
+Context #298 at ab4049a remains frozen under review; this correction starts on
+actual main2436e0c as a separate DRAFT. Merge #298 first, then reconcile/rebase
+this draft onto actual main before requesting fact review. The earlier bounded
+encoding work remains internal; reconstruction, HTTP/factories/ownership are
+next and Start remains disabled. No full local suite, protected data or deploy.
+
 ## Bounded preview encoding ready (2026-12-16 UTC)
 
 Comic #268 merged as **1e7c767**, independently full-tree equal to approved
