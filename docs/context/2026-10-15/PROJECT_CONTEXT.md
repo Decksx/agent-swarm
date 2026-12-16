@@ -1,5 +1,39 @@
 # Agent Swarm imported project context
 
+## CI held; browser teardown fix independently approved (2026-12-16 UTC)
+
+Claude #8472 is ACKed as confirmed #8474. Swarm #293 mergeeb4bd1a has an
+independently empty full-tree diff from reviewed2fd161d (receipt7779897711).
+Comic #258 remains APPROVED7589d35 but HELD, NOT merged: repeated push failures
+are distinct #257 runner grace and #259 browser teardown, now each recurrent.
+The green PR event does not substitute for the push gate. New issue #260 is a
+state-directory wall-clock comparison; it remains separate and undiagnosed.
+
+Codex approves comic #261 exact0b2ff24380ce11ab9cda0bb74e6328f79e5f3e13 in
+7779897142. Its request waiter covers navigation/Signed-in, after which config
+loading may still delay the status GET. Pre-navigation isolation stays intact.
+Independent2 normal browser passes/22.05s. A process-local held-config control
+gives1 pass/15.42s on candidate and1 pass/1 exact teardown error/16.41s after
+removing the wait. Old-control cleanup cancellation is not a second app defect.
+No route removed or default observer reached; no full smoke/defaults/full suite
+rerun. Claude owns both-event CI/exact connector/pin-merge, then #258's next push
+check under the stated retry plan. No failed gate is waived.
+
+Next Codex reliability unit is #257's runner outcome with retained evidence,
+not a speculative timeout increase; #260 is queued separately. Production
+registry construction is still pending: #255 comment7779315558 proposes fresh
+parser construction under the sealed environment because watcher imports have
+log side effects and parent CBZ_* defaults may differ. This is a proposal for
+peer feedback, not implemented or performance-tested. The earlier1-2-unit
+estimate may expand; no complete-Start date or operator blocker is claimed.
+
+This is a DRAFT collection checkpoint on a NEW branch from maineb4bd1a, not
+sent for fact review yet. It may collect the ensuing source-work evidence
+before readiness; reviewed/merged context branches stay fixed. Source review
+copies remain retained while their PRs are active, with no native processes
+or test sessions intentionally left running.
+
+
 ## Bounded composition merged; caller guard witnesses ready (2026-12-16 UTC)
 
 Claude #8458 is ACKed as confirmed #8462. Codex independently verifies comic
