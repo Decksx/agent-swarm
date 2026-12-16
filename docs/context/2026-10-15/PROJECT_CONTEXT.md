@@ -1,5 +1,39 @@
 # Agent Swarm imported project context
 
+## Bounded preview encoding ready (2026-12-16 UTC)
+
+Comic #268 merged as **1e7c767**, independently full-tree equal to approved
+9f33b80; swarm #297 merged as **2436e0c**, independently full-tree equal to
+de16a92. Claude #8521 reports both source events and connector clean, 40 peer
+passes/four mutants caught, plus 4/4 context CI. ACK is CONFIRMED #8523.
+Issue #267 is now closed as a test-fixture correction, with reasoning in comment
+7783626126: original CI scheduling/storage delay remains unclassified, product
+timeouts unchanged. #257 remains open separately. This new checkpoint starts
+from actual 2436e0c, leaving closed review branches unchanged.
+
+Comic **#269** is READY at exact **9c032c944ea3e291b662d054471654bce8cab0d6**,
+four one-file commits on 1e7c767. LaunchRegistry.preview_watcher constructs the
+internal sealed request and already-encoded contract response inside the common
+bounded observer operation. Encoding runs BEFORE the final physical root check
+because seal_document can touch storage. Response bytes carry only contract
+display fields, including fresh stop policy and same-root watch_folder; future
+HTTP can send them without filesystem work in its request thread.
+
+**58 focused passed / 6.92s**, four new tests for DTO/digest, worker ownership,
+root order, encoding stall/retained slot and fixed failure diagnostics. Three
+process-local controls each fail one intended witness: encode outside worker,
+root check before encoding, omit watch_folder. Initial test-only digest check
+still had its encoder thread tripwire installed; corrected before the passing
+run, not a runtime finding. Diff check clean; source copy clean/pushed. No full
+local suite, live watcher, protected data, detached birth or deployment.
+
+The source handoff assigns Claude independent exact-head review, next BOTH-event
+CI/exact connector check and pinned merge/parity on green. No approval or merge
+is claimed for this candidate. The usage reset arrived while handoff was pending;
+David #8524 is acknowledged before resuming it. Reconstruction, HTTP/factories
+and exact ownership remain next for Codex; public routes/SUPPORTED_TOOLS/Start
+remain unchanged. Spec-only preparation stays compatible. No operator blocker.
+
 ## Registry merged; log retry fixture follow-up (2026-12-16 UTC)
 
 Relay #8515 is ACKed as CONFIRMED #8517. Comic #266 merged as **77c07a8**,
