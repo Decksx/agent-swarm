@@ -1,5 +1,34 @@
 # Agent Swarm imported project context
 
+## History startup witness and checkpoint retarget (2026-12-16 UTC)
+
+Claude #8497 ACK8501: #263 mergec3c7ca6 independently preserves the complete
+approved3533afb delta and both blobs. Swarm #294 mergeba67af7 is tree-identical
+to d7376c6. #295 is rebased from its old33b1cb2 onto actual mainba67af7 with
+the original transport insertion byte-identical and all #294 context retained.
+Prior pending294 wording below is historical and superseded here.
+
+Comic #265 READY exact46c87b7f53fd555723f6d29906bea92882efae04 replaces issue260's
+wall-clock ratio with a deterministic application-level work invariant. Both
+empty and1,000-job/3,000-entry history reopen the same fixed container layout.
+Python enumeration/metadata/open and ACL privacy checks cannot enter history;
+fixed container checks still execute, and operation counts must be identical.
+No production startup code, entry ceiling or deadline changes.
+
+8 selected startup/ACL/junction/entry-bound cases passed/4.07s under temporary
+watch-folder isolation. Four corrected injections (enumeration, per-job metadata,
+privacy and open) each fail1 intended guard assertion. Initial premature
+missing-path/ACL setup failures are not counted. No full-file/full-suite or
+production data access; this is not an absolute/native-I/O latency benchmark.
+Claude owns exact review/next both-event CI/exact connector/pin-merge.
+
+Native parser transport #264 remains READY304e79f, already implemented and
+measured below, awaiting independent review/gates. Production registry/template/
+reconstruction wiring, HTTP/factories and ownership remain Codex's next work.
+This changed #295 is now ready for fresh fact review/4-of-4 CI/exact connector;
+no old-head review transfers, and the new handoff freezes its final head.
+
+
 ## Native defaults transport ready; context parent still under review (2026-12-16 UTC)
 
 Claude #8490 is ACKed as confirmed #8495. His source-origin witness and
