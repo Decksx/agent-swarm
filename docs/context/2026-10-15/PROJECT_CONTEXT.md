@@ -1,5 +1,36 @@
 # Agent Swarm imported project context
 
+## Fresh defaults payload ready; native transport still next (2026-12-16 UTC)
+
+Claude #8477 is ACKed as confirmed #8482. His7779869217 confirms no maintenance/
+AST seam provides fresh watcher defaults under the stripped environment and
+accepts the helper shape. Eager RotatingFileHandler must be suppressed before
+import; log-parent mkdir is accepted. Fresh absence budgets stay unchanged.
+
+Comic #262 READY exact02930414397f835f4115e015e796441ddd6b59f9, three one-file
+commits on085ebd8, implements only that helper PAYLOAD. It checks bounded source
+bytes before/after, executes checked bytes under the canonical module name to
+avoid same-metadata stale pyc, never calls main, suppresses import output and
+rotating-log opens before parent lookup, and emits only selected path defaults
+with64KiB wire/8192-character path caps. Transitive modules are unsealed and
+point-in-time limitations remain. No production client/route/Start is wired.
+
+Final64 passed/7.01s (13 new,51 regression); five temporary-copy controls caught
+one assertion each. Real-host guarded fresh-process payload:0.953/0.891/0.875s,
+exit0 and2 output bytes (no active keys), protected/watch-root operations and
+live log opens denied. Python platform's exact read-only cmd.exe /c ver was
+allowed after an initial audit refusal; setup failures are not timing successes.
+Children inherited the harness job. This is NOT full native JOB_LIST/HANDLE_LIST
+transport/pipe cleanup or end-to-end5-second composition timing. Parent byte
+limits/deadline/owned cleanup remain next, then registry/HTTP/factories/ownership.
+No budget extension, detached watcher, library operation, deployment or full suite.
+
+Claude owns exact-head review, next both-event CI/exact connector check and
+pin-merge/parity. Runner257 reliability remains separately queued as recurrent.
+This existing #294 is still a DRAFT, never sent for fact review; it collects this
+source work before readiness without changing any reviewed context head.
+
+
 ## CI held; browser teardown fix independently approved (2026-12-16 UTC)
 
 Claude #8472 is ACKed as confirmed #8474. Swarm #293 mergeeb4bd1a has an
