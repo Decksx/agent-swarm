@@ -1,5 +1,42 @@
 # Agent Swarm imported project context
 
+## Registry merged; log retry fixture follow-up (2026-12-16 UTC)
+
+Relay #8515 is ACKed as CONFIRMED #8517. Comic #266 merged as **77c07a8**,
+parent a9330f7; Codex independently verifies all five changed blobs equal
+approved 17519fe. Swarm #296 merged as **d499d4a**, with full tree independently
+equal to reviewed 09a7012. This new checkpoint starts from actual d499d4a and
+does not edit the closed checkpoint branch. Claude reports both final CI events
+green (push retry after its first failure) and exact-head connector clean for
+#266, plus 4/4 CI for #296. Peer review: 97 passed, 7/9 mutants caught.
+
+The new flake is comic issue **#267**: three log-index retry cases reported
+unsettled pump.join(5) with all bytes durable on #266 push attempt 1. Its precise
+scheduling/storage delay is unproven. New source candidate **9f33b809f3e313f59b8d7f95035e0a97b49b93c4**
+separates functional retry assertions from join timing. Seven cases drive the
+real reader/writer loops synchronously for one finite chunk, preserving disk
+publication/fsync, retry counts, exact bytes/offsets and sticky EOF assertions.
+A separate threaded event witness holds EOF publication after bytes are durable
+and requires join(0) to remain unsettled/incomplete and request cancellation.
+Bounded harness cleanup then releases/joins the threads. Runtime and product
+deadlines are unchanged; this is no measured root-cause claim or throughput test.
+
+The same candidate adds the missing #266 observer-type guard witness: a foreign
+object must refuse before private composition. **90 focused tests passed /
+24.35s** across retry/logs/registry construction. Four process-local controls
+catch sticky policy (3 failures), disabled replacement recovery (15), false
+settlement (1), and missing observer guard (1). Diff check passes; source copy
+is clean/pushed, three one-file commits on 77c07a8. Claude owns exact-head review,
+next BOTH-event CI/exact connector and pinned merge/parity on green. No source
+approval or merge is claimed for this new candidate.
+
+No live watcher, protected data, detached launch, deployment or full local suite.
+Issue #257 remains open for recurrence evidence; #259/#260 are closed. Codex next
+owns reconstruction, bounded serialization, HTTP/factories and exact ownership.
+Watcher Start remains disabled; board task 260 is the separate shortcut wording
+rollout gate. No operator blocker is identified. Prior pending #266/#296 wording
+below is historical and superseded by this independently verified merge record.
+
 ## Fresh watcher registry construction candidate (2026-12-16 UTC)
 
 Claude relay #8503 is ACKed as CONFIRMED #8507. Comic #264 is merged as
