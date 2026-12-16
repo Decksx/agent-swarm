@@ -1,5 +1,30 @@
 # Agent Swarm imported project context
 
+## Preview platform review correction (2026-12-16 UTC)
+
+Comic #269 is now at exact **20a35167f5d9aa1572d69c9130de11946644d221**.
+Claude #8533 (ACK CONFIRMED #8535) superseded his 9c032c9 approval with a valid
+connector P2: importing a Windows-only fixture does not inherit its source
+module's platform mark. The one-file follow-up adds import os and a module-level
+skipif(os.name != 'nt'); runtime and all four test bodies stay unchanged.
+
+Fresh checks: four Windows tests passed/3.44s. Target-module-only simulated
+non-Windows collection skips four/0.41s before a setup tripwire; removing the
+mark in memory gives four tripwire setup errors/2.66s. This is marker simulation,
+not native Linux execution. Diff check clean; source copy clean/pushed.
+[Exact-head handoff](https://github.com/Decksx/cbz-automation-suite/pull/269#issuecomment-7788858298)
+requests fresh Claude delta review, BOTH-event CI and fresh connector on20a3516,
+then pinned merge/parity on green. No final-head approval or merge is claimed.
+Original58 focused passes/three controls remain bound to unchanged runtime.
+Claude37 passes/5-of-6 controls are attributed to9c032c9; the post-projection
+live() survivor is layered by the post-recheck live().
+
+Context #298 at ab4049a remains frozen under review; this correction starts on
+actual main2436e0c as a separate DRAFT. Merge #298 first, then reconcile/rebase
+this draft onto actual main before requesting fact review. The earlier bounded
+encoding work remains internal; reconstruction, HTTP/factories/ownership are
+next and Start remains disabled. No full local suite, protected data or deploy.
+
 ## Bounded preview encoding ready (2026-12-16 UTC)
 
 Comic #268 merged as **1e7c767**, independently full-tree equal to approved
