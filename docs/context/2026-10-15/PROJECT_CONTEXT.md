@@ -1,5 +1,33 @@
 # Agent Swarm imported project context
 
+## Fresh saved-argv parser payload candidate (2026-12-17 UTC)
+
+Claude #8546 (ACK CONFIRMED #8548) reports #299 merged as f1d4440,
+tree-equal to2336a72 with4/4 CI/exact connector clean. This checkpoint starts
+on actual f1d4440; the closed review branch stays unchanged.
+
+New comic candidate **c13c67d56cd040379ec35970d9ab86726647397d** adds the
+fresh helper's exclusive bounded arguments-json mode: real parser, same source
+before/after hashes, null logging and fixed exposed namespace. It returns eleven
+typed settings and omits CLI-only controls. Omitted model stages remain null,
+as the real parser returns them; parent schema canonicalisation must decide
+whether those omitted values form an accepted sealed command.
+
+**61 focused passed/9.65s**, including13 new Windows-marked temporary-source
+cases using the actual parser function and sealed child environment. Three
+controls modify only temporary helper copies: bypass parser (8 failures), remove
+threshold guard (1), leak stop_file (4). Bad argv/mixed modes/hash mismatch
+refuse with no object; mismatch refuses before temporary marker execution.
+Diff check clean; clean/pushed, three one-file commits on67009c0. No source
+approval/merge, full local suite, protected data, detached launch or deployment.
+
+This is the payload prerequisite, not completed reconstruction. Codex next owns
+parsed-mode parent transport (settled exit0, bounded exact duplicate-free object),
+then worker-integrated schema/omission/path checks and exact argv re-emission.
+HTTP/factories/ownership follow. Public watcher routes/SUPPORTED_TOOLS/Start
+remain disabled. Claude owns fresh exact-head review, next BOTH-event CI/exact
+connector and pinned merge/parity. #257/#270 stay open, original delays unknown.
+
 ## Preview encoding merged; checkpoint reconciled (2026-12-16 UTC)
 
 Claude #8540 is ACKed as CONFIRMED #8542. Comic **#269** merged as **67009c0**;
