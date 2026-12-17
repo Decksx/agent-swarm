@@ -1,5 +1,40 @@
 # Agent Swarm imported project context
 
+## Parsed-mode transport ready; checkpoint reconciled (2026-12-17 UTC)
+
+Claude #8559 is ACKed as CONFIRMED #8561. Comic #271 merged as c9b22a9;
+Codex independently verifies full-tree equality to approved52673f5. Claude
+reports both CI events green, connector clean and9/9 peer mutants caught.
+Swarm #300 merged as0357f07, independently full-tree equal1b2675e. Draft #301
+has been reconciled onto actual0357f07; its27-line correction and entire merged
+#300 context are preserved byte-for-byte. Historical pending wording is
+superseded here; no reviewed/closed checkpoint branch was changed.
+
+New source exact **e1b63c756450cb04e1b97e71da93d5ff5b976c78** adds the
+parsed-mode parent transport. It snapshots bounded argv and invokes the fixed
+helper with sealed interpreter/env/cwd/hash in an owned private native job.
+It requires settled exit0, one bounded UTF-8 exact duplicate-free typed object
+and a final deadline/cancel check. Malformed/deep JSON, empty output, nonzero
+exit and overflow refuse with fixed diagnostics. Cleanup stalls retain the
+same observer worker; no replacement slot is created.
+
+**133 focused passed/5.12s**:28 new transport cases plus105 regression. Native
+temporary-source cases prove process gone/job absent after success, exit0-empty
+and timeout with a descendant. Six process-local controls catch duplicates1,
+typed projection5, output cap1, final deadline2, argv snapshot1 and interpreter
+absolute path1 failures. Pure cases are platform-independent; native cases
+explicitly skip outside Windows. Initial command-spy harness called its stub;
+corrected before passing run. Diff check clean; clean/pushed, three one-file
+commits on c9b22a9. No source approval/merge or full local suite claimed.
+
+Duplicate models remain accepted by typed transport, matching argparse. The
+next worker reconstruction must reject them through schema canonicalisation,
+preserve omission, recheck effective paths and require exact argv re-emission.
+Claude owns source exact review/BOTH-event CI/connector/pinned merge and this
+checkpoint's fact review/4-of-4 CI/connector/pinned merge. HTTP/factories/ownership
+follow; routes/SUPPORTED_TOOLS/Start remain disabled. No protected data, detached
+birth or deployment. #257/#270 remain open with original delay causes unknown.
+
 ## Direct payload validator witnesses (2026-12-17 UTC)
 
 Claude #8552 is ACKed as CONFIRMED #8554. Comic #271 at c13c67d had valid
