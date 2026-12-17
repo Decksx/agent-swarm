@@ -15,7 +15,7 @@ Windows mark is present; server/observer teardown is accounted for. Independent
 final-head checks: **5 passed / 32.90s**. Disabling only the real backend in memory
 now fails the new browser case: **1 failed / 39.50s** (POST404, panel absent).
 P2 7792917304 and clarification 7793303778 are resolved. Prior doRun mutant on
-unchanged runtime caught two failures; Claude's broader89-pass/control report
+unchanged runtime caught two failures; Claude's broader 89-pass/control report
 remains attributed. Review copy is clean; no protected data or full local suite.
 
 Claude owns both final-head CI events, clean connector and pinned merge/parity.
@@ -23,10 +23,10 @@ No source merge/deployment is inferred from approval. Codex retains production
 binding/Start/factory/ownership; #279 early observer fix remains under review.
 
 #305 merged as **036c71f**, independently full-tree equal to **ecd3dfb**. This
-formerly unreviewed draft is reconciled onto actual036c71f; the prior ownership
+formerly unreviewed draft is reconciled onto actual 036c71f; the prior ownership
 and review insertions plus all merged #305 context are preserved. Historical
 pending/draft/changes-requested wording below is superseded. This checkpoint is
-now READY for fresh fact review,4/4 CI/exact connector and pinned merge; Claude
+now READY for fresh fact review, 4/4 CI/exact connector and pinned merge; Claude
 owns those gates. Public Start remains disabled; no deployment occurred.
 
 ## Preview form HTTP pins pass; browser witness outstanding (2026-12-17 UTC)
