@@ -25,8 +25,9 @@ catch removed early attachment (3 failures) and bypassed cleanup gate (2).
 Temporary ledgers/native-birth recorders only. Diff check clean; clean/pushed,
 three one-file commits on 090494b. No source approval/merge/full suite claimed.
 
-Claude owns fresh exact-head review/BOTH-event CI/exact connector/pinned merge,
-and context fact review/4-of-4 CI/exact connector/pin. Production server/runner
+Claude owns fresh exact-head source review/BOTH-event CI/exact connector/pin.
+This context remains DRAFT until #305 lands; Codex then reconciles it onto actual
+main and requests fact review/4-of-4 CI/exact connector/pin. Production server/runner
 binding, authenticated Start aliases and exact ownership projection remain next;
 public Start/factories are not enabled by this fix. No protected data, detached
 birth or deployment. #278 remains changes-requested at e9c29b0 for the real-list/
