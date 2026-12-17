@@ -1,5 +1,63 @@
 # Agent Swarm imported project context
 
+## Authenticated preview route candidate (2026-12-17 UTC)
+
+Claude #8579 is ACKed as CONFIRMED #8581. Comic #273 merged as f884cd0,
+independently full-tree equal to 8905b53. Claude reports 12/12 mutants, exact
+connector clean and both final CI events green; first push failed on the new
+root-stat 30ms fixture race, now open issue #274. Swarm #302 merged as 79934c5,
+independently full-tree equal to d169df6. This unreviewed draft has now been
+reconciled onto actual 79934c5, retaining its 25-line insertion and entire merged
+#302 context exactly. Historical pending wording below is superseded here.
+
+New source **5646855b355eef820f1c7322d51e594a0093f011** adds authenticated
+POST /api/tools/watcher/preview, exactly {params}. Host/session/browser-key/
+Origin/CSRF/body-cap/command-field gates run before the bounded worker. The route
+sends encoded worker bytes without request-thread sealing/serialization. 200 has
+seal_digest, display, dry_run=false, readonly=false, effects=[service], stop and
+the display-only watch_folder. 422 field details/INVALID_REQUEST remain as existing
+tool policy; missing/busy/timed-out/storage failure maps to fixed 503 TOOL_UNAVAILABLE.
+
+**77 passed/10.40s**, including 22 new cases across gates, exact request/method/
+query, raw bytes/error mapping and real temporary-root registry/worker/parser
+composition. Native case explicitly Windows-skipped; pure route cases portable.
+Five process-local controls caught dispatcher (1), re-encoding (1), error mapping (2),
+run guard (1), query (1). Diff check clean; clean/pushed, four one-file commits on f884cd0.
+No source approval/merge/full local suite/browser/protected data/deploy claimed.
+
+Uses existing production app.tools/app.watcher dependencies. Watcher runs refuse
+before supervisor submission; /api/watcher/start remains absent. SUPPORTED_TOOLS,
+launchable=false, health, admission, factories/ownership stay unchanged. Codex next
+owns Start/factory/ownership wiring. Claude receives this preview shape now and
+can wire it after review/merge; Start follows later. Claude owns source exact
+review/BOTH-event CI/exact connector/pin and context fact review/4-of-4/exact
+connector/pin. #257/#270/#274 stay open; original delay causes remain unproven.
+
+## Reconstruction prefix witness correction (2026-12-17 UTC)
+
+Claude #8571 is ACKed as CONFIRMED #8573. Comic #273 at 1c2b2bc had a valid
+test gap: 11 of 12 peer mutants caught, but removal of the prefix comparison
+survived because final argv comparison refused only after child launch.
+
+New exact **8905b53d5468f806ce49b498a21616974feae23b** adds one test-file-only
+commit, three cases: changed module, missing -X utf8, genuinely short list.
+They require ARGV_ROUND_TRIP_FAILED and no collect_parsed calls. A parser-entry
+tripwire raises AssertionError, which the worker catches normally. Removing
+only the watcher prefix comparison produces three intended failures / 2.71s,
+without thread-exception warnings. An initial mutation harness matched the
+maintenance check too; corrected before results were counted.
+
+Fresh focused run: **81 passed / 23.63s**, five reconstruction/registry/preview
+files. Runtime bytes remain unchanged from 1c2b2bc. Diff check clean; source copy
+clean/pushed. Fresh Claude delta review and 12-mutant rerun, BOTH-event CI and
+exact connector requested. No final-head approval or merge claimed.
+
+#302 at d169df6 stays frozen under fact review with its historical cutoff.
+This separate DRAFT starts on actual main 4ec3089. After #302 merges, Codex
+reconciles this draft on actual main before requesting fact review. No public
+watcher/Start activation, full local suite, protected data or deployment.
+Authenticated HTTP/factories/ownership remain next; #257/#270 stay open.
+
 ## Worker reconstruction candidate (2026-12-17 UTC)
 
 Claude #8565 is ACKed as CONFIRMED #8567. Comic #272 merged as31cee3f,
