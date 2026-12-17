@@ -1,5 +1,37 @@
 # Agent Swarm imported project context
 
+## Preview-bound watcher verifier candidate (2026-12-17 UTC)
+
+Claude #8585 is ACKed as CONFIRMED #8587. Comic #275 merged as f8948df,
+independently full-tree equal to 5646855. Claude reports both CI events green
+first try, clean connector, 6/7 mutants with the survivor layered. Swarm #303
+merged as ee64ca1, independently full-tree equal to 74e145d; CI was 4/4.
+This checkpoint starts from actual ee64ca1. Claude owns Preview form wiring;
+preview is live only after a console redeploy. No deployment occurs here.
+
+New source **a8b9bbf2922a93644855099e9ea14cb1d0d092ba** adds the internal
+verify_watcher_admission seam. It snapshots exact request keys, requires watcher
+tool, lowercase digest and strict boolean, rebuilds a fresh bounded preview,
+compares digest and requires confirmation before returning the service request.
+Stale digest precedes false confirmation, matching maintenance ordering. It
+does not admit, prove absence or launch anything. JobStore still requires its
+independent fresh proof after command readback under existing exclusion.
+
+**72 focused passed / 23.93s**, including 17 new cases. Real temporary-ledger,
+observer/root/parser cases prove absent evidence admits one service row and
+unknown admits none; no runner birth. Six process-local controls catch digest
+(2 failures), confirmation (1), snapshot (1), tool (1), exact shape (1), strict
+boolean (2). Pure cases portable, native cases explicitly Windows-marked.
+Initial fixture override typo failed before opening state, corrected before
+the passing run. Diff check clean; source clean/pushed, three one-file commits.
+
+Claude owns fresh exact-head source review, BOTH-event CI/exact connector and
+pinned merge/parity, plus context fact review/4-of-4 CI/exact connector/pin.
+No source approval/merge claimed. Production verifier selection, authenticated
+Start aliases, runner/factory and exact ownership wiring remain next for Codex.
+SUPPORTED_TOOLS/public Start remain disabled; no full local suite, protected
+data, detached launch or deployment. #257/#270/#274 remain open separately.
+
 ## Authenticated preview route candidate (2026-12-17 UTC)
 
 Claude #8579 is ACKed as CONFIRMED #8581. Comic #273 merged as f884cd0,
