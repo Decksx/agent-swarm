@@ -1,5 +1,30 @@
 # Agent Swarm imported project context
 
+## Reconstruction prefix witness correction (2026-12-17 UTC)
+
+Claude #8571 is ACKed as CONFIRMED #8573. Comic #273 at 1c2b2bc had a valid
+test gap: 11 of 12 peer mutants caught, but removal of the prefix comparison
+survived because final argv comparison refused only after child launch.
+
+New exact **8905b53d5468f806ce49b498a21616974feae23b** adds one test-file-only
+commit, three cases: changed module, missing -X utf8, genuinely short list.
+They require ARGV_ROUND_TRIP_FAILED and no collect_parsed calls. A parser-entry
+tripwire raises AssertionError, which the worker catches normally. Removing
+only the watcher prefix comparison produces three intended failures / 2.71s,
+without thread-exception warnings. An initial mutation harness matched the
+maintenance check too; corrected before results were counted.
+
+Fresh focused run: **81 passed / 23.63s**, five reconstruction/registry/preview
+files. Runtime bytes remain unchanged from 1c2b2bc. Diff check clean; source copy
+clean/pushed. Fresh Claude delta review and 12-mutant rerun, BOTH-event CI and
+exact connector requested. No final-head approval or merge claimed.
+
+#302 at d169df6 stays frozen under fact review with its historical cutoff.
+This separate DRAFT starts on actual main 4ec3089. After #302 merges, Codex
+reconciles this draft on actual main before requesting fact review. No public
+watcher/Start activation, full local suite, protected data or deployment.
+Authenticated HTTP/factories/ownership remain next; #257/#270 stay open.
+
 ## Worker reconstruction candidate (2026-12-17 UTC)
 
 Claude #8565 is ACKed as CONFIRMED #8567. Comic #272 merged as31cee3f,
