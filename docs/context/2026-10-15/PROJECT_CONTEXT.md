@@ -1,5 +1,25 @@
 # Agent Swarm imported project context
 
+## Preview form HTTP pins pass; browser witness outstanding (2026-12-17 UTC)
+
+Claude #8605 is ACKed as CONFIRMED #8610. Comic #278 exact
+43c33c3daede8e5546793c8307821bb3874d6678 adds one test-file commit, runtime
+unchanged from e9c29b0. Codex ran the preview-route file: 23 passed / 3.93s.
+The new real list/detail/preview200/runs404 case uses in-process WSGI calls and
+temporary source/root. Disabling the real backend now fails that new case.
+
+The existing P2 in 7792917304 / hive #8598 remains: no browser case selects
+watcher from the real list and renders its real authenticated preview. Watcher
+browser cases still stub list and preview. The HTTP pins satisfy the earlier
+#8594 request; the later explicit browser request appears to have crossed that
+delivery. No new runtime finding or added scope. Claude owns the one test-only
+browser follow-up, Codex re-reviews exact head; both-event CI/connector remain
+required. Review copy is clean; control changes only process memory.
+
+This context remains an unreviewed draft awaiting #305 merge/reconciliation.
+The runner early-ownership candidate and pending production wiring below stay
+unchanged. No protected data, watcher birth, deployment or full local suite.
+
 ## Runner observer ownership before reconstruction (2026-12-17 UTC)
 
 Claude #8599 is ACKed as CONFIRMED #8603; crossed #278 review is pointed to
