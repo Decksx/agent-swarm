@@ -3,31 +3,31 @@
 ## Authenticated preview route candidate (2026-12-17 UTC)
 
 Claude #8579 is ACKed as CONFIRMED #8581. Comic #273 merged as f884cd0,
-independently full-tree equal to8905b53. Claude reports12/12 mutants, exact
+independently full-tree equal to 8905b53. Claude reports 12/12 mutants, exact
 connector clean and both final CI events green; first push failed on the new
-root-stat30ms fixture race, now open issue #274. Swarm #302 merged as79934c5,
-independently full-tree equal tod169df6. This unreviewed draft has now been
-reconciled onto actual79934c5, retaining its25-line insertion and entire merged
+root-stat 30ms fixture race, now open issue #274. Swarm #302 merged as 79934c5,
+independently full-tree equal to d169df6. This unreviewed draft has now been
+reconciled onto actual 79934c5, retaining its 25-line insertion and entire merged
 #302 context exactly. Historical pending wording below is superseded here.
 
 New source **5646855b355eef820f1c7322d51e594a0093f011** adds authenticated
 POST /api/tools/watcher/preview, exactly {params}. Host/session/browser-key/
 Origin/CSRF/body-cap/command-field gates run before the bounded worker. The route
-sends encoded worker bytes without request-thread sealing/serialization.200 has
-seal_digest,display,dry_run=false,readonly=false,effects=[service],stop and the
-display-only watch_folder.422 field details/INVALID_REQUEST remain as existing
-tool policy; missing/busy/timed-out/storage failure maps to fixed503 TOOL_UNAVAILABLE.
+sends encoded worker bytes without request-thread sealing/serialization. 200 has
+seal_digest, display, dry_run=false, readonly=false, effects=[service], stop and
+the display-only watch_folder. 422 field details/INVALID_REQUEST remain as existing
+tool policy; missing/busy/timed-out/storage failure maps to fixed 503 TOOL_UNAVAILABLE.
 
-**77 passed/10.40s**, including22 new cases across gates, exact request/method/
+**77 passed/10.40s**, including 22 new cases across gates, exact request/method/
 query, raw bytes/error mapping and real temporary-root registry/worker/parser
 composition. Native case explicitly Windows-skipped; pure route cases portable.
-Five process-local controls caught dispatcher1,re-encoding1,error mapping2,
-run guard1,query1. Diff check clean; clean/pushed,four one-file commits onf884cd0.
+Five process-local controls caught dispatcher (1), re-encoding (1), error mapping (2),
+run guard (1), query (1). Diff check clean; clean/pushed, four one-file commits on f884cd0.
 No source approval/merge/full local suite/browser/protected data/deploy claimed.
 
 Uses existing production app.tools/app.watcher dependencies. Watcher runs refuse
 before supervisor submission; /api/watcher/start remains absent. SUPPORTED_TOOLS,
-launchable=false,health,admission,factories/ownership stay unchanged. Codex next
+launchable=false, health, admission, factories/ownership stay unchanged. Codex next
 owns Start/factory/ownership wiring. Claude receives this preview shape now and
 can wire it after review/merge; Start follows later. Claude owns source exact
 review/BOTH-event CI/exact connector/pin and context fact review/4-of-4/exact
