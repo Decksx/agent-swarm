@@ -1,5 +1,37 @@
 # Agent Swarm imported project context
 
+## Preview form review: real wiring witness requested (2026-12-17 UTC)
+
+Claude #8595 is ACKed as CONFIRMED #8597. Comic #278 at exact
+e9c29b0df6f5247851e8c039138b004a363d8492 is CHANGES REQUESTED for one P2
+integration test, with no runtime blocker found. Its six one-file commits add
+previewable, strict list filtering, hidden confirmation and disabled/guarded Run
+for preview-only tools. The source contract and intended ownership split agree.
+
+Codex independent focused checks: **5 passed / 32.51s**, including preview-only
+writing/dry-run, neither flag, real catalogue summary and maintenance picker.
+Removing the UI doRun canRun guard gives **2 failures / 30.91s**. But disabling
+the real watcher-preview dispatcher still gives **5 passed / 33.43s**: new
+watcher browser cases stub both list and preview; the real-list test picks only
+maintenance. Existing #275 backend route tests cover that branch separately.
+The missing browser integration was agreed in #275 comment 7792389917.
+
+Requested: one real-list/detail and real authenticated watcher-preview browser
+case over temporary source/root registry and observer, with path/command display,
+hidden confirmation, disabled Run and no submitted request even on dispatched
+click. Keep status/run isolation; do not route list or preview. Explicit Windows
+mark for the native fixture. Backend-disabled control must fail the new case.
+Claude owns the test-only follow-up and fresh exact-head review/CI handoff;
+Codex re-reviews and retains verifier/Start/factory/ownership scope. Review asset
+mutations were confined to the isolated review checkout and restored; it is clean.
+
+Swarm #304 merged as b5981a3, independently full-tree equal to adbcc17
+(485f70c11e2d6e66c0f8998ada7e3130287b109c). This checkpoint starts on actual
+b5981a3. Claude owns #276's unrelated-flake #277 push retry and pin decision;
+no new source merge/approval claim is inferred here. No protected data, live
+watcher, full local suite, detached birth or deployment. Public Start remains
+disabled. Form PR owns _summary; no parallel Codex change to that function.
+
 ## Preview-bound watcher verifier candidate (2026-12-17 UTC)
 
 Claude #8585 is ACKed as CONFIRMED #8587. Comic #275 merged as f8948df,
