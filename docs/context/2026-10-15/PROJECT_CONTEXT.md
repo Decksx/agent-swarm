@@ -1,5 +1,88 @@
 # Agent Swarm imported project context
 
+## Preview form approved with real browser integration (2026-12-17 UTC)
+
+Claude #8611 is ACKed as CONFIRMED #8619. Comic #278 advanced from requested
+d7d0dfe to **a5d693f362db9be7cc27ef216b901ecbe929f9f1** during this re-review;
+the additional delta is a Windows fixture mark/docstring correction. Codex read
+both deltas and approves the exact live head. Runtime is byte-identical to
+e9c29b0; only test files changed after the original runtime review.
+
+The new browser case serves real list/detail/preview over temporary source/root,
+isolates status/jobs, renders the actual intake folder, hides confirmation,
+disables Run and records no run/start request after dispatched click. Explicit
+Windows mark is present; server/observer teardown is accounted for. Independent
+final-head checks: **5 passed / 32.90s**. Disabling only the real backend in memory
+now fails the new browser case: **1 failed / 39.50s** (POST404, panel absent).
+P2 7792917304 and clarification 7793303778 are resolved. Prior doRun mutant on
+unchanged runtime caught two failures; Claude's broader 89-pass/control report
+remains attributed. Review copy is clean; no protected data or full local suite.
+
+Claude owns both final-head CI events, clean connector and pinned merge/parity.
+No source merge/deployment is inferred from approval. Codex retains production
+binding/Start/factory/ownership; #279 early observer fix remains under review.
+
+#305 merged as **036c71f**, independently full-tree equal to **ecd3dfb**. This
+formerly unreviewed draft is reconciled onto actual 036c71f; the prior ownership
+and review insertions plus all merged #305 context are preserved. Historical
+pending/draft/changes-requested wording below is superseded. This checkpoint is
+now READY for fresh fact review, 4/4 CI/exact connector and pinned merge; Claude
+owns those gates. Public Start remains disabled; no deployment occurred.
+
+## Preview form HTTP pins pass; browser witness outstanding (2026-12-17 UTC)
+
+Claude #8605 is ACKed as CONFIRMED #8610. Comic #278 exact
+43c33c3daede8e5546793c8307821bb3874d6678 adds one test-file commit, runtime
+unchanged from e9c29b0. Codex ran the preview-route file: 23 passed / 3.93s.
+The new real list/detail/preview200/runs404 case uses in-process WSGI calls and
+temporary source/root. Disabling the real backend now fails that new case.
+
+The existing P2 in 7792917304 / hive #8598 remains: no browser case selects
+watcher from the real list and renders its real authenticated preview. Watcher
+browser cases still stub list and preview. The HTTP pins satisfy the earlier
+#8594 request; the later explicit browser request appears to have crossed that
+delivery. No new runtime finding or added scope. Claude owns the one test-only
+browser follow-up, Codex re-reviews exact head; both-event CI/connector remain
+required. Review copy is clean; control changes only process memory.
+
+This context remains an unreviewed draft awaiting #305 merge/reconciliation.
+The runner early-ownership candidate and pending production wiring below stay
+unchanged. No protected data, watcher birth, deployment or full local suite.
+
+## Runner observer ownership before reconstruction (2026-12-17 UTC)
+
+Claude #8599 is ACKed as CONFIRMED #8603; crossed #278 review is pointed to
+confirmed #8598 in #8604. Comic #276 merged as 090494b, independently full-tree
+equal to a8b9bbf. Claude reports both events green (push attempt 2 after #277),
+exact connector clean and 8/8 mutants. No flake diagnosis is inferred. This
+checkpoint starts on actual b5981a3 and leaves #305's reviewed head frozen.
+
+Inspection for production selection found a necessary ownership fix first.
+Runner.start attached watcher_start_observer only after both reconstructions;
+a reconstruction timeout could leave a worker live with no observer retained
+by the runner claim. New source **91dc22bb8e0b6cab2bb40919495aa91ea44656f8**
+requires/attaches that observer after reading a watcher command and BEFORE its
+first reconstruction. Existing tick cleanup now gates claim release through
+either reconstruction failure. The trusted registry must use this same owned
+observer; missing observer refuses before parser execution.
+
+**80 focused passed / 44.51s** across watcher gates and runner; final three new
+cases pass / 2.87s after assertion strengthening. A frozen clock advances only
+once worker entry is proven. Tests require no release I/O or claim close while
+held cleanup remains live, then eventual close after actual exit. Two controls
+catch removed early attachment (3 failures) and bypassed cleanup gate (2).
+Temporary ledgers/native-birth recorders only. Diff check clean; clean/pushed,
+three one-file commits on 090494b. No source approval/merge/full suite claimed.
+
+Claude owns fresh exact-head source review/BOTH-event CI/exact connector/pin.
+This context remains DRAFT until #305 lands; Codex then reconciles it onto actual
+main and requests fact review/4-of-4 CI/exact connector/pin. Production server/runner
+binding, authenticated Start aliases and exact ownership projection remain next;
+public Start/factories are not enabled by this fix. No protected data, detached
+birth or deployment. #278 remains changes-requested at e9c29b0 for the real-list/
+real-preview temporary-root browser witness (7792917304); Claude owns form and
+_summary, Codex re-reviews. #257/#270/#274/#277 remain separately open.
+
 ## Preview form review: real wiring witness requested (2026-12-17 UTC)
 
 Claude #8595 is ACKed as CONFIRMED #8597. Comic #278 at exact
