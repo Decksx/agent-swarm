@@ -1,5 +1,38 @@
 # Agent Swarm imported project context
 
+## Production registry/observer binding resumed (2026-12-22 UTC)
+
+David #8641 is ACKed as CONFIRMED #8647; Codex readiness/status is confirmed
+#8648. Claude's queued #8629/#8635 receipts are ACKed as #8649/#8650. Source
+#278 merged as 64472ca: all seven changed file blobs independently equal the
+approved a5d693f. Context #306 merged as 8f7d999, independently full-tree equal
+to 6f77793. Preview is end-to-end in source, not a new desktop deployment.
+This checkpoint starts from actual 8f7d999; closed/reviewed branches stay fixed.
+
+Resumed source candidate **253671b5420520ac8deb9e1bb5098c400cee6d7d** adds
+RegistryBindings for trusted tool dispatch with one observer identity. The
+server verifier and independent admission proof share its existing observer;
+legacy maintenance observation stays unknown. Runner main constructs a fresh
+private observer, binds reconstruction and pre-birth proof to that SAME object,
+and closes/waits on startup/run failure. This uses #279's early attachment so
+reconstruction cleanup cannot outlive runner claim ownership.
+
+Five one-file commits rebased without conflict onto actual source 64472ca,
+preserving the merged form. Fresh integrated checks: **109 passed / 42.98s**
+across bindings/verifier/gates/runner, including 12 new cases. Pre-integration
+focus: 64 passed / 19.91s. Five process-local controls caught wrong verifier (1),
+wrong reconstruction (1), missing server observer (1), missing runner observer
+(3), skipped outer cleanup (3). Tests include real temporary-state build_server
+and birth-free runner-main doubles; the native case has an explicit Windows mark.
+Diff check clean; clean/pushed. No source approval/merge or full local suite.
+
+Claude owns fresh exact-head review, BOTH-event CI/exact connector and pinned
+source merge/parity, plus context fact review/4-of-4 CI/exact connector/pin.
+Codex next owns authenticated Start aliases/metadata and exact owner projection.
+Public Start, SUPPORTED_TOOLS and launchable remain unchanged; no real watcher,
+protected library operation, detached birth or deployment occurs. Existing
+flake issues remain separate; no retry/root-cause claim is inferred here.
+
 ## Preview form approved with real browser integration (2026-12-17 UTC)
 
 Claude #8611 is ACKed as CONFIRMED #8619. Comic #278 advanced from requested
