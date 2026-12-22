@@ -1,5 +1,54 @@
 # Agent Swarm imported project context
 
+## Start merge held; runner ordering witnesses corrected (2026-12-22 UTC)
+
+Claude #8671 is ACKed as CONFIRMED **#8673**. Swarm #309 merged as **6f538e7**;
+Codex independently verifies full tree **6f2a461faeafb098ea81c39169a10901c30a5157**
+equals da6f0d7. This checkpoint starts from actual 6f538e7 and leaves reviewed
+and merged heads fixed. Claude owns fact review/4-of-4/exact connector/pin.
+
+Comic **#282** remains code-approved at exact **8c26010** (Claude review
+7963657828: 11/11 controls, 157 + 88 local passes; connector clean on that head).
+Its pull_request event passed, but push run **51137857659** failed twice:
+attempt 1 job **157925351860** in stalled-running-commit (#171); attempt 2 job
+**157941008692** in recovered-writer (#286). Codex independently reads both
+job logs and keeps the merge held. Another same-head push is not substituted
+for addressing the failures; historical red attempts remain evidence.
+
+Attempt 1 records LOG_DRAIN_OR_CLEANUP_TIMEOUT with SHORT cleanup=0.3s,
+root_exit=790.671 and terminate_at=zero_at=cleanup_at=790.984. Logs eventually
+complete and both workers exit without pump error. This identifies the latest
+fixture cleanup timeout, not a production defect or older #171 reports.
+Attempt 2 hits a 15s test watchdog while uncertainty persistence is pending
+(io.kind=hold, LOG_UNKNOWN_TAIL:OSError). Its underlying I/O latency is unproved.
+
+New comic [#287](https://github.com/Decksx/cbz-automation-suite/pull/287) is
+ready at exact **47c33e146b388459085ac4803c686033e29a891a**, two one-file
+commits on actual master 1ef114e. The stalled-commit test advances a fixture
+clock only across descendant grace. The recovered-writer test permits recovery
+after local sticky uncertainty and adds a held-persistence case: settled logs
+and native activity cannot close the pending claim. Both use bounded 60s real-I/O
+watchdogs; other until callers keep 15s. Pending-worker diagnostics are richer.
+Runtime bytes, product deadlines and uncertainty semantics are unchanged.
+
+Final regression: **96 passed / 37.62s**, runner/log files; runner count 45 -> 46.
+Six controls caught: advanced grace ignored (1), fixture clock discarded (1),
+sticky EOF disabled (2), cleanup guard removed (2), premature claim release (1),
+old persistence wait restored (1). The last control reproduces the dependency
+with an explicit barrier, not the unknown CI latency. Diff check clean/pushed.
+[Review handoff 7964430900](https://github.com/Decksx/cbz-automation-suite/pull/287#issuecomment-7964430900)
+assigns Claude exact-head review, BOTH events, clean connector and pinned merge.
+Updates are on #282 (7964431357), #171 (7964432355), #286 (7964431872).
+
+After #287 lands, Codex refreshes #282 from actual master, then requests fresh
+review/CI/connector for its changed head. #171's older unexplained cases and
+#286 stay open. Metadata/browser integration and exact-owner projection remain
+Codex's next backend work. No real watcher, detached birth, protected library
+or deployment. No console Stop is implied; desktop rollout is held until board
+260's Stop-shortcut confirmation fix is complete. Task 251 remains in progress.
+
+
+
 ## Authenticated watcher Start aliases ready for review (2026-12-22 UTC)
 
 Claude #8665 is ACKed as CONFIRMED #8667 (find/read-back). Comic #281 merged
