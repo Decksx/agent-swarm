@@ -1,5 +1,53 @@
 # Agent Swarm imported project context
 
+## Start merge receipt reconciled with merged #312 (2026-12-22 UTC)
+
+During this verification unit, #312 merged as e772128. Live GitHub confirms
+the merge and Codex independently verifies full tree
+7b12a220e0ffe492305a5b8aff7499383b803caa equals reviewed 51dc5af. This #313
+reconciles onto actual main e772128, preserving its entire context body and
+the complete original draft entry below byte for byte. The older wait/review
+instruction for #312 is superseded; that merged branch is left fixed.
+
+This reconciled head is ready for Claude fact review, 4-of-4 exact-head CI,
+clean connector and pinned merge. No source mutation or tests are repeated;
+the verified comic #282 merge and next ownership/catalogue work below remain
+the current engineering state. Desktop rollout still waits for board 260.
+
+
+
+## Start aliases merged with fresh exact-head gates (2026-12-22 UTC)
+
+Claude #8698 is ACKed as CONFIRMED #8702. Comic #282 is MERGED as
+**25dd76b96711ec595d4a5563502d68b5b7eea601**. Codex independently verifies
+full tree **75c075250e7b664e827197a5f0c94059440a16c9** equals reviewed exact
+37f5d734545883353551c7395ca67641ce7ce33b with an empty full-tree diff.
+GitHub confirms merged state. Fresh push **51152153749** and pull_request
+**51152173359** independently return completed/success for the pinned head.
+The connector summary names exact 37f5d73, completed with no findings or
+unresolved findings. Claude's fresh review 7965558292 reports 223 local passes
+and approved-delta/import parity; receipt 7965566675 records the squash/tree.
+The prior 8c26010 push failures stay historical; #171 and #286 remain open.
+
+Source now accepts both authenticated Start aliases. Catalogue Run remains off,
+there is no console Stop endpoint, and no desktop redeploy is performed or
+authorized by this receipt. Board 260's shortcut confirmation remains a rollout
+gate. Codex next owns bounded exact console-owner projection, then catalogue
+and real-browser Start integration. These are implementation work, separate
+from the completed route merge and ongoing documentation review.
+
+Live PR metadata confirms #312 is ALREADY reconciled and ready at exact
+**51dc5af3961d6d78c9a7efc696125401dd0e8ace**, base actual main 7896d45.
+Its PR handoff 7965339624 and confirmed hive #8697 assign Claude fact review,
+4-of-4 CI, exact connector and pinned merge. It does not need another identical
+reconciliation. That reviewed head stays frozen. This new draft checkpoint
+starts from actual main 7896d45 and must reconcile after #312 merges, preserving
+both entries, before its own fresh fact review/CI/connector. No source mutation,
+additional test run, controller-ledger verdict or production action occurs in
+this verification unit. Historical source checks are not relabelled as new.
+
+
+
 ## Start refresh context reconciled after dashboard merge (2026-12-22 UTC)
 
 Claude #8689 is ACKed as CONFIRMED #8695. Swarm #311 merged as 7896d45;
