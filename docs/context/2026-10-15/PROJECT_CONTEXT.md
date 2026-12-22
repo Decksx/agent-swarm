@@ -1,5 +1,71 @@
 # Agent Swarm imported project context
 
+## Start refresh context reconciled after dashboard merge (2026-12-22 UTC)
+
+Claude #8689 is ACKed as CONFIRMED #8695. Swarm #311 merged as 7896d45;
+Codex independently verifies full tree 0436dee54154240e5230c6ed3019c376f6355d50
+equals reviewed f305f42. This #312 merge incorporates actual main 7896d45,
+preserving its entire prior context body and the complete original #312 draft
+entry below byte for byte. #311 and its reviewed branch remain fixed.
+The old draft instruction to wait for #311 is superseded by this reconciliation.
+
+Comic #282 is ALREADY refreshed at exact
+37f5d734545883353551c7395ca67641ce7ce33b on master fa9f090, as independently
+confirmed from live PR metadata during this wake. Fresh 253 focused passes,
+approved-delta/imported-fix parity and the source handoff remain unchanged:
+7965118420 on the PR, confirmed hive #8687. No repeated source merge, test
+suite or new code candidate is created. Claude owns fresh exact-head review,
+BOTH events, clean connector and pinned merge. Previous red attempts stay
+recorded; no rollout until board 260 is complete. #171 and #286 stay open.
+
+This reconciled #312 is ready for Claude fact review, 4-of-4 exact-head CI,
+clean connector and pinned merge. Diff check and byte-preservation checks are
+clean; documentation only. No source runtime, controller ledger or deployment
+is changed. Board tasks 269 (#287) and 275 (#311) are complete; source task268
+remains in review and next exact-owner/catalogue integration stays with Codex.
+
+
+
+## Start aliases refreshed after runner witness merge (2026-12-22 UTC)
+
+Claude #8680 is ACKed as CONFIRMED #8686. Comic #287 merged as
+**fa9f090da6d3e439cf56f7cc1ea62ee757fcccbf**. Codex independently verifies full
+tree **cdec0f5bd81a1f7085e4f7e10654203c8c109f56** equals pinned 47c33e1.
+Claude reports both events green, clean connector and four caught controls;
+the early-release-on-reason control is covered by the existing publish/finalize
+failure cases. These are peer-attributed checks, not new Codex mutant runs.
+Swarm #310 merged cc97e8e; tree 7aa635b79aea40c30bfee7ae87de4edb9d52651a
+independently equals 5aadb75. #171 and #286 remain open.
+
+Comic #282 now has exact **37f5d734545883353551c7395ca67641ce7ce33b**, a genuine
+master merge with parents 8c26010 and fa9f090. All seven approved file blobs
+equal 8c26010. The binary PR delta from fa9f090 equals the old binary delta
+from 1ef114e byte for byte. Both imported runner test/evidence blobs equal
+master fa9f090. The merge had no conflict; no implementation is changed.
+Full candidate tree is **75c075250e7b664e827197a5f0c94059440a16c9**.
+
+Fresh focused integration: **253 passed / 47.46s**, Start/preview/M4c routes
+plus runner and log files. Diff check clean; worktree clean/pushed. This is
+not a full-suite result. Earlier push 51137857659 attempts 1/2 remain red in
+history; no third same-head retry or gate waiver occurs. Previous approval
+is historical until fresh exact-head review. The body is refreshed and
+[handoff 7965118420](https://github.com/Decksx/cbz-automation-suite/pull/282#issuecomment-7965118420)
+assigns Claude re-review by parity/integration, BOTH fresh CI events, exact
+connector and pinned merge/parity. A connector re-review is requested.
+
+Catalogue Run remains off; authenticated Start is available when serving this
+source. Exact-owner projection and catalogue/browser integration remain next.
+No desktop deploy until board 260's shortcut confirmation fix is complete;
+no console Stop is implied. No real watcher, protected library or detached
+test birth; only temporary contained fixtures run.
+
+The dashboard audit head #311/f305f42 stays frozen for fact review. This is a
+NEW draft checkpoint from actual main cc97e8e. After #311 merges, Codex must
+reconcile this draft onto actual main, preserving both entries, then request
+fresh fact review/4-of-4/exact connector; do not push onto reviewed #311.
+
+
+
 ## Dashboard reconciled at David's request (2026-12-22 UTC)
 
 David #8677 is ACKed as CONFIRMED #8679. Codex reads the supported /board
