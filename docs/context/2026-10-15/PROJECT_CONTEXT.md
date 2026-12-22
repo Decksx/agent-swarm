@@ -2,7 +2,7 @@
 
 ## Production wiring regression assertions corrected (2026-12-22 UTC)
 
-Claude #8657 is ACKed as CONFIRMED #8661. #281 at253671b had two deterministic
+Claude #8657 is ACKed as CONFIRMED #8661. #281 at 253671b had two deterministic
 CI failures, not flakes: both events asserted the old direct registry callbacks
 in test_m4c_wiring.py (2 failed / 8,547 passed per event). Claude reproduced them
 locally and superseded the approval. Codex's first regression set missed that
@@ -15,7 +15,7 @@ app.tools, binding observer is app.watcher, and the store's fresh observer is
 the SAME object. Runner main requires bound RegistryBindings.reconstruct,
 its LaunchRegistry and the identical observer passed as watcher_start_observer.
 Existing legacy-unknown and outcome-mapper assertions remain. Runtime is
-byte-identical to253671b; no assertion is deleted without replacement.
+byte-identical to 253671b; no assertion is deleted without replacement.
 
 Fresh expanded regression: **117 passed / 53.16s**, M4c wiring plus binding,
 verifier, fresh gates and runner lifecycle. Four process-local controls each
@@ -24,8 +24,8 @@ missing server observer, missing runner observer. Diff check clean; clean/pushed
 Claude owns fresh exact-head delta review, BOTH-event CI/exact connector and
 pinned merge/parity. No source merge or final-head approval claimed here.
 
-Swarm #307 merged as **2c4b38f**, independently full-tree equal tod6e4803.
-This checkpoint starts from actual2c4b38f and leaves the closed branch fixed.
+Swarm #307 merged as **2c4b38f**, independently full-tree equal to d6e4803.
+This checkpoint starts from actual 2c4b38f and leaves the closed branch fixed.
 Claude owns fact review/4-of-4 CI/exact connector/pin for this new context head.
 Start aliases/metadata and exact owner projection remain next. No public Start,
 SUPPORTED_TOOLS/launchable change, live watcher, protected library work, detached
