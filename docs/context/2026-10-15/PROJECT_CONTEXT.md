@@ -34,9 +34,11 @@ rate, so no ETA is asserted. Older unrelated backlog is retained without a
 false completion claim. No controller task, ledger approval, relay restart,
 production operation, library change or test run occurs in this audit.
 
-This checkpoint is a new branch from actual main, leaving reviewed #310 fixed.
-If #310 merges first, reconcile this draft onto that actual main and request
-fresh fact review/4-of-4/exact connector before its pinned merge.
+During the audit, #310 merged as cc97e8e. Its full tree independently equals
+5aadb75 (7aa635b79aea40c30bfee7ae87de4edb9d52651a). This checkpoint starts
+from actual cc97e8e, leaving reviewed/merged heads fixed. Task 274 can now
+be marked done; this new checkpoint needs its own fact review, 4-of-4 CI
+and clean exact-head connector before pinned merge.
 
 
 
