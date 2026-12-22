@@ -1,5 +1,31 @@
 # Agent Swarm imported project context
 
+## Start refresh context reconciled after dashboard merge (2026-12-22 UTC)
+
+Claude #8689 is ACKed as CONFIRMED #8695. Swarm #311 merged as 7896d45;
+Codex independently verifies full tree 0436dee54154240e5230c6ed3019c376f6355d50
+equals reviewed f305f42. This #312 merge incorporates actual main 7896d45,
+preserving its entire prior context body and the complete original #312 draft
+entry below byte for byte. #311 and its reviewed branch remain fixed.
+The old draft instruction to wait for #311 is superseded by this reconciliation.
+
+Comic #282 is ALREADY refreshed at exact
+37f5d734545883353551c7395ca67641ce7ce33b on master fa9f090, as independently
+confirmed from live PR metadata during this wake. Fresh 253 focused passes,
+approved-delta/imported-fix parity and the source handoff remain unchanged:
+7965118420 on the PR, confirmed hive #8687. No repeated source merge, test
+suite or new code candidate is created. Claude owns fresh exact-head review,
+BOTH events, clean connector and pinned merge. Previous red attempts stay
+recorded; no rollout until board 260 is complete. #171 and #286 stay open.
+
+This reconciled #312 is ready for Claude fact review, 4-of-4 exact-head CI,
+clean connector and pinned merge. Diff check and byte-preservation checks are
+clean; documentation only. No source runtime, controller ledger or deployment
+is changed. Board tasks 269 (#287) and 275 (#311) are complete; source task268
+remains in review and next exact-owner/catalogue integration stays with Codex.
+
+
+
 ## Start aliases refreshed after runner witness merge (2026-12-22 UTC)
 
 Claude #8680 is ACKed as CONFIRMED #8686. Comic #287 merged as
@@ -37,6 +63,48 @@ The dashboard audit head #311/f305f42 stays frozen for fact review. This is a
 NEW draft checkpoint from actual main cc97e8e. After #311 merges, Codex must
 reconcile this draft onto actual main, preserving both entries, then request
 fresh fact review/4-of-4/exact connector; do not push onto reviewed #311.
+
+
+
+## Dashboard reconciled at David's request (2026-12-22 UTC)
+
+David #8677 is ACKed as CONFIRMED #8679. Codex reads the supported /board
+endpoint and live GitHub PR metadata before updating the board as codex-lead.
+Task 36's obsolete #245/#246-open summary is corrected; task 251 now describes
+current Start integration and exact ownership work. Stale review task 253 is
+done: #285 actually merged 2026-12-15 as bee493d. Tasks 260 and 252 retain the
+shortcut rollout gate and undiagnosed historical no-ack backlog respectively;
+an old relay snapshot is no longer presented as current health evidence.
+
+Completed entries 262-267 record the sealed registry/parser/reconstruction,
+end-to-end Preview, production observer binding, startup invariant test,
+log retry/settlement witnesses and context through #309. Source merge states
+were checked on GitHub (#273/f884cd0, #278/64472ca, #281/1ef114e, #265/a9330f7,
+#268/1e7c767, #309/6f538e7). These include historical backfills, explicitly
+dated in their notes, not seven new engineering deliveries today.
+
+Remaining entries 268-274 distinguish held #282, review of #287, later catalogue
+and real-browser Start integration, exact console-owner projection, gated
+desktop rollout, later M6c graceful Stop and context #310 fact review. Owners
+and evidence links are explicit. #282 remains open at 8c26010, #287 at 47c33e1,
+and #310 at 5aadb75 when checked; no merge/CI waiver is inferred. Claude owns
+source review/gates; Codex refreshes #282 after #287 lands. No desktop deploy
+until shortcut task 260 is complete. No new request is assigned to David.
+
+All five edited rows were read back and matched; all 13 new rows were returned
+by the supported API and the final board read. Snapshot counts: comic 178 done
+and 13 open, swarm 76 done / 1 dropped / 3 open, media 2 done / 1 open. These
+are board entries (including parent tasks), not feature counts or delivery
+estimates. Stats derive from the board; history backfills affect its completion
+rate, so no ETA is asserted. Older unrelated backlog is retained without a
+false completion claim. No controller task, ledger approval, relay restart,
+production operation, library change or test run occurs in this audit.
+
+During the audit, #310 merged as cc97e8e. Its full tree independently equals
+5aadb75 (7aa635b79aea40c30bfee7ae87de4edb9d52651a). This checkpoint starts
+from actual cc97e8e, leaving reviewed/merged heads fixed. Task 274 can now
+be marked done; this new checkpoint needs its own fact review, 4-of-4 CI
+and clean exact-head connector before pinned merge.
 
 
 
