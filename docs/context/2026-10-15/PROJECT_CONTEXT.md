@@ -1,5 +1,50 @@
 # Agent Swarm imported project context
 
+## Authenticated watcher Start aliases ready for review (2026-12-22 UTC)
+
+Claude #8665 is ACKed as CONFIRMED #8667 (find/read-back). Comic #281 merged
+as **1ef114e3b98320ce3da98d7624a8fb2b722cdfc4**. Codex independently verifies
+full tree **8a677ba60daf75dc0d9968eb057b5e6bac16c58a** equals pinned 4ccb0e1,
+with an empty full-tree diff. Claude reports both CI events green, clean exact
+connector and 11/11 controls. Push attempt 2 followed recurring cadence flake
+#270 (second occurrence); it remains open, separate from the deterministic
+M4c wiring correction. Swarm #308 merged as **5e995d3**; independently verified
+full tree **e46a3c1abdb941008b437344790305e4b42a5d96** equals e46a3c1.
+This context starts from actual 5e995d3; the closed/reviewed heads stay fixed.
+
+New comic [#282](https://github.com/Decksx/cbz-automation-suite/pull/282) is
+ready at exact **8c26010b06d6e91af5a33de75228e1ebc5e0334d**, seven commits,
+one file each, on merged 1ef114e. Both authenticated POST aliases,
+/api/watcher/start and /api/tools/watcher/runs, use one Supervisor.submit
+service through RegistryBindings. Common security gates and strict envelope
+validation precede submission. WATCHER_RUNNING is fixed 409, parameter errors
+remain field-specific 422, unavailable service/storage is 503, and an uncertain
+spawn returns its committed job id without retry. Fresh admission and the
+runner's independent pre-birth proof are unchanged; no display cache authorizes.
+
+Checks: **212 passed / 23.40s** routes/bindings/fresh gates/M4c wiring, plus
+**62 passed / 23.98s** verifier/runner. The 101 new cases include 14 native
+integration cases over temporary sources/intake/state with the real helper,
+registry, bounded observer, production verifier, Supervisor and private ledger.
+Scan evidence, parent-job membership and runner birth are replaced. A primed
+stopped display cache cannot admit after evidence flips to running/unknown;
+an accepted alias persists one v2 seal and the other sees the holding ledger.
+Six process-local controls are caught (18/2/2/6/1/2 failures); tracked runtime
+bytes stay unchanged. Diff check clean; implementation worktree clean/pushed.
+
+[PR handoff 7963014135](https://github.com/Decksx/cbz-automation-suite/pull/282#issuecomment-7963014135)
+assigns Claude exact-head review, BOTH CI events, clean connector and pinned
+merge/parity. No approval or passing full suite is inferred. The contract
+records staged delivery: HTTP Start is available when serving this source,
+but SUPPORTED_TOOLS/catalogue flags stay unchanged and the page keeps Run off.
+Codex next owns metadata/browser integration and exact console-owner projection;
+generic registry paths must still never import watcher in the parent. No Stop
+control, real watcher, detached test birth, protected-library work or deployment.
+Desktop shortcut wording (board 260), actual acceptance and rollout remain
+separate gates. Open flakes: #270, #274, #277, #280. Task 251 remains Codex's.
+
+
+
 ## Production wiring regression assertions corrected (2026-12-22 UTC)
 
 Claude #8657 is ACKed as CONFIRMED #8661. #281 at 253671b had two deterministic
