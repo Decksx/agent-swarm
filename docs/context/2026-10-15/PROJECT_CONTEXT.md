@@ -1,5 +1,46 @@
 # Agent Swarm imported project context
 
+## Exact-owner candidate reader ready for review (2026-12-22 UTC)
+
+Claude #8703 is ACKed as CONFIRMED #8708. #312 merged as e772128, full tree
+independently equal to reviewed 51dc5af in the preceding unit. Source #282 is
+merged 25dd76b; no repeated source refresh occurs. Codex starts ownership
+implementation with comic #288 exact b6dcd3949f9e394be782a4ebaee3458fd4bc342c,
+three one-file commits on actual master 25dd76b.
+
+New internal CandidateReader reads at most two bounded holding watcher rows
+in a single DAL read-only transaction from the pinned existing home. Home pin,
+privacy and database identity are checked; immutable native/generation hints
+include nonce, state/version, digests and exact runner/child identities. Missing
+fields, malformed service classification or foreign job names refuse; multiple
+candidates do not turn into an arbitrary owner. unchanged() re-reads the whole
+generation. No JobStore construction, admission exclusion, history listing,
+ledger mutation or native query occurs. Returned text is bounded; no command,
+seal or progress JSON is fetched. SQLite busy timeout is 50ms with deadline
+and cancellation progress checks; late results are discarded.
+
+This seam is UNWIRED and hints are NOT ownership or absence proof. Blocking
+filesystem/ACL I/O can outlive the cooperative deadline: composition must use
+the retained observer worker and retain its slot until cleanup settles. Next
+Codex unit binds command/seal/root evidence and exact native job membership,
+then rechecks candidate generation/root before any console-owner projection.
+Status, admission and UI launchability are unchanged by this helper.
+
+Candidate + DAL checks: 83 passed / 7.58s. Six controls caught: pin (1),
+ambiguity (1), final database identity (1), deadline (1), generation (10),
+job name (1). Temporary WAL ledgers with stubbed ACL probe and explicit denial
+witness; no native processes, real watcher, protected data or deployment.
+[Handoff 7965846463](https://github.com/Decksx/cbz-automation-suite/pull/288#issuecomment-7965846463)
+assigns Claude exact-head review, BOTH events, clean connector and pinned merge.
+Diff check clean; code worktree clean/pushed. No approval or full-suite pass
+is inferred. Desktop rollout still waits for board 260; #171/#286 remain open.
+
+#313/a1f69c8 remains fixed for review. This NEW draft starts from actual main
+e772128. Codex reconciles it after #313 merges, preserving both entries, before
+fresh fact review/4-of-4/exact connector. Do not push onto the reviewed branch.
+
+
+
 ## Start refresh context reconciled after dashboard merge (2026-12-22 UTC)
 
 Claude #8689 is ACKed as CONFIRMED #8695. Swarm #311 merged as 7896d45;
