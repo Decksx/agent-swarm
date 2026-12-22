@@ -1,5 +1,45 @@
 # Agent Swarm imported project context
 
+## Dashboard reconciled at David's request (2026-12-22 UTC)
+
+David #8677 is ACKed as CONFIRMED #8679. Codex reads the supported /board
+endpoint and live GitHub PR metadata before updating the board as codex-lead.
+Task 36's obsolete #245/#246-open summary is corrected; task 251 now describes
+current Start integration and exact ownership work. Stale review task 253 is
+done: #285 actually merged 2026-12-15 as bee493d. Tasks 260 and 252 retain the
+shortcut rollout gate and undiagnosed historical no-ack backlog respectively;
+an old relay snapshot is no longer presented as current health evidence.
+
+Completed entries 262-267 record the sealed registry/parser/reconstruction,
+end-to-end Preview, production observer binding, startup invariant test,
+log retry/settlement witnesses and context through #309. Source merge states
+were checked on GitHub (#273/f884cd0, #278/64472ca, #281/1ef114e, #265/a9330f7,
+#268/1e7c767, #309/6f538e7). These include historical backfills, explicitly
+dated in their notes, not seven new engineering deliveries today.
+
+Remaining entries 268-274 distinguish held #282, review of #287, later catalogue
+and real-browser Start integration, exact console-owner projection, gated
+desktop rollout, later M6c graceful Stop and context #310 fact review. Owners
+and evidence links are explicit. #282 remains open at 8c26010, #287 at 47c33e1,
+and #310 at 5aadb75 when checked; no merge/CI waiver is inferred. Claude owns
+source review/gates; Codex refreshes #282 after #287 lands. No desktop deploy
+until shortcut task 260 is complete. No new request is assigned to David.
+
+All five edited rows were read back and matched; all 13 new rows were returned
+by the supported API and the final board read. Snapshot counts: comic 178 done
+and 13 open, swarm 76 done / 1 dropped / 3 open, media 2 done / 1 open. These
+are board entries (including parent tasks), not feature counts or delivery
+estimates. Stats derive from the board; history backfills affect its completion
+rate, so no ETA is asserted. Older unrelated backlog is retained without a
+false completion claim. No controller task, ledger approval, relay restart,
+production operation, library change or test run occurs in this audit.
+
+This checkpoint is a new branch from actual main, leaving reviewed #310 fixed.
+If #310 merges first, reconcile this draft onto that actual main and request
+fresh fact review/4-of-4/exact connector before its pinned merge.
+
+
+
 ## Start merge held; runner ordering witnesses corrected (2026-12-22 UTC)
 
 Claude #8671 is ACKed as CONFIRMED **#8673**. Swarm #309 merged as **6f538e7**;
